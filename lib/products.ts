@@ -1,9 +1,23 @@
 import { supabasePublic } from "./supabase";
 import type { Product, ProductWithVariants, Variant } from "./types";
+import { sampleProducts } from "./sample-data";
+
+const DEMO = process.env.NEXT_PUBLIC_DEMO === "true";
+// True once Supabase keys are set. Until then the store renders empty instead of crashing the build.
+const CONFIGURED = !!process.env.NEXT_PUBLIC_SUPABASE_URL && !!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 export const revalidate = 60;
 
 export async function getProducts(opts?: { category?: string; featured?: boolean; limit?: number }) {
+  if (DEMO) {
+    let list = sampleProducts.filter((p) => (!opts?.category || p.category === opts.category) && (!opts?.featured || p.featured));
+    if (opts?.limit) list = list.slice(0, opts.limit);
+    return list as Product[];
+  }
+  if (!CONFIGURED) {
+    console.warn("Supabase is not configured; set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY (or NEXT_PUBLIC_DEMO=true).");
+    return [] as Product[];
+  }
   let q = supabasePublic()
     .from("products")
     .select("*")
@@ -21,6 +35,8 @@ export async function getProducts(opts?: { category?: string; featured?: boolean
 }
 
 export async function getProductBySlug(slug: string): Promise<ProductWithVariants | null> {
+  if (DEMO) return sampleProducts.find((p) => p.slug === slug) ?? null;
+  if (!CONFIGURED) return null;
   const sb = supabasePublic();
   const { data: product, error } = await sb
     .from("products")
