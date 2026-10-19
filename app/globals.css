@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #1c1017;
+  --rose: #e4486f;
+  --petal: #f9e7eb;
+  --porcelain: #fffbfa;
+  --wine: #5e1b33;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+  body {
+    @apply bg-porcelain text-ink font-sans;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3 {
+    @apply font-display;
+    font-variation-settings: "SOFT" 60, "WONK" 0;
+  }
+  ::selection { background: var(--petal); color: var(--wine); }
+  :focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+}
+
+@layer components {
+  .container-site { @apply mx-auto w-full max-w-site px-5 sm:px-8; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-ink text-porcelain hover:bg-wine; }
+  .btn-rose { @apply btn bg-rose text-white hover:bg-rose-deep; }
+  .btn-outline { @apply btn border border-ink/20 bg-transparent hover:border-ink; }
+  .input { @apply w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-[15px] placeholder:text-ink/40 focus:border-ink; }
+  .label { @apply mb-1.5 block text-sm text-ink/70; }
+}
+
+/* Soft shimmer for placeholder product art */
+.art-placeholder {
+  background:
+    radial-gradient(120% 90% at 20% 10%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 55%),
+    linear-gradient(160deg, #f9e7eb 0%, #e9c6cf 55%, #d3a6b4 100%);
+}
