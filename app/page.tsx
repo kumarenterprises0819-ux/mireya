@@ -167,7 +167,7 @@ export default async function HomePage() {
   );
 }
 
-/** Black banner: text on the left, photo on the right (stacked on phones). */
+/** Black banner: text on the left (2/3), photo on the right (1/3); stacked on phones. */
 function SplitBanner({
   title,
   body,
@@ -175,7 +175,7 @@ function SplitBanner({
   cta,
   href,
   image,
-  ctaStyle = "light",
+  ctaStyle = "dark",
 }: {
   title: string;
   body: string;
@@ -183,24 +183,26 @@ function SplitBanner({
   cta: string;
   href: string;
   image: string | null;
-  ctaStyle?: "light" | "rose";
+  ctaStyle?: "dark" | "rose";
 }) {
   return (
-    <div className="grid overflow-hidden rounded-2xl bg-ink text-porcelain lg:grid-cols-[1.1fr_0.9fr]">
+    <div className="grid overflow-hidden rounded-2xl bg-black text-white lg:grid-cols-[2fr_1fr]">
       <div className="flex flex-col items-center justify-center px-6 py-14 text-center sm:py-20 lg:px-16">
         <h2 className="section-title">{title}</h2>
-        <p className="mt-4 max-w-xl text-[15px] text-porcelain/80">{body}</p>
-        {note && <p className="mt-2 text-[13px] text-porcelain/50">{note}</p>}
+        {/* Cormorant Garamond Light 26pt (35px), tracking -40 */}
+        <p className="mt-1 font-heading text-[26px] font-light tracking-heading sm:text-[35px]">{body}</p>
+        {note && <p className="mt-2 text-[13px] text-white/50">{note}</p>}
+        {/* Amandine Regular 24pt (32px), tracking 0 */}
         <Link
           href={href}
-          className={`mt-7 inline-block px-7 py-3 text-[13px] font-medium uppercase tracking-wide transition-colors ${
-            ctaStyle === "rose" ? "bg-rose text-white hover:bg-rose-deep" : "bg-porcelain text-ink hover:bg-petal"
+          className={`mt-6 inline-block px-8 py-3 font-display text-[24px] font-normal uppercase tracking-normal transition-colors sm:text-[32px] ${
+            ctaStyle === "rose" ? "bg-rose text-white hover:bg-rose-deep" : "bg-[#1a1a1a] text-white hover:bg-[#2a2a2a]"
           }`}
         >
           {cta}
         </Link>
       </div>
-      <ImageSlot src={image} alt={title} className="aspect-[4/3] lg:aspect-auto lg:min-h-[520px]" sizes="(min-width:1024px) 45vw, 100vw" />
+      <ImageSlot src={image} alt={title} className="aspect-[4/3] lg:aspect-auto lg:min-h-[520px]" sizes="(min-width:1024px) 33vw, 100vw" />
     </div>
   );
 }
