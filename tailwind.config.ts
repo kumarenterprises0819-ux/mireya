@@ -18,6 +18,7 @@ const config: Config = {
         display: ["var(--font-amandine)", "Georgia", "serif"],
         heading: ["var(--font-cormorant)", "Georgia", "serif"],
         detail: ["var(--font-rajdhani)", "system-ui", "sans-serif"],
+        script: ["var(--font-zapfino)", "cursive"],
         sans: ["var(--font-amandine)", "Georgia", "serif"],
       },
       letterSpacing: {
