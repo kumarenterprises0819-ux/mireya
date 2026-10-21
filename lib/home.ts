@@ -40,7 +40,7 @@ export const cozyShop = {
   body: "for soft nights and slow mornings.",
   cta: "Shop the cozy",
   href: "/shop?c=sleepwear",
-  image: null as string | null, // right-hand photo, 1000×800 or larger (e.g. "/home/cozy.jpg")
+  image: "/home/cozy.webp" as string | null, // right-hand photo, roughly square, 1000px+
 };
 
 export const categories = [
