@@ -75,17 +75,7 @@ export default async function HomePage() {
 
       {/* ---------- Cozy shop banner ---------- */}
       <section className="container-site">
-        <div className="rounded-2xl bg-ink px-6 py-16 text-center text-porcelain sm:py-24">
-          <h2 className="section-title">{cozyShop.title}</h2>
-          <p className="mx-auto mt-4 max-w-xl text-[15px] text-porcelain/80">{cozyShop.body}</p>
-          <p className="mt-2 text-[13px] text-porcelain/50">{cozyShop.note}</p>
-          <Link
-            href={cozyShop.href}
-            className="mt-7 inline-block bg-porcelain px-7 py-3 text-[13px] font-medium uppercase tracking-wide text-ink transition-colors hover:bg-petal"
-          >
-            {cozyShop.cta}
-          </Link>
-        </div>
+        <SplitBanner {...cozyShop} />
       </section>
 
       {/* ---------- Categories ---------- */}
@@ -171,17 +161,46 @@ export default async function HomePage() {
 
       {/* ---------- Gifts banner ---------- */}
       <section className="container-site pt-6">
-        <div className="rounded-2xl bg-ink px-6 py-16 text-center text-porcelain sm:py-24">
-          <h2 className="section-title">{gifts.title}</h2>
-          <p className="mx-auto mt-4 max-w-xl text-[15px] text-porcelain/80">{gifts.body}</p>
-          <Link
-            href={gifts.href}
-            className="mt-7 inline-block bg-rose px-7 py-3 text-[13px] font-medium uppercase tracking-wide text-white transition-colors hover:bg-rose-deep"
-          >
-            {gifts.cta}
-          </Link>
-        </div>
+        <SplitBanner {...gifts} ctaStyle="rose" />
       </section>
     </>
+  );
+}
+
+/** Black banner: text on the left, photo on the right (stacked on phones). */
+function SplitBanner({
+  title,
+  body,
+  note,
+  cta,
+  href,
+  image,
+  ctaStyle = "light",
+}: {
+  title: string;
+  body: string;
+  note?: string;
+  cta: string;
+  href: string;
+  image: string | null;
+  ctaStyle?: "light" | "rose";
+}) {
+  return (
+    <div className="grid overflow-hidden rounded-2xl bg-ink text-porcelain lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="flex flex-col items-center justify-center px-6 py-14 text-center sm:py-20 lg:px-16">
+        <h2 className="section-title">{title}</h2>
+        <p className="mt-4 max-w-xl text-[15px] text-porcelain/80">{body}</p>
+        {note && <p className="mt-2 text-[13px] text-porcelain/50">{note}</p>}
+        <Link
+          href={href}
+          className={`mt-7 inline-block px-7 py-3 text-[13px] font-medium uppercase tracking-wide transition-colors ${
+            ctaStyle === "rose" ? "bg-rose text-white hover:bg-rose-deep" : "bg-porcelain text-ink hover:bg-petal"
+          }`}
+        >
+          {cta}
+        </Link>
+      </div>
+      <ImageSlot src={image} alt={title} className="aspect-[4/3] lg:aspect-auto lg:min-h-[520px]" sizes="(min-width:1024px) 45vw, 100vw" />
+    </div>
   );
 }
