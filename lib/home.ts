@@ -14,11 +14,11 @@ export const promoBar = {
 export const hero = {
   // "image" = the photo already contains the text, show it alone (current banner).
   // "overlay" = show eyebrow/headline/chips on top of the photo.
-  mode: "image" as "image" | "overlay",
+  mode: "overlay" as "image" | "overlay",
   eyebrow: "Holiday savings",
   headline: "Up to 40% off",
   sub: "Select styles, previously marked.",
-  image: "/home/hero.jpg" as string | null, // 16:9, 2000×1125 or larger
+  image: "/home/hero.jpg" as string | null, // 16:9, 2400×1350; model on the left, text goes top-right
   textOnImage: "dark" as "dark" | "light", // set to "light" when your photo is dark so text turns white
   chips: [
     { label: "Bras from $25", href: "/shop?c=bras" },
