@@ -41,7 +41,7 @@ const cormorant = Cormorant_Garamond({
 });
 
 /** Product card details (subtitle, price): Rajdhani from Google Fonts. */
-const rajdhani = Rajdhani({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-rajdhani", display: "swap" });
+const rajdhani = Rajdhani({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-rajdhani", display: "swap" });
 
 const siteName = process.env.NEXT_PUBLIC_SITE_NAME || "Mireya";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";

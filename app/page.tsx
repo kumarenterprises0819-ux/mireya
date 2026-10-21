@@ -166,7 +166,17 @@ export default async function HomePage() {
 
       {/* ---------- Gifts banner ---------- */}
       <section className="container-site pt-6">
-        <SplitBanner {...gifts} ctaStyle="rose" />
+        {/* Text-only black banner, centered */}
+        <div className="rounded-2xl bg-black px-6 py-16 text-center text-white sm:py-20">
+          <h2 className="font-heading text-[34px] font-medium italic leading-none tracking-heading text-[#e678a5] sm:text-[48px]">{gifts.title}</h2>
+          <p className="mx-auto mt-4 max-w-3xl font-heading text-[19px] font-light leading-snug tracking-heading sm:text-[24px]">{gifts.body}</p>
+          <Link
+            href={gifts.href}
+            className="mt-7 inline-block bg-rose px-9 py-3 font-display text-[19px] font-normal uppercase leading-none tracking-normal text-white transition-colors hover:bg-rose-deep sm:text-[22px]"
+          >
+            {gifts.cta}
+          </Link>
+        </div>
       </section>
     </>
   );
