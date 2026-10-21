@@ -59,9 +59,9 @@ export const edit = {
 export const campaignImage = null as string | null; // second full-width image, 1600×800
 
 export const fitQuiz = {
-  title: "Your perfect fit",
-  italic: "is closer than you think",
-  body: "Answer five quick questions and we'll match you with styles made for your shape.",
+  title: "Your Perfect Fit",
+  italic: "is Closer Than You Think",
+  body: "Answer five quick questions & we\u2019ll match you with styles made for your shape.",
   cta: "Find my fit",
   href: "/size-guide",
   image: null as string | null,
