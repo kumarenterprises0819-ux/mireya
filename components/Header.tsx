@@ -5,16 +5,17 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/lib/cart";
 import { promoBar } from "@/lib/home";
+import Logo from "./Logo";
 
 export const NAV = [
-  { href: "/shop?f=sale", label: "Sale", accent: true },
+  { href: "/shop?f=sale", label: "Sale" },
   { href: "/shop?f=new", label: "New" },
-  { href: "/shop?f=best", label: "Best sellers" },
+  { href: "/shop?f=best", label: "Bestsellers" },
   { href: "/shop?c=bras", label: "Bras" },
+  { href: "/shop?c=sets", label: "Lingerie & Sets" },
+  { href: "/shop?c=sleepwear", label: "Sleep & Lounge" },
   { href: "/shop?c=bottoms", label: "Panties" },
-  { href: "/shop?c=sets", label: "Lingerie & sets" },
-  { href: "/shop?c=sleepwear", label: "Sleep & lounge" },
-  { href: "/size-guide", label: "Fit guide" },
+  { href: "/size-guide", label: "Fit Guide" },
 ];
 
 export default function Header() {
@@ -31,19 +32,19 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 bg-porcelain/95 backdrop-blur">
       {/* Promo bar */}
-      <div className="bg-wine text-petal">
-        <div className="container-site flex h-9 items-center justify-center gap-3 text-[13px]">
+      <div className="bg-petal text-ink">
+        <div className="container-site relative flex h-9 items-center justify-center text-[14px]">
           <span>{promoBar.text}</span>
-          <Link href={promoBar.href} className="underline underline-offset-2 hover:text-white">
+          <Link href={promoBar.href} className="absolute right-4 font-bold underline underline-offset-2 hover:text-rose sm:right-8">
             {promoBar.linkLabel}
           </Link>
         </div>
       </div>
 
-      {/* Main row */}
-      <div className="border-b border-ink/10">
-        <div className="container-site grid h-16 grid-cols-[1fr_auto_1fr] items-center">
-          <div className="flex items-center gap-4">
+      {/* Main row: logo left, Shop / About centered, icons right */}
+      <div>
+        <div className="container-site grid h-20 grid-cols-[1fr_auto_1fr] items-center md:h-24">
+          <div className="flex items-center gap-3">
             <button
               className="-ml-2 p-2 md:hidden"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -54,22 +55,22 @@ export default function Header() {
               <span className="mb-[5px] block h-[1.5px] w-5 bg-ink" />
               <span className="block h-[1.5px] w-5 bg-ink" />
             </button>
-            <nav className="hidden items-center gap-6 text-[14px] md:flex">
-              <Link href="/shop" className="hover:text-rose">
-                Shop
-              </Link>
-              <Link href="/about" className="hover:text-rose">
-                About
-              </Link>
-            </nav>
+            <Link href="/" className="text-rose" aria-label="Mireya home">
+              <Logo className="h-12 w-auto md:h-[72px]" />
+            </Link>
           </div>
 
-          <Link href="/" className="font-display text-[30px] italic leading-none text-rose tracking-tightest">
-            mireya
-          </Link>
+          <nav className="hidden items-center gap-5 text-[22px] font-bold tracking-brand text-rose md:flex">
+            <Link href="/shop" className={pathname?.startsWith("/shop") || pathname === "/" ? "border-b-2 border-rose" : "hover:border-b-2 hover:border-rose"}>
+              shop
+            </Link>
+            <Link href="/about" className={pathname === "/about" ? "border-b-2 border-rose" : "font-normal hover:border-b-2 hover:border-rose"}>
+              about
+            </Link>
+          </nav>
 
           <div className="flex items-center justify-end gap-4">
-            <Link href="/shop" aria-label="Search" className="hidden p-1 hover:text-rose sm:block">
+            <Link href="/shop" aria-label="Search" className="p-1 hover:text-rose">
               <SearchIcon />
             </Link>
             <Link href="/cart" aria-label="Bag" className="relative p-1 hover:text-rose">
@@ -86,9 +87,9 @@ export default function Header() {
 
       {/* Category row (desktop) */}
       <nav className="hidden border-b border-ink/10 md:block">
-        <div className="container-site flex h-11 items-center justify-center gap-8 text-[14px]">
+        <div className="container-site flex h-12 items-center justify-center gap-10 text-[22px] font-bold tracking-brand text-rose">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className={`hover:text-rose ${n.accent ? "text-rose" : ""}`}>
+            <Link key={n.href} href={n.href} className="hover:text-rose-deep">
               {n.label}
             </Link>
           ))}
@@ -97,9 +98,9 @@ export default function Header() {
 
       {/* Mobile menu */}
       {open && (
-        <nav className="flex flex-col gap-4 border-b border-ink/10 bg-porcelain px-5 py-5 text-lg md:hidden">
+        <nav className="flex flex-col gap-4 border-b border-ink/10 bg-porcelain px-5 py-5 text-[22px] font-bold tracking-brand text-rose md:hidden">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className={n.accent ? "text-rose" : ""}>
+            <Link key={n.href} href={n.href}>
               {n.label}
             </Link>
           ))}

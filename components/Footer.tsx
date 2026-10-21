@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Waitlist from "./Waitlist";
 import { tagline, trust } from "@/lib/home";
+import Logo from "./Logo";
 
 const socials = [
   { label: "Instagram", href: "https://instagram.com/" },
@@ -93,7 +94,7 @@ export default function Footer() {
         </div>
 
         <div className="container-site flex flex-col gap-3 border-t border-ink/10 py-6 text-[12px] text-ink/60 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-display text-xl italic text-rose">mireya</p>
+          <Logo className="h-8 w-auto text-rose" />
           <div className="flex flex-wrap gap-4">
             <Link href="/policies/terms" className="hover:text-rose">
               Terms of use
