@@ -28,30 +28,42 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* ---------- Offer hero ---------- */}
-      <section className="container-site pt-4">
+      {/* ---------- Offer hero (full width) ---------- */}
+      <section className="px-0 sm:px-4 lg:px-6">
         <ImageSlot
           src={hero.image}
           alt="Mireya holiday campaign"
           priority
-          className="flex min-h-[520px] items-center rounded-2xl sm:min-h-[560px] lg:min-h-[640px]"
+          className="flex min-h-[78vh] items-center sm:rounded-2xl lg:min-h-[86vh]"
         >
-          <div className="relative z-10 w-full px-6 py-14 text-center sm:px-12 lg:px-20 lg:text-left">
-            <p className="font-display text-2xl italic text-wine">{hero.eyebrow}</p>
-            <h1 className="mt-2 font-display text-[clamp(3.2rem,9vw,7rem)] leading-[0.95] tracking-tightest text-ink">
-              {hero.headline}
-            </h1>
-            <p className="mt-3 text-[15px] text-ink/70">{hero.sub}</p>
-            <div className="mx-auto mt-8 grid max-w-md grid-cols-2 gap-3 lg:mx-0">
-              {hero.chips.map((c) => (
-                <Link
-                  key={c.label}
-                  href={c.href}
-                  className="rounded-full bg-rose px-4 py-3 text-center text-[14px] font-medium text-white transition-colors hover:bg-rose-deep"
-                >
-                  {c.label}
-                </Link>
-              ))}
+          <div
+            className={`relative z-10 flex w-full justify-center px-6 py-16 text-center lg:justify-end lg:px-24 lg:text-center ${
+              hero.textOnImage === "light" ? "text-white" : "text-ink"
+            }`}
+          >
+            <div className="max-w-xl">
+              <p className={`font-display text-3xl italic sm:text-4xl ${hero.textOnImage === "light" ? "text-white" : "text-wine"}`}>
+                {hero.eyebrow}
+              </p>
+              <h1 className="mt-2 font-display text-[clamp(3.5rem,9vw,8.5rem)] leading-[0.95] tracking-tightest">
+                {hero.headline}
+              </h1>
+              <p className={`mt-4 text-[15px] ${hero.textOnImage === "light" ? "text-white/80" : "text-ink/70"}`}>{hero.sub}</p>
+              <div className="mx-auto mt-9 grid max-w-lg grid-cols-2 gap-3">
+                {hero.chips.map((c) => (
+                  <Link
+                    key={c.label}
+                    href={c.href}
+                    className={`px-4 py-3.5 text-center text-[13px] font-medium uppercase tracking-wide transition-colors ${
+                      hero.textOnImage === "light"
+                        ? "bg-white text-ink hover:bg-petal"
+                        : "bg-rose text-white hover:bg-rose-deep"
+                    }`}
+                  >
+                    {c.label}
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
         </ImageSlot>
@@ -62,8 +74,8 @@ export default async function HomePage() {
 
       {/* ---------- Cozy shop banner ---------- */}
       <section className="container-site">
-        <div className="rounded-2xl bg-ink px-6 py-14 text-center text-porcelain sm:py-16">
-          <h2 className="font-display text-4xl italic text-rose sm:text-5xl">{cozyShop.title}</h2>
+        <div className="rounded-2xl bg-ink px-6 py-16 text-center text-porcelain sm:py-24">
+          <h2 className="font-display text-4xl italic text-rose sm:text-5xl lg:text-6xl">{cozyShop.title}</h2>
           <p className="mx-auto mt-4 max-w-xl text-[15px] text-porcelain/80">{cozyShop.body}</p>
           <p className="mt-2 text-[13px] text-porcelain/50">{cozyShop.note}</p>
           <Link
@@ -77,10 +89,10 @@ export default async function HomePage() {
 
       {/* ---------- Categories ---------- */}
       <section className="py-14">
-        <h2 className="text-center font-display text-4xl italic text-rose sm:text-5xl">Categories to love</h2>
-        <div className="mt-8 flex snap-x gap-4 overflow-x-auto px-5 pb-3 sm:px-8 lg:mx-auto lg:max-w-site">
+        <h2 className="text-center font-display text-4xl italic text-rose sm:text-5xl lg:text-6xl">Categories to love</h2>
+        <div className="mt-8 flex snap-x gap-4 overflow-x-auto px-4 pb-3 sm:px-6 lg:mx-auto lg:max-w-site lg:px-8">
           {categories.map((c) => (
-            <Link key={c.label} href={c.href} className="group w-[60vw] shrink-0 snap-start sm:w-[34vw] lg:w-[calc((100%-4rem)/5)]">
+            <Link key={c.label} href={c.href} className="group w-[66vw] shrink-0 snap-start sm:w-[38vw] lg:w-[calc((100%-4rem)/5)]">
               <ImageSlot src={c.image} alt={c.label} className="aspect-[4/5] rounded-xl" sizes="(min-width:1024px) 20vw, 60vw" />
               <p className="mt-3 font-display text-2xl italic text-rose group-hover:text-rose-deep">{c.label}</p>
             </Link>
@@ -90,9 +102,9 @@ export default async function HomePage() {
 
       {/* ---------- The Mireya Edit ---------- */}
       <section className="container-site">
-        <ImageSlot src={edit.image} alt={edit.title} className="aspect-[4/5] rounded-2xl sm:aspect-[16/8]" sizes="100vw" />
+        <ImageSlot src={edit.image} alt={edit.title} className="aspect-[4/5] rounded-2xl sm:aspect-[16/7] lg:aspect-[21/9]" sizes="100vw" />
         <div className="py-10 text-center">
-          <h2 className="font-display text-4xl italic text-rose sm:text-5xl">{edit.title}</h2>
+          <h2 className="font-display text-4xl italic text-rose sm:text-5xl lg:text-6xl">{edit.title}</h2>
           <p className="mx-auto mt-2 max-w-md font-display text-xl italic text-ink/70">{edit.sub}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
@@ -116,14 +128,14 @@ export default async function HomePage() {
 
       {/* ---------- Campaign image ---------- */}
       <section className="container-site">
-        <ImageSlot src={campaignImage} alt="Mireya campaign" className="aspect-[4/5] rounded-2xl sm:aspect-[16/7]" sizes="100vw" />
+        <ImageSlot src={campaignImage} alt="Mireya campaign" className="aspect-[4/5] rounded-2xl sm:aspect-[16/7] lg:aspect-[21/9]" sizes="100vw" />
       </section>
 
       {/* ---------- Fit quiz ---------- */}
       <section className="container-site py-14">
         <div className="grid overflow-hidden rounded-2xl border border-ink/10 lg:grid-cols-2">
           <div className="flex flex-col items-center justify-center px-6 py-12 text-center lg:px-14">
-            <h2 className="font-display text-4xl italic text-rose sm:text-5xl">{fitQuiz.title}</h2>
+            <h2 className="font-display text-4xl italic text-rose sm:text-5xl lg:text-6xl">{fitQuiz.title}</h2>
             <p className="mt-1 font-display text-2xl italic text-ink/70">{fitQuiz.italic}</p>
             <p className="mt-4 max-w-sm text-[15px] text-ink/70">{fitQuiz.body}</p>
             <Link
@@ -133,7 +145,7 @@ export default async function HomePage() {
               {fitQuiz.cta}
             </Link>
           </div>
-          <ImageSlot src={fitQuiz.image} alt="Find your fit" className="aspect-[4/3] lg:aspect-auto lg:min-h-[420px]" sizes="50vw" />
+          <ImageSlot src={fitQuiz.image} alt="Find your fit" className="aspect-[4/3] lg:aspect-auto lg:min-h-[560px]" sizes="50vw" />
         </div>
       </section>
 
@@ -142,7 +154,7 @@ export default async function HomePage() {
 
       {/* ---------- Just landed ---------- */}
       <section className="container-site py-10 text-center">
-        <h2 className="font-display text-4xl italic text-rose sm:text-5xl">{sections.justLanded.title}</h2>
+        <h2 className="font-display text-4xl italic text-rose sm:text-5xl lg:text-6xl">{sections.justLanded.title}</h2>
         <div className="mt-8 grid grid-cols-3 gap-3 sm:gap-4">
           {justLandedImages.map((src, i) => (
             <ImageSlot key={i} src={src} alt={`New arrival ${i + 1}`} className="aspect-[3/4] rounded-xl" sizes="33vw" />
@@ -158,8 +170,8 @@ export default async function HomePage() {
 
       {/* ---------- Gifts banner ---------- */}
       <section className="container-site pt-6">
-        <div className="rounded-2xl bg-ink px-6 py-14 text-center text-porcelain sm:py-16">
-          <h2 className="font-display text-4xl italic text-rose sm:text-5xl">{gifts.title}</h2>
+        <div className="rounded-2xl bg-ink px-6 py-16 text-center text-porcelain sm:py-24">
+          <h2 className="font-display text-4xl italic text-rose sm:text-5xl lg:text-6xl">{gifts.title}</h2>
           <p className="mx-auto mt-4 max-w-xl text-[15px] text-porcelain/80">{gifts.body}</p>
           <Link
             href={gifts.href}

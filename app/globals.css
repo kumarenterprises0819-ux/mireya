@@ -32,8 +32,8 @@
 }
 
 @layer components {
-  .container-site { @apply mx-auto w-full max-w-site px-5 sm:px-8; }
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed; }
+  .container-site { @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8; }
+  .btn { @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 text-[15px] font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed; }
   .btn-primary { @apply btn bg-ink text-porcelain hover:bg-wine; }
   .btn-rose { @apply btn bg-rose text-white hover:bg-rose-deep; }
   .btn-outline { @apply btn border border-ink/20 bg-transparent hover:border-ink; }
