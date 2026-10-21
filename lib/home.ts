@@ -19,7 +19,7 @@ export const hero = {
   headline: "Up to 40% off",
   sub: "Select styles, previously marked.",
   image: "/home/hero.jpg" as string | null, // 16:9, 2400×1350; model on the left, text goes top-right
-  textOnImage: "dark" as "dark" | "light", // set to "light" when your photo is dark so text turns white
+  textOnImage: "light" as "dark" | "light", // set to "light" when your photo is dark so text turns white
   chips: [
     { label: "Bras from $25", href: "/shop?c=bras" },
     { label: "Sleep & lounge from $30", href: "/shop?c=sleepwear" },
