@@ -1,47 +1,111 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import ProductImage from "./ProductImage";
-import { money, CATEGORY_LABELS, swatchHex } from "@/lib/format";
+import { moneyCode, CATEGORY_LABELS, swatchHex } from "@/lib/format";
+import { useWishlist } from "@/lib/wishlist";
 import type { Product } from "@/lib/types";
 
-export default function ProductCard({ product, priority = false }: { product: Product; priority?: boolean }) {
-  const onSale = !!product.compare_at_cents && product.compare_at_cents > product.price_cents;
-  const pct = onSale ? Math.round((1 - product.price_cents / product.compare_at_cents!) * 100) : 0;
+const NEW_DAYS = 45;
+
+/**
+ * Product card.
+ * `colors` = this product plus other color versions of the same style (same name).
+ * Clicking a swatch switches the card to that color.
+ */
+export default function ProductCard({
+  product,
+  colors,
+  priority = false,
+}: {
+  product: Product;
+  colors?: Product[];
+  priority?: boolean;
+}) {
+  const options = colors && colors.length > 1 ? colors : [product];
+  const [active, setActive] = useState(product);
+  useEffect(() => setActive(product), [product]);
+
+  const onSale = !!active.compare_at_cents && active.compare_at_cents > active.price_cents;
+  const pct = onSale ? Math.round((1 - active.price_cents / active.compare_at_cents!) * 100) : 0;
+  const isNew = Date.now() - new Date(active.created_at).getTime() < NEW_DAYS * 86400000;
+  const label = active.featured ? "Bestseller" : isNew ? "New Style" : onSale ? "Sale" : null;
 
   return (
-    <Link href={`/product/${product.slug}`} className="group block">
+    <div className="group">
       <div className="relative">
-        <ProductImage src={product.images?.[0]} alt={product.name} priority={priority} />
-        {product.images?.[1] && (
-          <div className="absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100">
-            <ProductImage src={product.images[1]} alt="" />
-          </div>
-        )}
-        {onSale && (
-          <span className="absolute right-0 top-3 bg-rose px-2.5 py-1 text-[11px] font-medium uppercase tracking-wide text-white">
-            Sale
+        <Link href={`/product/${active.slug}`} className="block">
+          <ProductImage src={active.images?.[0]} alt={active.name} priority={priority} />
+          {active.images?.[1] && (
+            <div className="absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100">
+              <ProductImage src={active.images[1]} alt="" />
+            </div>
+          )}
+        </Link>
+        {label && (
+          <span className="absolute left-3 top-3 rounded-md bg-white/95 px-2.5 py-1 font-detail text-[13px] font-semibold tracking-normal text-ink shadow-sm">
+            {label}
           </span>
         )}
+        <HeartButton id={active.id} />
       </div>
 
-      <div className="mt-3 space-y-1">
-        {product.color && (
-          <span className="flex items-center gap-1.5 text-[12px] text-ink/60">
-            <span
-              className="inline-block h-3 w-3 rounded-full border border-ink/15"
-              style={{ background: swatchHex(product.color) }}
-              aria-hidden
-            />
-            {product.color}
-          </span>
-        )}
-        <p className="text-[14px] font-medium leading-snug group-hover:text-rose transition-colors">{product.name}</p>
-        <p className="text-[12px] text-ink/55">{CATEGORY_LABELS[product.category]}</p>
-        <p className="text-[14px]">
-          <span className={onSale ? "text-rose font-medium" : ""}>{money(product.price_cents)}</span>
-          {onSale && <span className="ml-2 text-ink/40 line-through">{money(product.compare_at_cents!)}</span>}
-        </p>
-        {onSale && <p className="text-[12px] text-rose">Up to {pct}% off</p>}
+      <div className="mt-3">
+        {/* Color swatches */}
+        <div className="flex items-center gap-2">
+          {options.map((o) => {
+            const selected = o.id === active.id;
+            return (
+              <button
+                key={o.id}
+                type="button"
+                aria-label={o.color ?? o.name}
+                aria-pressed={selected}
+                onClick={() => setActive(o)}
+                className={`h-8 w-8 rounded-lg border-2 transition ${
+                  selected ? "border-ink ring-2 ring-white ring-inset" : "border-transparent hover:border-ink/30"
+                }`}
+                style={{ background: o.images?.[0] ? `center/cover url(${o.images[0]})` : swatchHex(o.color ?? "") }}
+              />
+            );
+          })}
+        </div>
+
+        <Link href={`/product/${active.slug}`} className="mt-2 block">
+          <p className="font-display text-[22px] italic leading-tight text-rose">{active.name}</p>
+          <p className="font-detail text-[15px] tracking-normal text-ink/70">
+            {active.color ? `${active.color} ${CATEGORY_LABELS[active.category]}` : CATEGORY_LABELS[active.category]}
+          </p>
+          <p className="mt-3 font-detail text-[22px] font-semibold leading-none tracking-normal text-rose">
+            {moneyCode(active.price_cents)}
+          </p>
+          {onSale && (
+            <p className="mt-1 font-heading text-[18px] font-semibold tracking-heading text-rose">Up to {pct}% Off</p>
+          )}
+        </Link>
       </div>
-    </Link>
+    </div>
+  );
+}
+
+function HeartButton({ id }: { id: string }) {
+  const [mounted, setMounted] = useState(false);
+  const saved = useWishlist((s) => s.ids.includes(id));
+  const toggle = useWishlist((s) => s.toggle);
+  useEffect(() => setMounted(true), []);
+  const on = mounted && saved;
+  return (
+    <button
+      type="button"
+      aria-label={on ? "Remove from saved" : "Save for later"}
+      aria-pressed={on}
+      onClick={() => toggle(id)}
+      className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-ink shadow-sm transition hover:bg-white"
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill={on ? "#b03a6a" : "none"} stroke={on ? "#b03a6a" : "currentColor"} strokeWidth="1.8" aria-hidden>
+        <path d="M12 21s-7-4.6-9.3-9A5.3 5.3 0 0 1 12 6.2a5.3 5.3 0 0 1 9.3 5.8C19 16.4 12 21 12 21Z" strokeLinejoin="round" />
+      </svg>
+    </button>
   );
 }
