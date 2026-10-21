@@ -4,7 +4,7 @@
 
 :root {
   --ink: #1c1017;
-  --rose: #e4486f;
+  --rose: #b03a6a;
   --petal: #f9e7eb;
   --porcelain: #fffbfa;
   --wine: #5e1b33;
@@ -21,11 +21,10 @@
   }
   body {
     @apply bg-porcelain text-ink font-sans;
-    font-feature-settings: "ss01", "cv11";
+    letter-spacing: -0.03em; /* Amandine tracking -30, as in the brand spec */
   }
   h1, h2, h3 {
     @apply font-display;
-    font-variation-settings: "SOFT" 60, "WONK" 0;
   }
   ::selection { background: var(--petal); color: var(--wine); }
   :focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }

@@ -1,20 +1,25 @@
 import type { Metadata } from "next";
-import { Fraunces, DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-const display = Fraunces({
-  subsets: ["latin"],
-  axes: ["SOFT", "WONK", "opsz"],
-  style: ["normal", "italic"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const sans = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans",
+/**
+ * Brand font: Amandine, served from public/fonts.
+ * Used for everything (body, nav, headings). Weights: 300 light, 400 regular, 500 medium, 700 bold.
+ */
+const amandine = localFont({
+  src: [
+    { path: "../public/fonts/Amandine-Light.woff2", weight: "300", style: "normal" },
+    { path: "../public/fonts/Amandine-LightItalic.woff2", weight: "300", style: "italic" },
+    { path: "../public/fonts/Amandine-Regular.woff2", weight: "400", style: "normal" },
+    { path: "../public/fonts/Amandine-Italic.woff2", weight: "400", style: "italic" },
+    { path: "../public/fonts/Amandine-Medium.woff2", weight: "500", style: "normal" },
+    { path: "../public/fonts/Amandine-MediumItalic.woff2", weight: "500", style: "italic" },
+    { path: "../public/fonts/Amandine-Bold.woff2", weight: "700", style: "normal" },
+    { path: "../public/fonts/Amandine-BoldItalic.woff2", weight: "700", style: "italic" },
+  ],
+  variable: "--font-amandine",
   display: "swap",
 });
 
@@ -37,7 +42,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+    <html lang="en" className={amandine.variable}>
       <body className="min-h-screen flex flex-col">
         <Header />
         <main className="flex-1">{children}</main>
