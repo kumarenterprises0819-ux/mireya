@@ -38,6 +38,7 @@ export const cozyShop = {
   note: "Sizes XS–3X",
   cta: "Shop sleep & lounge",
   href: "/shop?c=sleepwear",
+  image: null as string | null, // right-hand photo, 1000×800 or larger (e.g. "/home/cozy.jpg")
 };
 
 export const categories = [
@@ -74,6 +75,7 @@ export const gifts = {
   body: "Cozy sleep sets, soft lace, little luxuries. Find the perfect something for everyone on your list.",
   cta: "Shop gifts",
   href: "/shop?c=sets",
+  image: null as string | null, // right-hand photo, 1000×800 or larger (e.g. "/home/gifts.jpg")
 };
 
 export const trust = [
