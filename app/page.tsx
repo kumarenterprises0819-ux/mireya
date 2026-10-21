@@ -125,19 +125,23 @@ export default async function HomePage() {
 
       {/* ---------- Fit quiz ---------- */}
       <section className="container-site py-14">
-        <div className="grid overflow-hidden rounded-2xl border border-ink/10 lg:grid-cols-2">
+        {/* 60 / 40 split, thin border, like the design file */}
+        <div className="grid overflow-hidden rounded-2xl border border-ink lg:grid-cols-[3fr_2fr]">
           <div className="flex flex-col items-center justify-center px-6 py-12 text-center lg:px-14">
             <h2 className="section-title">{fitQuiz.title}</h2>
-            <p className="mt-1 font-display text-2xl italic text-ink/70">{fitQuiz.italic}</p>
-            <p className="mt-4 max-w-sm text-[15px] text-ink/70">{fitQuiz.body}</p>
+            {/* Zapfino Extra LT Pro, tracking -40 */}
+            <p className="-mt-1 font-script text-[26px] leading-[1.5] tracking-heading text-rose sm:text-[48px]">{fitQuiz.italic}</p>
+            {/* Cormorant Garamond Light 22, tracking -40 */}
+            <p className="mt-2 max-w-2xl font-heading text-[18px] font-light tracking-heading text-ink sm:text-[22px]">{fitQuiz.body}</p>
+            {/* Amandine Medium 22, tracking -40 */}
             <Link
               href={fitQuiz.href}
-              className="mt-7 bg-ink px-7 py-3 text-[13px] font-medium uppercase tracking-wide text-porcelain hover:bg-wine"
+              className="mt-6 bg-black px-12 py-3 font-display text-[20px] font-medium uppercase leading-none tracking-[-0.04em] text-white transition-colors hover:bg-[#262626] sm:text-[22px]"
             >
               {fitQuiz.cta}
             </Link>
           </div>
-          <ImageSlot src={fitQuiz.image} alt="Find your fit" className="aspect-[4/3] lg:aspect-auto lg:min-h-[560px]" sizes="50vw" />
+          <ImageSlot src={fitQuiz.image} alt="Find your fit" className="aspect-[4/3] lg:aspect-auto lg:min-h-[460px]" sizes="(min-width:1024px) 40vw, 100vw" />
         </div>
       </section>
 
