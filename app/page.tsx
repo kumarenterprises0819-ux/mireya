@@ -40,10 +40,10 @@ export default async function HomePage() {
           src={hero.image}
           alt="Mireya campaign"
           priority
-          className="flex min-h-[78vh] items-start sm:rounded-2xl lg:aspect-[16/9] lg:min-h-0"
+          className="flex min-h-[78vh] items-center sm:rounded-2xl lg:aspect-[16/9] lg:min-h-0"
         >
           <div
-            className={`relative z-10 flex w-full justify-center px-6 pt-10 pb-16 text-center lg:justify-end lg:px-24 lg:pt-[5%] lg:text-center ${
+            className={`relative z-10 flex w-full justify-center px-6 py-16 text-center lg:justify-end lg:px-24 lg:text-center ${
               hero.textOnImage === "light" ? "text-white" : "text-ink"
             }`}
           >
