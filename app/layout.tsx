@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Cormorant_Garamond } from "next/font/google";
+import { Cormorant_Garamond, Rajdhani } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -33,6 +33,9 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
+/** Product card details (subtitle, price): Rajdhani from Google Fonts. */
+const rajdhani = Rajdhani({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-rajdhani", display: "swap" });
+
 const siteName = process.env.NEXT_PUBLIC_SITE_NAME || "Mireya";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
@@ -52,7 +55,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${amandine.variable} ${cormorant.variable}`}>
+    <html lang="en" className={`${amandine.variable} ${cormorant.variable} ${rajdhani.variable}`}>
       <body className="min-h-screen flex flex-col">
         <Header />
         <main className="flex-1">{children}</main>

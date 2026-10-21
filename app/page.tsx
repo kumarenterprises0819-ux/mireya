@@ -17,11 +17,12 @@ import {
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const [best, loved, newest, sale] = await Promise.all([
+  const [best, loved, newest, sale, everything] = await Promise.all([
     getProducts({ featured: true, limit: 10 }),
     getProducts({ limit: 10 }),
     getProducts({ filter: "new", limit: 10 }),
     getProducts({ filter: "sale", limit: 10 }),
+    getProducts(), // used to find other colors of the same style for the swatches
   ]);
   const onRepeat = best.length ? best : loved;
   const fallFor = sale.length >= 4 ? sale : [...sale, ...newest.filter((p) => !sale.some((x) => x.id === p.id))].slice(0, 10);
@@ -70,7 +71,7 @@ export default async function HomePage() {
       </section>
 
       {/* ---------- On repeat ---------- */}
-      <ProductRow title={sections.onRepeat.title} sub={sections.onRepeat.sub} products={onRepeat} href="/shop?f=best" />
+      <ProductRow title={sections.onRepeat.title} products={onRepeat} siblings={everything} href="/shop?f=best" />
 
       {/* ---------- Cozy shop banner ---------- */}
       <section className="container-site">
@@ -124,7 +125,7 @@ export default async function HomePage() {
       </section>
 
       {/* ---------- Most loved ---------- */}
-      <ProductRow title={sections.mostLoved.title} products={loved} href="/shop" />
+      <ProductRow title={sections.mostLoved.title} products={loved} siblings={everything} href="/shop" />
 
       {/* ---------- Campaign image ---------- */}
       <section className="container-site">
@@ -150,7 +151,7 @@ export default async function HomePage() {
       </section>
 
       {/* ---------- Styles to fall for ---------- */}
-      <ProductRow title={sections.fallFor.title} products={fallFor} href="/shop?f=sale" />
+      <ProductRow title={sections.fallFor.title} products={fallFor} siblings={everything} href="/shop?f=sale" />
 
       {/* ---------- Just landed ---------- */}
       <section className="container-site py-10 text-center">
