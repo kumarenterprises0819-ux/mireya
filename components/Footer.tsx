@@ -26,7 +26,7 @@ export default function Footer() {
       </div>
 
       {/* Tagline */}
-      <p className="container-site py-14 text-center font-display text-3xl italic text-rose sm:text-4xl">{tagline}</p>
+      <p className="container-site py-14 text-center section-title">{tagline}</p>
 
       {/* Columns */}
       <div className="border-t border-ink/10 bg-petal/50">

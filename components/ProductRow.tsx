@@ -20,7 +20,7 @@ export default function ProductRow({
   return (
     <section className="py-12">
       <div className="container-site text-center">
-        <h2 className="font-display text-4xl italic text-rose sm:text-5xl lg:text-6xl">{title}</h2>
+        <h2 className="section-title">{title}</h2>
         {sub && <p className="mt-2 text-[15px] text-ink/65">{sub}</p>}
       </div>
       <div className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:px-6 [scrollbar-width:thin] lg:mx-auto lg:max-w-site lg:px-8">
