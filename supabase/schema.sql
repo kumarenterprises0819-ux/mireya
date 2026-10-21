@@ -10,7 +10,7 @@ create table if not exists products (
   id uuid primary key default gen_random_uuid(),
   slug text unique not null,
   name text not null,
-  category text not null check (category in ('bras','bralettes','sets','bottoms','sleepwear')),
+  category text not null check (category in ('bras','bralettes','sets','bottoms','sleepwear','swim')),
   description text,
   details text[],                  -- bullet points shown on the product page
   price_cents integer not null check (price_cents >= 0),
