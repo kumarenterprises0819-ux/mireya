@@ -6,8 +6,8 @@ const config: Config = {
     extend: {
       colors: {
         ink: "#1C1017",
-        rose: "#E4486F",
-        "rose-deep": "#C9325A",
+        rose: "#B03A6A",
+        "rose-deep": "#8E2D55",
         petal: "#F9E7EB",
         porcelain: "#FFFBFA",
         wine: "#5E1B33",
@@ -15,11 +15,12 @@ const config: Config = {
         sand: "#EFE4DF",
       },
       fontFamily: {
-        display: ["var(--font-display)", "Georgia", "serif"],
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        display: ["var(--font-amandine)", "Georgia", "serif"],
+        sans: ["var(--font-amandine)", "Georgia", "serif"],
       },
       letterSpacing: {
         tightest: "-0.04em",
+        brand: "-0.03em", // Amandine tracking -30
       },
       maxWidth: {
         site: "1800px",
