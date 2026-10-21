@@ -29,11 +29,16 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* ---------- Offer hero (full width) ---------- */}
+      {/* ---------- Hero (full width) ---------- */}
       <section className="px-0 sm:px-4 lg:px-6">
+        {hero.mode === "image" ? (
+          <Link href="/shop" aria-label="Shop the collection" className="block">
+            <ImageSlot src={hero.image} alt="Softness, worn close — silk, lace, loungewear" priority className="aspect-[16/9] sm:rounded-2xl" />
+          </Link>
+        ) : (
         <ImageSlot
           src={hero.image}
-          alt="Mireya holiday campaign"
+          alt="Mireya campaign"
           priority
           className="flex min-h-[78vh] items-center sm:rounded-2xl lg:min-h-[86vh]"
         >
@@ -68,6 +73,7 @@ export default async function HomePage() {
             </div>
           </div>
         </ImageSlot>
+        )}
       </section>
 
       {/* ---------- On repeat ---------- */}
