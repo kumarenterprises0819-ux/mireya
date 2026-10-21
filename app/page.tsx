@@ -188,13 +188,13 @@ function SplitBanner({
   return (
     <div className="grid overflow-hidden rounded-2xl bg-black text-white lg:grid-cols-[2fr_1fr]">
       {/* Text block sits in the upper third, like the design file */}
-      <div className="flex flex-col items-center px-6 pb-16 pt-12 text-center sm:pb-24 sm:pt-[12%] lg:min-h-[460px] lg:px-16">
-        <h2 className="font-heading text-[30px] font-medium italic leading-none tracking-heading text-rose sm:text-[38px]">{title}</h2>
-        <p className="mt-1 font-heading text-[18px] font-light leading-snug tracking-heading sm:text-[22px]">{body}</p>
+      <div className="flex flex-col items-center justify-center px-6 py-16 text-center lg:min-h-[460px] lg:px-16">
+        <h2 className="font-heading text-[30px] font-medium italic leading-none tracking-heading text-[#e678a5] sm:text-[38px]">{title}</h2>
+        <p className="mt-2 font-heading text-[19px] font-light leading-snug tracking-heading sm:text-[24px]">{body}</p>
         {note && <p className="mt-2 text-[13px] text-white/50">{note}</p>}
         <Link
           href={href}
-          className={`mt-6 inline-block px-7 py-2.5 font-display text-[18px] font-normal uppercase leading-none tracking-normal transition-colors sm:text-[21px] ${
+          className={`mt-8 inline-block px-9 py-3 font-display text-[19px] font-normal uppercase leading-none tracking-normal transition-colors sm:text-[22px] ${
             ctaStyle === "rose" ? "bg-rose text-white hover:bg-rose-deep" : "bg-[#171717] text-white hover:bg-[#262626]"
           }`}
         >
