@@ -8,14 +8,14 @@ import { promoBar } from "@/lib/home";
 import Logo from "./Logo";
 
 export const NAV = [
-  { href: "/shop?f=sale", label: "Sale" },
-  { href: "/shop?f=new", label: "New" },
-  { href: "/shop?f=best", label: "Bestsellers" },
-  { href: "/shop?c=bras", label: "Bras" },
-  { href: "/shop?c=sets", label: "Lingerie & Sets" },
-  { href: "/shop?c=sleepwear", label: "Sleep & Lounge" },
-  { href: "/shop?c=bottoms", label: "Panties" },
-  { href: "/size-guide", label: "Fit Guide" },
+  { href: "/shop?f=sale", label: "sale" },
+  { href: "/shop?f=new", label: "new" },
+  { href: "/shop?f=best", label: "bestsellers" },
+  { href: "/shop?c=bras", label: "bras" },
+  { href: "/shop?c=sets", label: "lingerie" },
+  { href: "/shop?c=sleepwear", label: "sleep & lounge" },
+  { href: "/shop?c=bottoms", label: "panties" },
+  { href: "/shop?c=swim", label: "swim" },
 ];
 
 export default function Header() {
@@ -87,7 +87,7 @@ export default function Header() {
 
       {/* Category row (desktop) */}
       <nav className="hidden border-b border-ink/10 md:block">
-        <div className="container-site flex h-12 items-center justify-center gap-10 text-[22px] font-bold tracking-brand text-rose">
+        <div className="container-site flex h-11 items-center justify-center gap-9 text-[18px] font-bold tracking-brand text-rose">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} className="hover:text-rose-deep">
               {n.label}
@@ -98,7 +98,7 @@ export default function Header() {
 
       {/* Mobile menu */}
       {open && (
-        <nav className="flex flex-col gap-4 border-b border-ink/10 bg-porcelain px-5 py-5 text-[22px] font-bold tracking-brand text-rose md:hidden">
+        <nav className="flex flex-col gap-4 border-b border-ink/10 bg-porcelain px-5 py-5 text-[18px] font-bold tracking-brand text-rose md:hidden">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href}>
               {n.label}
