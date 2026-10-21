@@ -2,6 +2,11 @@ export function money(cents: number, currency = "USD") {
   return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(cents / 100);
 }
 
+/** "USD 30.00" style, as used on product cards. */
+export function moneyCode(cents: number) {
+  return `USD ${(cents / 100).toFixed(2)}`;
+}
+
 export const CATEGORY_LABELS: Record<string, string> = {
   bras: "Bras",
   bralettes: "Bralettes",

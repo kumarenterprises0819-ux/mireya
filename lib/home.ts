@@ -26,7 +26,7 @@ export const hero = {
 };
 
 export const sections = {
-  onRepeat: { title: "On repeat", sub: "The styles our customers keep coming back for." },
+  onRepeat: { title: "On repeat" },
   mostLoved: { title: "Our most loved styles" },
   fallFor: { title: "Styles to fall for" },
   justLanded: { title: "Just landed", cta: "Shop new arrivals", href: "/shop?f=new" },
