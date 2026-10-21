@@ -70,16 +70,15 @@ export const fitQuiz = {
 export const justLandedImages: (string | null)[] = [null, null, null]; // three portrait images, 900×1200
 
 export const gifts = {
-  title: "Gifts she'll actually love",
+  title: "Gifts She\u2019ll Actually Love",
   body: "Cozy sleep sets, soft lace, little luxuries. Find the perfect something for everyone on your list.",
   cta: "Shop gifts",
   href: "/shop?c=sets",
-  image: null as string | null, // right-hand photo, 1000×800 or larger (e.g. "/home/gifts.jpg")
 };
 
 export const trust = [
-  { title: "Free shipping", body: "On US orders over $75" },
-  { title: "Free exchanges", body: "Within 30 days of delivery" },
+  { title: "Free Shipping", body: "On US orders $75+" },
+  { title: "Free Returns", body: "Within 30 days of delivery" },
 ];
 
-export const tagline = "Made to be felt, not just seen.";
+export const tagline = "Made to be felt, not just worn.";
