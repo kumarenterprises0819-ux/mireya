@@ -8,9 +8,14 @@ const CONFIGURED = !!process.env.NEXT_PUBLIC_SUPABASE_URL && !!process.env.NEXT_
 
 export const revalidate = 60;
 
-export async function getProducts(opts?: { category?: string; featured?: boolean; limit?: number }) {
+export type ProductFilter = "sale" | "new" | "best";
+
+export async function getProducts(opts?: { category?: string; featured?: boolean; limit?: number; filter?: ProductFilter }) {
+  if (opts?.filter === "best") opts = { ...opts, featured: true, filter: undefined };
   if (DEMO) {
     let list = sampleProducts.filter((p) => (!opts?.category || p.category === opts.category) && (!opts?.featured || p.featured));
+    if (opts?.filter === "sale") list = list.filter((p) => p.compare_at_cents && p.compare_at_cents > p.price_cents);
+    if (opts?.filter === "new") list = list.slice(0, 4);
     if (opts?.limit) list = list.slice(0, opts.limit);
     return list as Product[];
   }
@@ -25,6 +30,8 @@ export async function getProducts(opts?: { category?: string; featured?: boolean
     .order("created_at", { ascending: false });
   if (opts?.category) q = q.eq("category", opts.category);
   if (opts?.featured) q = q.eq("featured", true);
+  if (opts?.filter === "sale") q = q.not("compare_at_cents", "is", null);
+  if (opts?.filter === "new") q = q.gte("created_at", new Date(Date.now() - 45 * 86400000).toISOString());
   if (opts?.limit) q = q.limit(opts.limit);
   const { data, error } = await q;
   if (error) {

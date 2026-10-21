@@ -1,0 +1,83 @@
+/**
+ * Home page content. Edit words and image paths here; the layout lives in app/page.tsx.
+ *
+ * Images: put files in the `public` folder on GitHub (e.g. public/home/hero.jpg) and
+ * reference them as "/home/hero.jpg". Leave a slot as null to show a placeholder.
+ */
+
+export const promoBar = {
+  text: "Up to 40% off select styles",
+  linkLabel: "See details",
+  href: "/shop?f=sale",
+};
+
+export const hero = {
+  eyebrow: "Holiday savings",
+  headline: "Up to 40% off",
+  sub: "Select styles, previously marked.",
+  image: null as string | null, // e.g. "/home/hero.jpg" — 1600×900 or larger
+  chips: [
+    { label: "Bras from $25", href: "/shop?c=bras" },
+    { label: "Sleep & lounge from $30", href: "/shop?c=sleepwear" },
+    { label: "Panties from $12", href: "/shop?c=bottoms" },
+    { label: "Sets from $40", href: "/shop?c=sets" },
+  ],
+};
+
+export const sections = {
+  onRepeat: { title: "On repeat", sub: "The styles our customers keep coming back for." },
+  mostLoved: { title: "Our most loved styles" },
+  fallFor: { title: "Styles to fall for" },
+  justLanded: { title: "Just landed", cta: "Shop new arrivals", href: "/shop?f=new" },
+};
+
+export const cozyShop = {
+  title: "The Cozy Shop",
+  body: "Soft nights, slow mornings. New sleep and lounge arrivals that are dangerously comfortable.",
+  note: "Sizes XS–3X",
+  cta: "Shop sleep & lounge",
+  href: "/shop?c=sleepwear",
+};
+
+export const categories = [
+  { label: "Bras", href: "/shop?c=bras", image: null as string | null },
+  { label: "Bralettes", href: "/shop?c=bralettes", image: null as string | null },
+  { label: "Panties", href: "/shop?c=bottoms", image: null as string | null },
+  { label: "Sets", href: "/shop?c=sets", image: null as string | null },
+  { label: "Sleep & lounge", href: "/shop?c=sleepwear", image: null as string | null },
+];
+
+export const edit = {
+  title: "The Mireya Edit",
+  sub: "Our signature pieces, back in new colors and with even more love.",
+  image: null as string | null, // wide campaign image, 1600×800
+  primary: { label: "Explore the campaign", href: "/shop?f=new" },
+  secondary: { label: "Shop the edit", href: "/shop" },
+};
+
+export const campaignImage = null as string | null; // second full-width image, 1600×800
+
+export const fitQuiz = {
+  title: "Your perfect fit",
+  italic: "is closer than you think",
+  body: "Answer five quick questions and we'll match you with styles made for your shape.",
+  cta: "Find my fit",
+  href: "/size-guide",
+  image: null as string | null,
+};
+
+export const justLandedImages: (string | null)[] = [null, null, null]; // three portrait images, 900×1200
+
+export const gifts = {
+  title: "Gifts she'll actually love",
+  body: "Cozy sleep sets, soft lace, little luxuries. Find the perfect something for everyone on your list.",
+  cta: "Shop gifts",
+  href: "/shop?c=sets",
+};
+
+export const trust = [
+  { title: "Free shipping", body: "On US orders over $75" },
+  { title: "Free exchanges", body: "Within 30 days of delivery" },
+];
+
+export const tagline = "Made to be felt, not just seen.";
