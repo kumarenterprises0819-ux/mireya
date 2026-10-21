@@ -40,18 +40,18 @@ export default async function HomePage() {
           src={hero.image}
           alt="Mireya campaign"
           priority
-          className="flex min-h-[78vh] items-center sm:rounded-2xl lg:min-h-[86vh]"
+          className="flex min-h-[78vh] items-start sm:rounded-2xl lg:aspect-[16/9] lg:min-h-0"
         >
           <div
-            className={`relative z-10 flex w-full justify-center px-6 py-16 text-center lg:justify-end lg:px-24 lg:text-center ${
+            className={`relative z-10 flex w-full justify-center px-6 pt-10 pb-16 text-center lg:justify-end lg:px-24 lg:pt-[5%] lg:text-center ${
               hero.textOnImage === "light" ? "text-white" : "text-ink"
             }`}
           >
             <div className="max-w-xl">
-              <p className={`font-display text-3xl italic sm:text-4xl ${hero.textOnImage === "light" ? "text-white" : "text-wine"}`}>
+              <p className={`font-display text-2xl italic sm:text-3xl ${hero.textOnImage === "light" ? "text-white" : "text-wine"}`}>
                 {hero.eyebrow}
               </p>
-              <h1 className="mt-2 font-display text-[clamp(3.5rem,9vw,8.5rem)] leading-[0.95] tracking-tightest">
+              <h1 className="mt-1 whitespace-nowrap font-display text-[clamp(3rem,7vw,6.5rem)] leading-[0.95] tracking-tightest">
                 {hero.headline}
               </h1>
               <p className={`mt-4 text-[15px] ${hero.textOnImage === "light" ? "text-white/80" : "text-ink/70"}`}>{hero.sub}</p>
@@ -60,11 +60,7 @@ export default async function HomePage() {
                   <Link
                     key={c.label}
                     href={c.href}
-                    className={`px-4 py-3.5 text-center text-[13px] font-medium uppercase tracking-wide transition-colors ${
-                      hero.textOnImage === "light"
-                        ? "bg-white text-ink hover:bg-petal"
-                        : "bg-rose text-white hover:bg-rose-deep"
-                    }`}
+                    className="bg-white px-4 py-3.5 text-center text-[13px] font-medium uppercase tracking-wide text-ink transition-colors hover:bg-petal"
                   >
                     {c.label}
                   </Link>
