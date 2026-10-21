@@ -75,7 +75,7 @@ export default async function HomePage() {
       {/* ---------- Cozy shop banner ---------- */}
       <section className="container-site">
         <div className="rounded-2xl bg-ink px-6 py-16 text-center text-porcelain sm:py-24">
-          <h2 className="font-display text-4xl italic text-rose sm:text-5xl lg:text-6xl">{cozyShop.title}</h2>
+          <h2 className="section-title">{cozyShop.title}</h2>
           <p className="mx-auto mt-4 max-w-xl text-[15px] text-porcelain/80">{cozyShop.body}</p>
           <p className="mt-2 text-[13px] text-porcelain/50">{cozyShop.note}</p>
           <Link
@@ -89,7 +89,7 @@ export default async function HomePage() {
 
       {/* ---------- Categories ---------- */}
       <section className="py-14">
-        <h2 className="text-center font-display text-4xl italic text-rose sm:text-5xl lg:text-6xl">Categories to love</h2>
+        <h2 className="text-center section-title">Categories to love</h2>
         <div className="mt-8 flex snap-x gap-4 overflow-x-auto px-4 pb-3 sm:px-6 lg:mx-auto lg:max-w-site lg:px-8">
           {categories.map((c) => (
             <Link key={c.label} href={c.href} className="group w-[66vw] shrink-0 snap-start sm:w-[38vw] lg:w-[calc((100%-4rem)/5)]">
@@ -104,7 +104,7 @@ export default async function HomePage() {
       <section className="container-site">
         <ImageSlot src={edit.image} alt={edit.title} className="aspect-[4/5] rounded-2xl sm:aspect-[16/7] lg:aspect-[21/9]" sizes="100vw" />
         <div className="py-10 text-center">
-          <h2 className="font-display text-4xl italic text-rose sm:text-5xl lg:text-6xl">{edit.title}</h2>
+          <h2 className="section-title">{edit.title}</h2>
           <p className="mx-auto mt-2 max-w-md font-display text-xl italic text-ink/70">{edit.sub}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
@@ -135,7 +135,7 @@ export default async function HomePage() {
       <section className="container-site py-14">
         <div className="grid overflow-hidden rounded-2xl border border-ink/10 lg:grid-cols-2">
           <div className="flex flex-col items-center justify-center px-6 py-12 text-center lg:px-14">
-            <h2 className="font-display text-4xl italic text-rose sm:text-5xl lg:text-6xl">{fitQuiz.title}</h2>
+            <h2 className="section-title">{fitQuiz.title}</h2>
             <p className="mt-1 font-display text-2xl italic text-ink/70">{fitQuiz.italic}</p>
             <p className="mt-4 max-w-sm text-[15px] text-ink/70">{fitQuiz.body}</p>
             <Link
@@ -154,7 +154,7 @@ export default async function HomePage() {
 
       {/* ---------- Just landed ---------- */}
       <section className="container-site py-10 text-center">
-        <h2 className="font-display text-4xl italic text-rose sm:text-5xl lg:text-6xl">{sections.justLanded.title}</h2>
+        <h2 className="section-title">{sections.justLanded.title}</h2>
         <div className="mt-8 grid grid-cols-3 gap-3 sm:gap-4">
           {justLandedImages.map((src, i) => (
             <ImageSlot key={i} src={src} alt={`New arrival ${i + 1}`} className="aspect-[3/4] rounded-xl" sizes="33vw" />
@@ -171,7 +171,7 @@ export default async function HomePage() {
       {/* ---------- Gifts banner ---------- */}
       <section className="container-site pt-6">
         <div className="rounded-2xl bg-ink px-6 py-16 text-center text-porcelain sm:py-24">
-          <h2 className="font-display text-4xl italic text-rose sm:text-5xl lg:text-6xl">{gifts.title}</h2>
+          <h2 className="section-title">{gifts.title}</h2>
           <p className="mx-auto mt-4 max-w-xl text-[15px] text-porcelain/80">{gifts.body}</p>
           <Link
             href={gifts.href}

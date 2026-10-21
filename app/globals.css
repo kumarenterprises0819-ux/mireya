@@ -6,7 +6,7 @@
   --ink: #1c1017;
   --rose: #b03a6a;
   --petal: #f9e7eb;
-  --porcelain: #fffbfa;
+  --porcelain: #fff8f3;
   --wine: #5e1b33;
 }
 
@@ -38,6 +38,8 @@
   .btn-outline { @apply btn border border-ink/20 bg-transparent hover:border-ink; }
   .input { @apply w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-[15px] placeholder:text-ink/40 focus:border-ink; }
   .label { @apply mb-1.5 block text-sm text-ink/70; }
+  /* Section heading: Cormorant Garamond 44.15pt (59px), tracking -40, brand pink */
+  .section-title { @apply font-heading italic font-medium text-rose tracking-heading text-[40px] leading-none sm:text-[59px]; }
 }
 
 /* Soft shimmer for placeholder product art */
