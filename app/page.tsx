@@ -96,17 +96,18 @@ export default async function HomePage() {
         <ImageSlot src={edit.image} alt={edit.title} className="aspect-[4/5] rounded-2xl sm:aspect-[16/7] lg:aspect-[21/9]" sizes="100vw" />
         <div className="py-10 text-center">
           <h2 className="section-title">{edit.title}</h2>
-          <p className="mx-auto mt-2 max-w-md font-display text-xl italic text-ink/70">{edit.sub}</p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
+          {/* Zapfino Extra LT Pro 49pt (65px), tracking -40 */}
+          <p className="mx-auto mt-3 font-script text-[32px] leading-[1.4] tracking-heading text-rose sm:text-[65px]">{edit.sub}</p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-24 gap-y-4">
             <Link
               href={edit.primary.href}
-              className="bg-ink px-7 py-3 text-[13px] font-medium uppercase tracking-wide text-porcelain hover:bg-wine"
+              className="bg-black px-8 py-3 font-display text-[24px] font-medium leading-none text-white transition-colors hover:bg-[#262626]"
             >
               {edit.primary.label}
             </Link>
             <Link
               href={edit.secondary.href}
-              className="border border-ink px-7 py-3 text-[13px] font-medium uppercase tracking-wide hover:bg-petal"
+              className="font-display text-[24px] font-medium uppercase leading-none text-ink hover:text-rose"
             >
               {edit.secondary.label}
             </Link>

@@ -24,6 +24,13 @@ const amandine = localFont({
   display: "swap",
 });
 
+/** Script accent lines (e.g. under "The Mireya Edit"): Zapfino Extra LT Pro, served from public/fonts. */
+const zapfino = localFont({
+  src: "../public/fonts/ZapfinoExtraLTPro.woff2",
+  variable: "--font-zapfino",
+  display: "swap",
+});
+
 /** Section headings ("On repeat", "The Cozy Shop", ...): Cormorant Garamond from Google Fonts. */
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -55,7 +62,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${amandine.variable} ${cormorant.variable} ${rajdhani.variable}`}>
+    <html lang="en" className={`${amandine.variable} ${cormorant.variable} ${rajdhani.variable} ${zapfino.variable}`}>
       <body className="min-h-screen flex flex-col">
         <Header />
         <main className="flex-1">{children}</main>
