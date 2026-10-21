@@ -4,6 +4,7 @@ import ProductRow from "@/components/ProductRow";
 import { getProducts } from "@/lib/products";
 import {
   hero,
+  savingsStrip,
   sections,
   cozyShop,
   categories,
@@ -36,39 +37,77 @@ export default async function HomePage() {
             <ImageSlot src={hero.image} alt="Softness, worn close — silk, lace, loungewear" priority className="aspect-[16/9] sm:rounded-2xl" />
           </Link>
         ) : (
-        <ImageSlot
-          src={hero.image}
-          alt="Mireya campaign"
-          priority
-          className="flex min-h-[78vh] items-center sm:rounded-2xl lg:aspect-[16/9] lg:min-h-0"
-        >
-          <div
-            className={`relative z-10 flex w-full justify-center px-6 py-16 text-center lg:justify-end lg:px-24 lg:text-center ${
-              hero.textOnImage === "light" ? "text-white" : "text-ink"
-            }`}
-          >
-            <div className="max-w-xl">
-              <p className={`font-display text-2xl italic sm:text-3xl ${hero.textOnImage === "light" ? "text-white" : "text-wine"}`}>
-                {hero.eyebrow}
-              </p>
-              <h1 className="mt-1 whitespace-nowrap font-display text-[clamp(3rem,7vw,6.5rem)] leading-[0.95] tracking-tightest">
-                {hero.headline}
-              </h1>
-              <p className={`mt-4 text-[15px] ${hero.textOnImage === "light" ? "text-white/80" : "text-ink/70"}`}>{hero.sub}</p>
-              <div className="mx-auto mt-9 grid max-w-lg grid-cols-2 gap-3">
-                {hero.chips.map((c) => (
-                  <Link
-                    key={c.label}
-                    href={c.href}
-                    className="bg-white px-4 py-3.5 text-center text-[13px] font-medium uppercase tracking-wide text-ink transition-colors hover:bg-petal"
-                  >
-                    {c.label}
-                  </Link>
-                ))}
+          <>
+            {/* ---- Phone: text panel on top, photo below ---- */}
+            <div className="lg:hidden">
+              {savingsStrip && (
+                <Link
+                  href={savingsStrip.href}
+                  className="mx-4 mb-3 flex items-center justify-between rounded-md border border-ink/15 bg-white px-4 py-3 font-detail text-[14px] font-semibold tracking-normal"
+                >
+                  <span className="flex items-center gap-2">
+                    <TagIcon /> {savingsStrip.text}
+                  </span>
+                  <span className="underline underline-offset-2">{savingsStrip.linkLabel} ›</span>
+                </Link>
+              )}
+              <div className="bg-[#3b0f23] px-5 py-8 text-center text-white">
+                <p className="font-heading text-[22px] italic">{hero.eyebrow}!</p>
+                <h1 className="mt-1 font-heading text-[26px] leading-none">
+                  Up to
+                  <span className="mt-1 block text-[52px] font-medium leading-none">{hero.headline.replace(/^up to\s*/i, "").toUpperCase()}</span>
+                </h1>
+                <p className="mt-3 font-detail text-[13px] tracking-normal text-white/85">{hero.sub}</p>
+                <div className="mt-5 grid grid-cols-2 gap-2.5">
+                  {hero.chips.map((c) => (
+                    <Link
+                      key={c.label}
+                      href={c.href}
+                      className="rounded-sm bg-rose px-2 py-2.5 font-detail text-[15px] font-medium tracking-normal text-white hover:bg-rose-deep"
+                    >
+                      {c.label}
+                    </Link>
+                  ))}
+                </div>
               </div>
+              <ImageSlot src={hero.mobileImage ?? hero.image} alt="Mireya campaign" priority className="aspect-[4/5]" sizes="100vw" />
             </div>
-          </div>
-        </ImageSlot>
+
+            {/* ---- Desktop: text over the photo ---- */}
+            <ImageSlot
+              src={hero.image}
+              alt="Mireya campaign"
+              priority
+              className="hidden items-center sm:rounded-2xl lg:flex lg:aspect-[16/9]"
+            >
+              <div
+                className={`relative z-10 flex w-full justify-center px-6 py-16 text-center lg:justify-end lg:px-24 lg:text-center ${
+                  hero.textOnImage === "light" ? "text-white" : "text-ink"
+                }`}
+              >
+                <div className="max-w-xl">
+                  <p className={`font-display text-2xl italic sm:text-3xl ${hero.textOnImage === "light" ? "text-white" : "text-wine"}`}>
+                    {hero.eyebrow}
+                  </p>
+                  <h1 className="mt-1 whitespace-nowrap font-display text-[clamp(3rem,7vw,6.5rem)] leading-[0.95] tracking-tightest">
+                    {hero.headline}
+                  </h1>
+                  <p className={`mt-4 text-[15px] ${hero.textOnImage === "light" ? "text-white/80" : "text-ink/70"}`}>{hero.sub}</p>
+                  <div className="mx-auto mt-9 grid max-w-lg grid-cols-2 gap-3">
+                    {hero.chips.map((c) => (
+                      <Link
+                        key={c.label}
+                        href={c.href}
+                        className="bg-white px-4 py-3.5 text-center text-[13px] font-medium uppercase tracking-wide text-ink transition-colors hover:bg-petal"
+                      >
+                        {c.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </ImageSlot>
+          </>
         )}
       </section>
 
@@ -220,5 +259,14 @@ function SplitBanner({
       </div>
       <ImageSlot src={image} alt={title} className="aspect-[4/3] lg:aspect-auto" sizes="(min-width:1024px) 33vw, 100vw" />
     </div>
+  );
+}
+
+function TagIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b03a6a" strokeWidth="1.8" aria-hidden>
+      <path d="M3 12V4h8l9 9-8 8-9-9Z" strokeLinejoin="round" />
+      <circle cx="7.5" cy="8.5" r="1.3" fill="#b03a6a" stroke="none" />
+    </svg>
   );
 }
