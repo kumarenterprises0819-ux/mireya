@@ -11,6 +11,11 @@ export const promoBar = {
   href: "/shop?f=sale",
 };
 
+/** Small "Savings available" strip shown under the header on phones. Set to null to hide. */
+export const savingsStrip = { text: "Savings available", linkLabel: "View all", href: "/shop?f=sale" } as
+  | { text: string; linkLabel: string; href: string }
+  | null;
+
 export const hero = {
   // "image" = the photo already contains the text, show it alone (current banner).
   // "overlay" = show eyebrow/headline/chips on top of the photo.
@@ -18,7 +23,8 @@ export const hero = {
   eyebrow: "Holiday savings",
   headline: "Up to 40% off",
   sub: "Select styles, previously marked.",
-  image: "/home/hero.jpg" as string | null, // 16:9, 2400×1350; model on the left, text goes top-right
+  image: "/home/hero.jpg" as string | null, // desktop: 16:9, 2400×1350; model on the left, text goes top-right
+  mobileImage: null as string | null, // phone: portrait 4:5, 1200×1500 (e.g. "/home/hero-mobile.jpg"); falls back to `image`
   textOnImage: "light" as "dark" | "light", // set to "light" when your photo is dark so text turns white
   chips: [
     { label: "Bras from $25", href: "/shop?c=bras" },
