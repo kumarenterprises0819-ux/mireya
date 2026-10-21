@@ -34,9 +34,8 @@ export const sections = {
 
 export const cozyShop = {
   title: "The Cozy Shop",
-  body: "Soft nights, slow mornings. New sleep and lounge arrivals that are dangerously comfortable.",
-  note: "Sizes XS–3X",
-  cta: "Shop sleep & lounge",
+  body: "for soft nights and slow mornings.",
+  cta: "Shop the cozy",
   href: "/shop?c=sleepwear",
   image: null as string | null, // right-hand photo, 1000×800 or larger (e.g. "/home/cozy.jpg")
 };
