@@ -54,7 +54,7 @@ export const categories = [
 export const edit = {
   title: "The Mireya Edit",
   sub: "Our signature pieces, back in new colors and even more lace",
-  image: null as string | null, // wide campaign image, 1600×800
+  image: "/home/edit.webp" as string | null, // wide campaign image, 21:9, 2400×1029
   primary: { label: "Explore the Campaign", href: "/shop?f=new" },
   secondary: { label: "Shop the edit", href: "/shop" },
 };
