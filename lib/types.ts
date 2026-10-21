@@ -1,4 +1,4 @@
-export type Category = "bras" | "bralettes" | "sets" | "bottoms" | "sleepwear";
+export type Category = "bras" | "bralettes" | "sets" | "bottoms" | "sleepwear" | "swim";
 
 export type Product = {
   id: string;

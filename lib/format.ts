@@ -8,6 +8,7 @@ export const CATEGORY_LABELS: Record<string, string> = {
   sets: "Sets",
   bottoms: "Panties",
   sleepwear: "Sleep & lounge",
+  swim: "Swim",
 };
 
 export function orderNumberLabel(n: number) {
