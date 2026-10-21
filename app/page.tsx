@@ -95,7 +95,7 @@ export default async function HomePage() {
 
       {/* ---------- The Mireya Edit ---------- */}
       <section className="container-site">
-        <ImageSlot src={edit.image} alt={edit.title} className="aspect-[4/5] rounded-2xl sm:aspect-[16/7] lg:aspect-[21/9]" sizes="100vw" />
+        <ImageSlot src={edit.image} alt={edit.title} className="aspect-[4/5] rounded-2xl sm:aspect-[16/9]" sizes="100vw" />
         <div className="py-10 text-center">
           <h2 className="section-title">{edit.title}</h2>
           {/* Zapfino Extra LT Pro 49pt (65px), tracking -40 */}
