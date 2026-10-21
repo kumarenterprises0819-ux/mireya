@@ -10,104 +10,111 @@ const socials = [
   { label: "Facebook", href: "https://facebook.com/" },
 ];
 
+/* Footer text is Rajdhani: headings SemiBold (600), everything else Medium (500). */
+
 export default function Footer() {
   return (
-    <footer className="mt-20">
+    <footer className="mt-20 font-detail tracking-normal">
       {/* Trust row */}
-      <div className="border-y border-ink/10">
-        <div className="container-site grid grid-cols-2 gap-6 py-6 sm:max-w-2xl">
-          {trust.map((t) => (
-            <div key={t.title} className="text-center">
-              <p className="text-[14px] font-medium">{t.title}</p>
-              <p className="text-[13px] text-ink/60">{t.body}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Tagline */}
-      <p className="container-site py-14 text-center section-title">{tagline}</p>
-
-      {/* Columns */}
-      <div className="border-t border-ink/10 bg-petal/50">
-        <div className="container-site grid gap-10 py-14 md:grid-cols-[1.2fr_1fr_1fr_1.2fr]">
-          <div className="space-y-6 text-[14px]">
+      <div className="container-site flex flex-wrap justify-center gap-x-24 gap-y-5 py-7">
+        {trust.map((t, i) => (
+          <div key={t.title} className="flex items-start gap-3">
+            {i === 0 ? <TruckIcon /> : <ReturnIcon />}
             <div>
-              <p className="font-medium">Shipping & returns</p>
-              <p className="mt-1 text-ink/65">Free US shipping on orders over $75. Easy 30-day exchanges.</p>
-            </div>
-            <div>
-              <p className="font-medium">Fit help</p>
-              <p className="mt-1 text-ink/65">
-                Not sure of your size? Our{" "}
-                <Link href="/size-guide" className="underline underline-offset-2 hover:text-rose">
-                  fit guide
-                </Link>{" "}
-                makes it simple.
-              </p>
-            </div>
-            <div>
-              <p className="font-medium">Get in touch</p>
-              <p className="mt-1 text-ink/65">
-                Questions or feedback?{" "}
-                <a href="mailto:hello@mireya.com" className="underline underline-offset-2 hover:text-rose">
-                  We'd love to hear from you.
-                </a>
-              </p>
+              <p className="text-[15px] font-semibold leading-tight">{t.title}</p>
+              <p className="text-[14px] font-medium text-ink/70">{t.body}</p>
             </div>
           </div>
+        ))}
+      </div>
 
+      {/* Tagline: Zapfino Extra LT Pro 55px, brand pink */}
+      <p className="container-site py-10 text-center font-script text-[30px] leading-[1.5] tracking-heading text-rose sm:text-[55px]">
+        {tagline}
+      </p>
+
+      {/* Columns */}
+      <div className="container-site grid gap-12 py-10 md:grid-cols-[1.3fr_1fr_1fr]">
+        <div className="space-y-6 text-[15px]">
+          <div>
+            <p className="font-semibold">Shipping &amp; Returns</p>
+            <p className="font-medium text-ink/75">Free US shipping on orders over $75. Easy 30-day returns.</p>
+          </div>
+          <div>
+            <p className="font-semibold">Fit Help</p>
+            <p className="font-medium text-ink/75">
+              Not sure of your size? Our{" "}
+              <Link href="/size-guide" className="underline underline-offset-2 hover:text-rose">
+                fit guide
+              </Link>{" "}
+              makes it simple.
+            </p>
+          </div>
+          <div>
+            <p className="font-semibold">Get in Touch</p>
+            <p className="font-medium text-ink/75">
+              Questions or feedback?{" "}
+              <a href="mailto:hello@mireya.com" className="underline underline-offset-2 hover:text-rose">
+                We&apos;d love to hear from you.
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <div className="space-y-8">
           <FooterCol
-            title="About Mireya"
+            title="About mireya"
             links={[
-              ["/about", "Our story"],
-              ["/shop?f=new", "New arrivals"],
-              ["/shop?f=best", "Best sellers"],
-              ["/shop?f=sale", "Sale"],
+              ["/about", "Our Story"],
+              ["/shop?f=new", "The mireya Journal"],
+              ["/shop?f=best", "Reviews"],
+              ["/about", "Press"],
             ]}
           />
           <FooterCol
             title="Help"
             links={[
-              ["mailto:hello@mireya.com", "Customer service"],
-              ["/size-guide", "Size & fit guide"],
-              ["/policies/shipping-returns", "Shipping & returns"],
+              ["mailto:hello@mireya.com", "Customer Service"],
+              ["/size-guide", "Size & Fit Guide"],
+              ["/policies/shipping-returns", "Shipping & Returns"],
               ["/policies/shipping-returns", "FAQs"],
-              ["mailto:hello@mireya.com", "Track my order"],
+              ["mailto:hello@mireya.com", "Track My Order"],
             ]}
           />
-
-          <div>
-            <p className="font-display text-2xl italic text-rose">New drops first to the list</p>
-            <p className="mt-2 text-[14px] text-ink/65">Early access and launch-day pricing. No spam, ever.</p>
-            <div className="mt-4">
-              <Waitlist compact />
-            </div>
-            <div className="mt-6 flex flex-wrap gap-4 text-[13px]">
-              {socials.map((s) => (
-                <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="hover:text-rose">
-                  {s.label}
-                </a>
-              ))}
-            </div>
-          </div>
         </div>
 
-        <div className="container-site flex flex-col gap-3 border-t border-ink/10 py-6 text-[12px] text-ink/60 sm:flex-row sm:items-center sm:justify-between">
-          <Logo className="h-8 w-auto text-rose" />
-          <div className="flex flex-wrap gap-4">
-            <Link href="/policies/terms" className="hover:text-rose">
-              Terms of use
-            </Link>
-            <Link href="/policies/privacy" className="hover:text-rose">
-              Privacy policy
-            </Link>
-            <Link href="/policies/privacy" className="hover:text-rose">
-              Do not sell or share my personal information
-            </Link>
+        <div>
+          <p className="text-[15px] font-semibold">New drops first to the list</p>
+          <div className="mt-3">
+            <Waitlist compact />
           </div>
-          <p>© {new Date().getFullYear()} Mireya. All rights reserved.</p>
+          <div className="mt-6 flex flex-wrap gap-4 text-[15px] font-medium">
+            {socials.map((s) => (
+              <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="hover:text-rose">
+                {s.label}
+              </a>
+            ))}
+          </div>
         </div>
+      </div>
+
+      <div className="container-site flex flex-col gap-4 py-8 text-[13px] font-medium sm:flex-row sm:items-center sm:justify-between">
+        <Logo className="h-9 w-auto text-rose" />
+        <div className="flex flex-wrap gap-4">
+          <Link href="/policies/terms" className="hover:text-rose">
+            Terms of Use
+          </Link>
+          <Link href="/policies/privacy" className="hover:text-rose">
+            Privacy Policy
+          </Link>
+          <Link href="/policies/terms" className="hover:text-rose">
+            Text Terms
+          </Link>
+          <Link href="/policies/privacy" className="hover:text-rose">
+            Do Not Sell or Share My Personal Information
+          </Link>
+        </div>
+        <p className="text-ink/60">© {new Date().getFullYear()} mireya. All rights reserved.</p>
       </div>
     </footer>
   );
@@ -116,8 +123,8 @@ export default function Footer() {
 function FooterCol({ title, links }: { title: string; links: [string, string][] }) {
   return (
     <div>
-      <p className="text-[14px] font-medium">{title}</p>
-      <ul className="mt-3 space-y-2 text-[14px] text-ink/65">
+      <p className="text-[15px] font-semibold">{title}</p>
+      <ul className="mt-2 space-y-1.5 text-[15px] font-medium">
         {links.map(([href, label]) => (
           <li key={label}>
             <Link href={href} className="hover:text-rose">
@@ -127,5 +134,23 @@ function FooterCol({ title, links }: { title: string; links: [string, string][] 
         ))}
       </ul>
     </div>
+  );
+}
+
+function TruckIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="mt-0.5 shrink-0" aria-hidden>
+      <path d="M3 7h10v8H3zM13 10h4l3 3v2h-7z" strokeLinejoin="round" />
+      <circle cx="7" cy="17" r="1.6" />
+      <circle cx="17" cy="17" r="1.6" />
+    </svg>
+  );
+}
+
+function ReturnIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="mt-0.5 shrink-0" aria-hidden>
+      <path d="M4 9h13l-3-3M20 15H7l3 3" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }
