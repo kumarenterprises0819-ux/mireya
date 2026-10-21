@@ -22,7 +22,7 @@ const config: Config = {
         tightest: "-0.04em",
       },
       maxWidth: {
-        site: "1320px",
+        site: "1800px",
       },
     },
   },
