@@ -1,32 +1,43 @@
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
-import { getProducts } from "@/lib/products";
+import { getProducts, type ProductFilter } from "@/lib/products";
 import { CATEGORY_LABELS } from "@/lib/format";
 
 export const revalidate = 60;
 
-export function generateMetadata({ searchParams }: { searchParams: { c?: string } }) {
-  const label = searchParams.c ? CATEGORY_LABELS[searchParams.c] : null;
+const FILTER_LABELS: Record<ProductFilter, string> = { sale: "Sale", new: "New arrivals", best: "Best sellers" };
+
+type Params = { c?: string; f?: string };
+
+export function generateMetadata({ searchParams }: { searchParams: Params }) {
+  const label = searchParams.c ? CATEGORY_LABELS[searchParams.c] : searchParams.f ? FILTER_LABELS[searchParams.f as ProductFilter] : null;
   return { title: label ? `Shop ${label}` : "Shop all" };
 }
 
-export default async function ShopPage({ searchParams }: { searchParams: { c?: string } }) {
+export default async function ShopPage({ searchParams }: { searchParams: Params }) {
   const category = searchParams.c && CATEGORY_LABELS[searchParams.c] ? searchParams.c : undefined;
-  const products = await getProducts({ category });
+  const filter = searchParams.f && FILTER_LABELS[searchParams.f as ProductFilter] ? (searchParams.f as ProductFilter) : undefined;
+  const products = await getProducts({ category, filter });
 
   return (
     <div className="container-site py-12">
       <h1 className="font-display text-5xl tracking-tightest sm:text-6xl">
-        {category ? CATEGORY_LABELS[category] : "Everything"}
+        {category ? CATEGORY_LABELS[category] : filter ? FILTER_LABELS[filter] : "Everything"}
       </h1>
 
       <div className="mt-6 flex flex-wrap gap-2">
-        <FilterChip href="/shop" active={!category}>
+        <FilterChip href="/shop" active={!category && !filter}>
           All
         </FilterChip>
         {Object.entries(CATEGORY_LABELS).map(([c, label]) => (
           <FilterChip key={c} href={`/shop?c=${c}`} active={category === c}>
             {label}
+          </FilterChip>
+        ))}
+        <span className="mx-1 hidden self-center text-ink/20 sm:inline">|</span>
+        {(Object.keys(FILTER_LABELS) as ProductFilter[]).map((f) => (
+          <FilterChip key={f} href={`/shop?f=${f}`} active={filter === f}>
+            {FILTER_LABELS[f]}
           </FilterChip>
         ))}
       </div>

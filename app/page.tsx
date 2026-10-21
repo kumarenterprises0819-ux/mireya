@@ -1,120 +1,172 @@
 import Link from "next/link";
-import ProductCard from "@/components/ProductCard";
-import Waitlist from "@/components/Waitlist";
+import ImageSlot from "@/components/ImageSlot";
+import ProductRow from "@/components/ProductRow";
 import { getProducts } from "@/lib/products";
+import {
+  hero,
+  sections,
+  cozyShop,
+  categories,
+  edit,
+  campaignImage,
+  fitQuiz,
+  justLandedImages,
+  gifts,
+} from "@/lib/home";
 
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const featured = await getProducts({ featured: true, limit: 8 });
-  const latest = featured.length ? featured : await getProducts({ limit: 8 });
+  const [best, loved, newest, sale] = await Promise.all([
+    getProducts({ featured: true, limit: 10 }),
+    getProducts({ limit: 10 }),
+    getProducts({ filter: "new", limit: 10 }),
+    getProducts({ filter: "sale", limit: 10 }),
+  ]);
+  const onRepeat = best.length ? best : loved;
+  const fallFor = sale.length >= 4 ? sale : [...sale, ...newest.filter((p) => !sale.some((x) => x.id === p.id))].slice(0, 10);
 
   return (
     <>
-      {/* Hero */}
-      <section className="bg-petal">
-        <div className="container-site grid items-end gap-10 py-16 md:grid-cols-[1.1fr_0.9fr] md:py-24">
-          <div>
-            <h1 className="font-display text-[clamp(3rem,9vw,7.5rem)] leading-[0.92] tracking-tightest">
-              Lingerie
-              <br />
-              <em className="text-rose">made to be</em>
-              <br />
-              lived in.
+      {/* ---------- Offer hero ---------- */}
+      <section className="container-site pt-4">
+        <ImageSlot
+          src={hero.image}
+          alt="Mireya holiday campaign"
+          priority
+          className="flex min-h-[520px] items-center rounded-2xl sm:min-h-[560px] lg:min-h-[640px]"
+        >
+          <div className="relative z-10 w-full px-6 py-14 text-center sm:px-12 lg:px-20 lg:text-left">
+            <p className="font-display text-2xl italic text-wine">{hero.eyebrow}</p>
+            <h1 className="mt-2 font-display text-[clamp(3.2rem,9vw,7rem)] leading-[0.95] tracking-tightest text-ink">
+              {hero.headline}
             </h1>
-            <p className="mt-8 max-w-md text-lg text-ink/75">
-              Bras, bralettes and sleep sets in sizes XS to 3X. Soft enough for the whole day, pretty enough that
-              you&apos;ll want to be seen in them.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/shop" className="btn-primary py-4 px-8 text-base">
-                Shop the collection
-              </Link>
-              <Link href="/size-guide" className="btn-outline py-4 px-8 text-base">
-                Find your size
-              </Link>
+            <p className="mt-3 text-[15px] text-ink/70">{hero.sub}</p>
+            <div className="mx-auto mt-8 grid max-w-md grid-cols-2 gap-3 lg:mx-0">
+              {hero.chips.map((c) => (
+                <Link
+                  key={c.label}
+                  href={c.href}
+                  className="rounded-full bg-rose px-4 py-3 text-center text-[14px] font-medium text-white transition-colors hover:bg-rose-deep"
+                >
+                  {c.label}
+                </Link>
+              ))}
             </div>
           </div>
+        </ImageSlot>
+      </section>
 
-          {/* Hero art block: replace with your campaign photo (public/hero.jpg) */}
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-rose">
-            <div className="absolute inset-0 art-placeholder opacity-90" />
-            <div className="absolute inset-x-0 bottom-0 p-6">
-              <p className="font-display text-3xl italic text-wine">The first drop</p>
-              <p className="text-wine/80">Ten styles, five colors. Limited run.</p>
-            </div>
-          </div>
+      {/* ---------- On repeat ---------- */}
+      <ProductRow title={sections.onRepeat.title} sub={sections.onRepeat.sub} products={onRepeat} href="/shop?f=best" />
+
+      {/* ---------- Cozy shop banner ---------- */}
+      <section className="container-site">
+        <div className="rounded-2xl bg-ink px-6 py-14 text-center text-porcelain sm:py-16">
+          <h2 className="font-display text-4xl italic text-rose sm:text-5xl">{cozyShop.title}</h2>
+          <p className="mx-auto mt-4 max-w-xl text-[15px] text-porcelain/80">{cozyShop.body}</p>
+          <p className="mt-2 text-[13px] text-porcelain/50">{cozyShop.note}</p>
+          <Link
+            href={cozyShop.href}
+            className="mt-7 inline-block bg-porcelain px-7 py-3 text-[13px] font-medium uppercase tracking-wide text-ink transition-colors hover:bg-petal"
+          >
+            {cozyShop.cta}
+          </Link>
         </div>
       </section>
 
-      {/* Category strip */}
-      <section className="container-site py-14">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-          {[
-            ["bras", "Bras"],
-            ["bralettes", "Bralettes"],
-            ["sets", "Sets"],
-            ["bottoms", "Bottoms"],
-            ["sleepwear", "Sleepwear"],
-          ].map(([c, label]) => (
-            <Link
-              key={c}
-              href={`/shop?c=${c}`}
-              className="group rounded-2xl border border-ink/10 px-5 py-6 transition-colors hover:border-rose hover:bg-petal/50"
-            >
-              <p className="font-display text-2xl group-hover:text-rose">{label}</p>
-              <p className="mt-1 text-[13px] text-ink/55">Shop</p>
+      {/* ---------- Categories ---------- */}
+      <section className="py-14">
+        <h2 className="text-center font-display text-4xl italic text-rose sm:text-5xl">Categories to love</h2>
+        <div className="mt-8 flex snap-x gap-4 overflow-x-auto px-5 pb-3 sm:px-8 lg:mx-auto lg:max-w-site">
+          {categories.map((c) => (
+            <Link key={c.label} href={c.href} className="group w-[60vw] shrink-0 snap-start sm:w-[34vw] lg:w-[calc((100%-4rem)/5)]">
+              <ImageSlot src={c.image} alt={c.label} className="aspect-[4/5] rounded-xl" sizes="(min-width:1024px) 20vw, 60vw" />
+              <p className="mt-3 font-display text-2xl italic text-rose group-hover:text-rose-deep">{c.label}</p>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* Featured products */}
+      {/* ---------- The Mireya Edit ---------- */}
       <section className="container-site">
-        <div className="flex items-end justify-between">
-          <h2 className="font-display text-4xl tracking-tightest sm:text-5xl">New this week</h2>
-          <Link href="/shop" className="text-[15px] underline underline-offset-4 hover:text-rose">
-            See everything
-          </Link>
+        <ImageSlot src={edit.image} alt={edit.title} className="aspect-[4/5] rounded-2xl sm:aspect-[16/8]" sizes="100vw" />
+        <div className="py-10 text-center">
+          <h2 className="font-display text-4xl italic text-rose sm:text-5xl">{edit.title}</h2>
+          <p className="mx-auto mt-2 max-w-md font-display text-xl italic text-ink/70">{edit.sub}</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link
+              href={edit.primary.href}
+              className="bg-ink px-7 py-3 text-[13px] font-medium uppercase tracking-wide text-porcelain hover:bg-wine"
+            >
+              {edit.primary.label}
+            </Link>
+            <Link
+              href={edit.secondary.href}
+              className="border border-ink px-7 py-3 text-[13px] font-medium uppercase tracking-wide hover:bg-petal"
+            >
+              {edit.secondary.label}
+            </Link>
+          </div>
         </div>
-        {latest.length === 0 ? (
-          <div className="mt-8 rounded-2xl bg-petal p-10 text-center">
-            <p className="font-display text-2xl">No products yet.</p>
-            <p className="mt-2 text-ink/70">Add your first style from the admin page and it will appear here.</p>
-          </div>
-        ) : (
-          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
-            {latest.map((p, i) => (
-              <ProductCard key={p.id} product={p} priority={i < 4} />
-            ))}
-          </div>
-        )}
       </section>
 
-      {/* Promise */}
-      <section className="container-site mt-24 grid gap-8 md:grid-cols-3">
-        {[
-          ["Sizes XS–3X", "Every style, every size, same price. Fit notes on each product so you can shop with confidence."],
-          ["30-day exchanges", "Wrong size? Swap it free within 30 days. See the full policy for hygiene rules."],
-          ["Ships across the US", "Tracked delivery on every order, free when you spend $75 or more."],
-        ].map(([title, body]) => (
-          <div key={title} className="border-t border-ink pt-5">
-            <p className="font-display text-2xl">{title}</p>
-            <p className="mt-2 text-[15px] text-ink/70">{body}</p>
-          </div>
-        ))}
+      {/* ---------- Most loved ---------- */}
+      <ProductRow title={sections.mostLoved.title} products={loved} href="/shop" />
+
+      {/* ---------- Campaign image ---------- */}
+      <section className="container-site">
+        <ImageSlot src={campaignImage} alt="Mireya campaign" className="aspect-[4/5] rounded-2xl sm:aspect-[16/7]" sizes="100vw" />
       </section>
 
-      {/* Waitlist */}
-      <section className="container-site mt-24">
-        <div className="rounded-[2rem] bg-wine px-6 py-14 text-petal sm:px-12">
-          <h2 className="font-display text-4xl italic tracking-tightest sm:text-5xl">Be first to the next drop.</h2>
-          <p className="mt-3 max-w-lg text-petal/80">
-            Early access, launch-day pricing and the occasional very good surprise. No spam, ever.
-          </p>
-          <div className="mt-8 max-w-xl">
-            <Waitlist />
+      {/* ---------- Fit quiz ---------- */}
+      <section className="container-site py-14">
+        <div className="grid overflow-hidden rounded-2xl border border-ink/10 lg:grid-cols-2">
+          <div className="flex flex-col items-center justify-center px-6 py-12 text-center lg:px-14">
+            <h2 className="font-display text-4xl italic text-rose sm:text-5xl">{fitQuiz.title}</h2>
+            <p className="mt-1 font-display text-2xl italic text-ink/70">{fitQuiz.italic}</p>
+            <p className="mt-4 max-w-sm text-[15px] text-ink/70">{fitQuiz.body}</p>
+            <Link
+              href={fitQuiz.href}
+              className="mt-7 bg-ink px-7 py-3 text-[13px] font-medium uppercase tracking-wide text-porcelain hover:bg-wine"
+            >
+              {fitQuiz.cta}
+            </Link>
           </div>
+          <ImageSlot src={fitQuiz.image} alt="Find your fit" className="aspect-[4/3] lg:aspect-auto lg:min-h-[420px]" sizes="50vw" />
+        </div>
+      </section>
+
+      {/* ---------- Styles to fall for ---------- */}
+      <ProductRow title={sections.fallFor.title} products={fallFor} href="/shop?f=sale" />
+
+      {/* ---------- Just landed ---------- */}
+      <section className="container-site py-10 text-center">
+        <h2 className="font-display text-4xl italic text-rose sm:text-5xl">{sections.justLanded.title}</h2>
+        <div className="mt-8 grid grid-cols-3 gap-3 sm:gap-4">
+          {justLandedImages.map((src, i) => (
+            <ImageSlot key={i} src={src} alt={`New arrival ${i + 1}`} className="aspect-[3/4] rounded-xl" sizes="33vw" />
+          ))}
+        </div>
+        <Link
+          href={sections.justLanded.href}
+          className="mt-8 inline-block bg-ink px-7 py-3 text-[13px] font-medium uppercase tracking-wide text-porcelain hover:bg-wine"
+        >
+          {sections.justLanded.cta}
+        </Link>
+      </section>
+
+      {/* ---------- Gifts banner ---------- */}
+      <section className="container-site pt-6">
+        <div className="rounded-2xl bg-ink px-6 py-14 text-center text-porcelain sm:py-16">
+          <h2 className="font-display text-4xl italic text-rose sm:text-5xl">{gifts.title}</h2>
+          <p className="mx-auto mt-4 max-w-xl text-[15px] text-porcelain/80">{gifts.body}</p>
+          <Link
+            href={gifts.href}
+            className="mt-7 inline-block bg-rose px-7 py-3 text-[13px] font-medium uppercase tracking-wide text-white transition-colors hover:bg-rose-deep"
+          >
+            {gifts.cta}
+          </Link>
         </div>
       </section>
     </>
