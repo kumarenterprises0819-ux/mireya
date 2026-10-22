@@ -13,7 +13,7 @@ import {
   edit,
   campaignImage,
   fitQuiz,
-  justLandedImages,
+  justLanded,
   gifts,
 } from "@/lib/home";
 
@@ -202,17 +202,36 @@ export default async function HomePage() {
       {/* ---------- Styles to fall for ---------- */}
       <ProductRow title={sections.fallFor.title} products={fallFor} siblings={everything} href="/shop?f=sale" />
 
-      {/* ---------- Just landed ---------- */}
-      <section className="container-site py-10 text-center">
+      {/* ---------- Just landed (vertical videos) ---------- */}
+      <section className="py-10 text-center">
         <h2 className="section-title">{sections.justLanded.title}</h2>
-        <div className="mt-8 grid grid-cols-3 gap-3 sm:gap-4">
-          {justLandedImages.map((src, i) => (
-            <ImageSlot key={i} src={src} alt={`New arrival ${i + 1}`} className="aspect-[3/4] rounded-xl" sizes="33vw" />
+        <div className="mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 scroll-pl-4 sm:gap-4 sm:px-6 sm:scroll-pl-6 lg:mx-auto lg:max-w-site lg:px-8 lg:scroll-pl-8">
+          {justLanded.map((item, i) => (
+            <Link
+              key={i}
+              href={item.href}
+              className="relative aspect-[9/16] w-[74vw] shrink-0 snap-start overflow-hidden rounded-lg bg-sand sm:w-[40vw] sm:rounded-2xl lg:w-[calc((100%-3rem)/4)]"
+            >
+              {item.video ? (
+                <video
+                  src={item.video}
+                  poster={item.poster ?? undefined}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              ) : (
+                <ImageSlot src={item.poster} alt={`New arrival ${i + 1}`} className="absolute inset-0" sizes="(min-width:1024px) 25vw, 74vw" />
+              )}
+            </Link>
           ))}
         </div>
         <Link
           href={sections.justLanded.href}
-          className="mt-8 inline-block bg-ink px-7 py-3 text-[13px] font-medium uppercase tracking-wide text-porcelain hover:bg-wine"
+          className="mt-6 inline-block bg-ink px-7 py-3 text-[13px] font-medium uppercase tracking-wide text-porcelain hover:bg-wine"
         >
           {sections.justLanded.cta}
         </Link>
