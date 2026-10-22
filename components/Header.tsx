@@ -43,8 +43,9 @@ export default function Header() {
 
       {/* Main row: logo left, Shop / About centered, icons right */}
       <div className="border-b border-ink/15">
-        <div className="container-site grid h-16 grid-cols-[1fr_auto_1fr] items-center md:h-[72px]">
-          <div className="flex items-center gap-3">
+        <div className="container-site grid h-14 grid-cols-[auto_1fr_auto] items-center md:h-[72px] md:grid-cols-[1fr_auto_1fr]">
+          {/* Phone: menu button left. Desktop: logo left. */}
+          <div className="flex items-center">
             <button
               className="-ml-2 p-2 md:hidden"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -55,10 +56,15 @@ export default function Header() {
               <span className="mb-[5px] block h-[1.5px] w-5 bg-ink" />
               <span className="block h-[1.5px] w-5 bg-ink" />
             </button>
-            <Link href="/" className="text-rose" aria-label="Mireya home">
-              <Logo className="h-10 w-auto md:h-14" />
+            <Link href="/" className="hidden text-rose md:block" aria-label="Mireya home">
+              <Logo className="h-14 w-auto" />
             </Link>
           </div>
+
+          {/* Phone: logo centered */}
+          <Link href="/" className="justify-self-center text-rose md:hidden" aria-label="Mireya home">
+            <Logo className="h-9 w-auto" />
+          </Link>
 
           <nav className="hidden items-center gap-7 font-heading text-[22px] font-semibold leading-none tracking-heading text-[#9e1f55] md:flex">
             <Link href="/shop" className={pathname?.startsWith("/shop") || pathname === "/" ? "border-b border-[#9e1f55] pb-0.5" : "border-b border-transparent pb-0.5 hover:border-[#9e1f55]"}>
@@ -69,8 +75,8 @@ export default function Header() {
             </Link>
           </nav>
 
-          <div className="flex items-center justify-end gap-4">
-            <Link href="/shop" aria-label="Search" className="p-1 hover:text-rose">
+          <div className="flex items-center justify-end gap-3 md:gap-4">
+            <Link href="/shop" aria-label="Search" className="-mr-1 p-1 hover:text-rose md:mr-0">
               <SearchIcon />
             </Link>
             <Link href="/cart" aria-label="Bag" className="relative p-1 hover:text-rose">
