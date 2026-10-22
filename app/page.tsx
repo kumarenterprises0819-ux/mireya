@@ -179,9 +179,9 @@ export default async function HomePage() {
 
       {/* ---------- Fit quiz ---------- */}
       <section className="container-site py-14">
-        {/* 60 / 40 split, thin border, like the design file */}
+        {/* Phone: square GIF on top, text below. Desktop: 60/40 split, text left, GIF right. */}
         <div className="grid overflow-hidden rounded-2xl border border-ink lg:grid-cols-[3fr_2fr]">
-          <div className="flex flex-col items-center justify-center px-6 py-12 text-center lg:px-14">
+          <div className="order-2 flex flex-col items-center justify-center px-6 py-10 text-center lg:order-1 lg:px-14 lg:py-12">
             <h2 className="section-title">{fitQuiz.title}</h2>
             {/* Zapfino Extra LT Pro, tracking -40 */}
             <p className="-mt-1 font-script text-[26px] leading-[1.5] tracking-heading text-rose sm:text-[48px]">{fitQuiz.italic}</p>
@@ -195,7 +195,15 @@ export default async function HomePage() {
               {fitQuiz.cta}
             </Link>
           </div>
-          <ImageSlot src={fitQuiz.image} alt="Find your fit" className="aspect-[4/3] lg:aspect-auto lg:min-h-[460px]" sizes="(min-width:1024px) 40vw, 100vw" />
+          {/* GIF: plain <img> so the animation plays (next/image would freeze it) */}
+          <div className="relative order-1 aspect-square bg-sand p-4 lg:order-2 lg:aspect-auto lg:min-h-[460px] lg:p-0">
+            {fitQuiz.image ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={fitQuiz.image} alt="Find your fit" className="h-full w-full rounded-lg object-cover lg:rounded-none" />
+            ) : (
+              <div className="art-placeholder h-full w-full rounded-lg opacity-60 lg:rounded-none" />
+            )}
+          </div>
         </div>
       </section>
 
