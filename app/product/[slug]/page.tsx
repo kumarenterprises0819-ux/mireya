@@ -4,6 +4,7 @@ import ProductImage from "@/components/ProductImage";
 import ProductCard from "@/components/ProductCard";
 import AddToCart from "@/components/AddToCart";
 import Accordion from "@/components/Accordion";
+import MobileGallery from "@/components/MobileGallery";
 import { getProductBySlug, getProducts } from "@/lib/products";
 import { moneyCode, CATEGORY_LABELS, swatchHex } from "@/lib/format";
 
@@ -39,10 +40,22 @@ export default async function ProductPage({ params }: Props) {
   const images = product.images?.length ? product.images : [null, null];
 
   return (
-    <div className="container-site py-6 lg:py-8">
-      <div className="grid gap-8 lg:grid-cols-[1.55fr_1fr] lg:gap-12">
-        {/* ---------- Gallery: two photos side by side, more below ---------- */}
-        <div className="grid grid-cols-2 gap-2 sm:gap-3">
+    <div className="py-4 lg:container-site lg:py-8">
+      {/* ---------- Phone: title above the photos ---------- */}
+      <div className="px-4 pb-4 lg:hidden">
+        <p className="font-detail text-[13px] font-semibold uppercase tracking-wide text-ink/55">{CATEGORY_LABELS[product.category]}</p>
+        <h1 className="mt-0.5 font-heading text-[28px] font-semibold leading-tight tracking-heading text-rose">{product.name}</h1>
+        <p className="mt-1 flex items-center gap-1.5 font-detail text-[13px] text-ink/60">
+          <Stars /> (No reviews yet)
+        </p>
+      </div>
+      <div className="lg:hidden">
+        <MobileGallery images={images} alt={product.name} />
+      </div>
+
+      <div className="grid gap-6 px-4 lg:grid-cols-[1.55fr_1fr] lg:gap-12 lg:px-0">
+        {/* ---------- Desktop gallery: two photos side by side, more below ---------- */}
+        <div className="hidden grid-cols-2 gap-3 lg:grid">
           {images.map((src, i) => (
             <ProductImage
               key={i}
@@ -57,17 +70,19 @@ export default async function ProductPage({ params }: Props) {
 
         {/* ---------- Buy panel ---------- */}
         <div className="lg:sticky lg:top-36 lg:self-start">
-          <p className="font-detail text-[13px] font-semibold uppercase tracking-wide text-ink/55">
-            {CATEGORY_LABELS[product.category]}
-          </p>
-          <h1 className="mt-1 font-heading text-[32px] font-semibold leading-tight tracking-heading text-rose sm:text-[38px]">
-            {product.name}
-          </h1>
-          <p className="mt-1 flex items-center gap-1.5 font-detail text-[14px] text-ink/60">
-            <Stars /> (No reviews yet)
-          </p>
+          <div className="hidden lg:block">
+            <p className="font-detail text-[13px] font-semibold uppercase tracking-wide text-ink/55">
+              {CATEGORY_LABELS[product.category]}
+            </p>
+            <h1 className="mt-1 font-heading text-[32px] font-semibold leading-tight tracking-heading text-rose sm:text-[38px]">
+              {product.name}
+            </h1>
+            <p className="mt-1 flex items-center gap-1.5 font-detail text-[14px] text-ink/60">
+              <Stars /> (No reviews yet)
+            </p>
+          </div>
 
-          <div className="mt-5 flex items-baseline gap-3">
+          <div className="flex items-baseline gap-3 lg:mt-5">
             <p className="font-heading text-[30px] font-bold leading-none tracking-heading text-rose">{moneyCode(product.price_cents)}</p>
             {onSale && <p className="font-detail text-[16px] text-ink/45 line-through">{moneyCode(product.compare_at_cents!)}</p>}
           </div>
@@ -175,7 +190,7 @@ export default async function ProductPage({ params }: Props) {
       </div>
 
       {related.length > 0 && (
-        <section className="mt-20">
+        <section className="mt-16 px-4 lg:mt-20 lg:px-0">
           <h2 className="section-title text-center">You may also like</h2>
           <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 lg:grid-cols-4">
             {related.map((p) => (
