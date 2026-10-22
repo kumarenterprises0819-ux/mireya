@@ -3,6 +3,7 @@ import Link from "next/link";
 import ProductImage from "@/components/ProductImage";
 import ProductCard from "@/components/ProductCard";
 import AddToCart from "@/components/AddToCart";
+import Accordion from "@/components/Accordion";
 import { getProductBySlug, getProducts } from "@/lib/products";
 import { moneyCode, CATEGORY_LABELS, swatchHex } from "@/lib/format";
 
@@ -101,21 +102,6 @@ export default async function ProductPage({ params }: Props) {
             <AddToCart product={product} />
           </div>
 
-          {product.description && (
-            <p className="mt-7 font-detail text-[15px] leading-relaxed text-ink/80">{product.description}</p>
-          )}
-
-          {product.details && product.details.length > 0 && (
-            <ul className="mt-4 space-y-1.5 font-detail text-[14px] text-ink/70">
-              {product.details.map((d, i) => (
-                <li key={i} className="flex gap-2">
-                  <span className="mt-[8px] h-1 w-1 shrink-0 rounded-full bg-rose" />
-                  <span>{d}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-
           {/* Complete the set */}
           {completeTheSet.length > 0 && (
             <div className="mt-9">
@@ -140,11 +126,50 @@ export default async function ProductPage({ params }: Props) {
             </div>
           )}
 
-          <div className="mt-8 border-t border-ink/10 pt-4 font-detail text-[13px] text-ink/65">
-            Free US shipping over $75. 30-day exchanges on unworn items with tags and hygiene liner intact.{" "}
-            <Link href="/policies/shipping-returns" className="underline underline-offset-2 hover:text-rose">
-              Shipping and returns
-            </Link>
+          <div className="mt-8">
+            <Accordion
+              items={[
+                {
+                  title: "Shipping & Returns",
+                  open: true,
+                  body: (
+                    <>
+                      <p>Free standard shipping on US orders of $75 or more. Below that, a flat $6.95.</p>
+                      <p className="mt-2 font-semibold text-ink">Free 30-day exchanges on unworn items with tags and hygiene liner intact.</p>
+                      <p className="mt-2">
+                        For more,{" "}
+                        <Link href="/policies/shipping-returns" className="underline underline-offset-2 hover:text-rose">
+                          see shipping &amp; returns
+                        </Link>
+                        .
+                      </p>
+                    </>
+                  ),
+                },
+                {
+                  title: "Details",
+                  body:
+                    product.details && product.details.length > 0 ? (
+                      <ul className="space-y-1.5">
+                        {product.details.map((d, i) => (
+                          <li key={i} className="flex gap-2">
+                            <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-rose" />
+                            <span>{d}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p>Details coming soon.</p>
+                    ),
+                },
+                { title: "Description", body: <p>{product.description ?? "Description coming soon."}</p> },
+                {
+                  title: "Sustainability Features",
+                  body: <p>Made in small runs to avoid overproduction. Packaging is recyclable and plastic-free.</p>,
+                },
+                { title: "Reviews", right: <Stars />, body: <p>No reviews yet. Be the first to review this style.</p> },
+              ]}
+            />
           </div>
         </div>
       </div>
