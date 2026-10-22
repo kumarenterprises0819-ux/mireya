@@ -5,6 +5,8 @@ import type { ProductWithVariants } from "./types";
  * Lets you preview the design before any accounts are set up. Checkout is disabled in demo mode.
  */
 const sizes = ["XS", "S", "M", "L", "XL", "2X", "3X"];
+// Bra sizes: band + cup, as separate pickers on the product page
+const braSizes = ["30B","30C","30D","32A","32B","32C","32D","32DD","34A","34B","34C","34D","34DD","34DDD","36B","36C","36D","36DD","36DDD","38C","38D","38DD"];
 
 function make(
   id: string,
@@ -32,12 +34,12 @@ function make(
     featured,
     active: true,
     created_at: new Date().toISOString(),
-    variants: sizes.map((s, i) => ({
+    variants: (category === "bras" ? braSizes : sizes).map((s, i) => ({
       id: `${id}-${s}`,
       product_id: id,
       size: s,
       sku: null,
-      stock: i === 2 ? 2 : i === 5 ? 0 : 12,
+      stock: i === 2 ? 2 : i === 5 || i === 0 ? 0 : 12,
       sort: i,
     })),
   };
