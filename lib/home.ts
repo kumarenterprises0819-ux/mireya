@@ -41,6 +41,17 @@ export const sections = {
   justLanded: { title: "Just landed", cta: "Shop new arrivals", href: "/shop?f=new" },
 };
 
+/** Banner between "On repeat" and the row below it. Separate photos for desktop (wide) and phone (tall). */
+export const featureBanner = {
+  image: null as string | null, // desktop: 16:9 or wider, 2400×1350 (e.g. "/home/feature.jpg")
+  mobileImage: null as string | null, // phone: tall portrait 4:5, 1200×1500 (e.g. "/home/feature-mobile.jpg"); falls back to `image`
+  href: "/shop?f=new",
+  alt: "New arrivals",
+};
+
+/** Product row under that banner. */
+export const featureRow = { title: "Early access", href: "/shop?f=new" };
+
 export const cozyShop = {
   title: "The Cozy Shop",
   body: "for soft nights and slow mornings.",
