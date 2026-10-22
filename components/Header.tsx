@@ -60,11 +60,11 @@ export default function Header() {
             </Link>
           </div>
 
-          <nav className="hidden items-center gap-5 text-[22px] font-bold tracking-brand text-rose md:flex">
-            <Link href="/shop" className={pathname?.startsWith("/shop") || pathname === "/" ? "border-b-2 border-rose" : "hover:border-b-2 hover:border-rose"}>
+          <nav className="hidden items-center gap-6 font-heading text-[26px] font-semibold tracking-heading text-[#9e1f55] md:flex">
+            <Link href="/shop" className={pathname?.startsWith("/shop") || pathname === "/" ? "border-b-2 border-[#9e1f55]" : "hover:border-b-2 hover:border-[#9e1f55]"}>
               shop
             </Link>
-            <Link href="/about" className={pathname === "/about" ? "border-b-2 border-rose" : "font-normal hover:border-b-2 hover:border-rose"}>
+            <Link href="/about" className={pathname === "/about" ? "border-b-2 border-[#9e1f55]" : "font-medium hover:border-b-2 hover:border-[#9e1f55]"}>
               about
             </Link>
           </nav>
@@ -87,9 +87,9 @@ export default function Header() {
 
       {/* Category row (desktop) */}
       <nav className="hidden border-b border-ink/10 md:block">
-        <div className="container-site flex h-11 items-center justify-center gap-9 text-[18px] font-bold tracking-brand text-rose">
+        <div className="container-site flex h-11 items-center justify-center gap-9 font-heading text-[22px] font-semibold tracking-heading text-[#9e1f55]">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="hover:text-rose-deep">
+            <Link key={n.href} href={n.href} className="hover:text-rose">
               {n.label}
             </Link>
           ))}
@@ -98,7 +98,7 @@ export default function Header() {
 
       {/* Mobile menu */}
       {open && (
-        <nav className="flex flex-col gap-4 border-b border-ink/10 bg-porcelain px-5 py-5 text-[18px] font-bold tracking-brand text-rose md:hidden">
+        <nav className="flex flex-col gap-4 border-b border-ink/10 bg-porcelain px-5 py-5 font-heading text-[24px] font-semibold tracking-heading text-[#9e1f55] md:hidden">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href}>
               {n.label}
