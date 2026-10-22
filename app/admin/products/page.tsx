@@ -53,6 +53,7 @@ export default async function ProductsPage() {
             <div>
               <label className="label">Sizes (comma separated)</label>
               <input name="sizes" className="input" defaultValue="XS,S,M,L,XL,2X,3X" />
+              <p className="mt-1 text-[12px] text-ink/55">For bras use band+cup, e.g. 32B,32C,34B,34C — the site shows them as separate Band and Cup pickers.</p>
             </div>
             <div>
               <label className="label">Starting stock per size</label>
