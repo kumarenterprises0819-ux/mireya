@@ -73,11 +73,14 @@ export default function ProductCard({
         </div>
 
         <Link href={`/product/${active.slug}`} className="mt-2 block">
-          <p className="font-display text-[22px] italic leading-tight text-rose">{active.name}</p>
-          <p className="font-detail text-[15px] tracking-normal text-ink/70">
+          {/* Name: Cormorant Garamond SemiBold, brand pink */}
+          <p className="font-heading text-[26px] font-semibold leading-tight tracking-heading text-rose">{active.name}</p>
+          {/* Subtitle: Rajdhani SemiBold */}
+          <p className="font-detail text-[15px] font-semibold tracking-normal text-ink">
             {active.color ? `${active.color} ${CATEGORY_LABELS[active.category]}` : CATEGORY_LABELS[active.category]}
           </p>
-          <p className="mt-3 font-detail text-[22px] font-semibold leading-none tracking-normal text-rose">
+          {/* Price: Cormorant Garamond Bold, brand pink */}
+          <p className="mt-3 font-heading text-[26px] font-bold leading-none tracking-heading text-rose">
             {moneyCode(active.price_cents)}
           </p>
           {onSale && (
