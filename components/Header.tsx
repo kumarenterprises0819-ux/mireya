@@ -30,7 +30,7 @@ export default function Header() {
   if (pathname?.startsWith("/admin")) return null;
 
   return (
-    <header className="sticky top-0 z-40 bg-porcelain/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-ink/15 bg-porcelain/95 backdrop-blur">
       {/* Promo bar */}
       <div className="bg-petal text-ink">
         <div className="container-site relative flex h-9 items-center justify-center text-[14px]">
@@ -42,8 +42,8 @@ export default function Header() {
       </div>
 
       {/* Main row: logo left, Shop / About centered, icons right */}
-      <div>
-        <div className="container-site grid h-20 grid-cols-[1fr_auto_1fr] items-center md:h-24">
+      <div className="border-b border-ink/15">
+        <div className="container-site grid h-16 grid-cols-[1fr_auto_1fr] items-center md:h-[72px]">
           <div className="flex items-center gap-3">
             <button
               className="-ml-2 p-2 md:hidden"
@@ -56,15 +56,15 @@ export default function Header() {
               <span className="block h-[1.5px] w-5 bg-ink" />
             </button>
             <Link href="/" className="text-rose" aria-label="Mireya home">
-              <Logo className="h-12 w-auto md:h-[72px]" />
+              <Logo className="h-10 w-auto md:h-14" />
             </Link>
           </div>
 
-          <nav className="hidden items-center gap-6 font-heading text-[26px] font-semibold tracking-heading text-[#9e1f55] md:flex">
-            <Link href="/shop" className={pathname?.startsWith("/shop") || pathname === "/" ? "border-b-2 border-[#9e1f55]" : "hover:border-b-2 hover:border-[#9e1f55]"}>
+          <nav className="hidden items-center gap-7 font-heading text-[22px] font-semibold leading-none tracking-heading text-[#9e1f55] md:flex">
+            <Link href="/shop" className={pathname?.startsWith("/shop") || pathname === "/" ? "border-b border-[#9e1f55] pb-0.5" : "border-b border-transparent pb-0.5 hover:border-[#9e1f55]"}>
               shop
             </Link>
-            <Link href="/about" className={pathname === "/about" ? "border-b-2 border-[#9e1f55]" : "font-medium hover:border-b-2 hover:border-[#9e1f55]"}>
+            <Link href="/about" className={pathname === "/about" ? "border-b border-[#9e1f55] pb-0.5" : "border-b border-transparent pb-0.5 hover:border-[#9e1f55]"}>
               about
             </Link>
           </nav>
@@ -86,8 +86,8 @@ export default function Header() {
       </div>
 
       {/* Category row (desktop) */}
-      <nav className="hidden border-b border-ink/10 md:block">
-        <div className="container-site flex h-11 items-center justify-center gap-9 font-heading text-[22px] font-semibold tracking-heading text-[#9e1f55]">
+      <nav className="hidden md:block">
+        <div className="container-site flex h-12 items-center justify-center gap-10 font-heading text-[20px] font-semibold leading-none tracking-heading text-[#9e1f55]">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} className="hover:text-rose">
               {n.label}
