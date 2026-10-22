@@ -84,6 +84,7 @@ export const fitQuiz = {
   body: "Answer five quick questions & we\u2019ll match you with styles made for your shape.",
   cta: "Find my fit",
   href: "/size-guide",
+  // Animated GIF (or a still image). On phones it shows square at the top; on desktop on the right. e.g. "/home/fit.gif"
   image: null as string | null,
 };
 
