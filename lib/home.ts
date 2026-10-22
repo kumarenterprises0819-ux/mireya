@@ -87,7 +87,17 @@ export const fitQuiz = {
   image: null as string | null,
 };
 
-export const justLandedImages: (string | null)[] = [null, null, null]; // three portrait images, 900×1200
+/**
+ * "Just landed": a row of tall 9:16 cards that play vertical videos (muted, looping, like Reels).
+ * Put files in public/home/ — e.g. video: "/home/landed-1.mp4", poster: "/home/landed-1.jpg" (shown before the video loads).
+ * Leave video null to show the poster only; leave both null for a placeholder. Keep each video under ~3 MB, 720×1280.
+ */
+export const justLanded: { video: string | null; poster: string | null; href: string }[] = [
+  { video: null, poster: null, href: "/shop?f=new" },
+  { video: null, poster: null, href: "/shop?f=new" },
+  { video: null, poster: null, href: "/shop?f=new" },
+  { video: null, poster: null, href: "/shop?f=new" },
+];
 
 export const gifts = {
   title: "Gifts She\u2019ll Actually Love",
