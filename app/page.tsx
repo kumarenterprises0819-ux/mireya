@@ -7,6 +7,8 @@ import {
   savingsStrip,
   sections,
   cozyShop,
+  featureBanner,
+  featureRow,
   categories,
   edit,
   campaignImage,
@@ -113,6 +115,17 @@ export default async function HomePage() {
 
       {/* ---------- On repeat ---------- */}
       <ProductRow title={sections.onRepeat.title} products={onRepeat} siblings={everything} href="/shop?f=best" />
+
+      {/* ---------- Feature banner + row ---------- */}
+      <section className="px-0 sm:px-4 lg:px-6">
+        <Link href={featureBanner.href} aria-label={featureBanner.alt} className="block">
+          {/* phone: tall */}
+          <ImageSlot src={featureBanner.mobileImage ?? featureBanner.image} alt={featureBanner.alt} className="aspect-[4/5] sm:hidden" sizes="100vw" />
+          {/* desktop: wide */}
+          <ImageSlot src={featureBanner.image} alt={featureBanner.alt} className="hidden aspect-[16/9] sm:block sm:rounded-2xl lg:aspect-[21/9]" sizes="100vw" />
+        </Link>
+      </section>
+      <ProductRow title={featureRow.title} products={newest.length ? newest : onRepeat} siblings={everything} href={featureRow.href} />
 
       {/* ---------- Cozy shop banner ---------- */}
       <section className="container-site">
@@ -243,8 +256,8 @@ function SplitBanner({
 }) {
   return (
     <div className="grid overflow-hidden rounded-2xl bg-black text-white lg:grid-cols-[2fr_1fr]">
-      {/* Text block sits in the upper third, like the design file */}
-      <div className="flex flex-col items-center justify-center px-6 py-16 text-center lg:min-h-[460px] lg:px-16">
+      {/* Phones: photo on top (tall), text below. Desktop: text left, photo right. */}
+      <div className="order-2 flex flex-col items-center justify-center px-6 py-12 text-center lg:order-1 lg:min-h-[460px] lg:px-16 lg:py-16">
         <h2 className="font-heading text-[30px] font-medium italic leading-none tracking-heading text-[#e678a5] sm:text-[38px]">{title}</h2>
         <p className="mt-2 font-heading text-[19px] font-light leading-snug tracking-heading sm:text-[24px]">{body}</p>
         {note && <p className="mt-2 text-[13px] text-white/50">{note}</p>}
@@ -257,7 +270,7 @@ function SplitBanner({
           {cta}
         </Link>
       </div>
-      <ImageSlot src={image} alt={title} className="aspect-[4/3] lg:aspect-auto" sizes="(min-width:1024px) 33vw, 100vw" />
+      <ImageSlot src={image} alt={title} className="order-1 aspect-[4/5] sm:aspect-[16/9] lg:order-2 lg:aspect-auto" sizes="(min-width:1024px) 33vw, 100vw" />
     </div>
   );
 }
