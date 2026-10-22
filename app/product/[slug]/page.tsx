@@ -4,7 +4,7 @@ import ProductImage from "@/components/ProductImage";
 import ProductCard from "@/components/ProductCard";
 import AddToCart from "@/components/AddToCart";
 import { getProductBySlug, getProducts } from "@/lib/products";
-import { money, CATEGORY_LABELS } from "@/lib/format";
+import { moneyCode, CATEGORY_LABELS, swatchHex } from "@/lib/format";
 
 export const revalidate = 60;
 
@@ -24,66 +24,125 @@ export default async function ProductPage({ params }: Props) {
   const product = await getProductBySlug(params.slug);
   if (!product) notFound();
 
-  const related = (await getProducts({ category: product.category, limit: 5 })).filter((p) => p.id !== product.id).slice(0, 4);
-  const onSale = product.compare_at_cents && product.compare_at_cents > product.price_cents;
-  const images = product.images?.length ? product.images : [null];
+  const everything = await getProducts();
+  // Other colors of the same style (same name + category)
+  const colors = everything.filter((p) => p.name === product.name && p.category === product.category);
+  // "Complete the set": other styles in the same color, then same category
+  const sameColor = everything.filter((p) => p.id !== product.id && p.name !== product.name && p.color === product.color);
+  const sameCat = everything.filter((p) => p.id !== product.id && p.name !== product.name && p.category === product.category);
+  const completeTheSet = [...sameColor, ...sameCat.filter((p) => !sameColor.includes(p))].slice(0, 3);
+  const related = everything.filter((p) => p.id !== product.id && p.name !== product.name).slice(0, 4);
+
+  const onSale = !!product.compare_at_cents && product.compare_at_cents > product.price_cents;
+  const pct = onSale ? Math.round((1 - product.price_cents / product.compare_at_cents!) * 100) : 0;
+  const images = product.images?.length ? product.images : [null, null];
 
   return (
-    <div className="container-site py-10">
-      <nav className="text-[14px] text-ink/60">
-        <Link href="/shop" className="hover:text-rose">
-          Shop
-        </Link>
-        <span className="mx-2">/</span>
-        <Link href={`/shop?c=${product.category}`} className="hover:text-rose">
-          {CATEGORY_LABELS[product.category]}
-        </Link>
-      </nav>
-
-      <div className="mt-6 grid gap-10 lg:grid-cols-[1.15fr_0.85fr]">
-        {/* Gallery */}
-        <div className="grid gap-4 sm:grid-cols-2">
+    <div className="container-site py-6 lg:py-8">
+      <div className="grid gap-8 lg:grid-cols-[1.55fr_1fr] lg:gap-12">
+        {/* ---------- Gallery: two photos side by side, more below ---------- */}
+        <div className="grid grid-cols-2 gap-2 sm:gap-3">
           {images.map((src, i) => (
             <ProductImage
               key={i}
               src={src}
               alt={`${product.name} ${i + 1}`}
-              priority={i === 0}
+              priority={i < 2}
               sizes="(min-width: 1024px) 30vw, 50vw"
-              className={i === 0 && images.length > 1 ? "sm:col-span-2" : ""}
+              className="!rounded-none"
             />
           ))}
         </div>
 
-        {/* Buy panel */}
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <h1 className="font-display text-4xl tracking-tightest sm:text-5xl">{product.name}</h1>
-          {product.color && <p className="mt-2 text-ink/60">{product.color}</p>}
-          <p className="mt-4 text-2xl">
-            {onSale && <span className="mr-3 text-ink/40 line-through">{money(product.compare_at_cents!)}</span>}
-            {money(product.price_cents)}
+        {/* ---------- Buy panel ---------- */}
+        <div className="lg:sticky lg:top-36 lg:self-start">
+          <p className="font-detail text-[13px] font-semibold uppercase tracking-wide text-ink/55">
+            {CATEGORY_LABELS[product.category]}
+          </p>
+          <h1 className="mt-1 font-heading text-[32px] font-semibold leading-tight tracking-heading text-rose sm:text-[38px]">
+            {product.name}
+          </h1>
+          <p className="mt-1 flex items-center gap-1.5 font-detail text-[14px] text-ink/60">
+            <Stars /> (No reviews yet)
           </p>
 
-          <div className="mt-8">
+          <div className="mt-5 flex items-baseline gap-3">
+            <p className="font-heading text-[30px] font-bold leading-none tracking-heading text-rose">{moneyCode(product.price_cents)}</p>
+            {onSale && <p className="font-detail text-[16px] text-ink/45 line-through">{moneyCode(product.compare_at_cents!)}</p>}
+          </div>
+          {onSale && <p className="mt-1 font-heading text-[17px] font-semibold tracking-heading text-rose">Up to {pct}% Off</p>}
+
+          {/* Color */}
+          {colors.length > 0 && (
+            <div className="mt-7">
+              <p className="font-detail text-[15px] font-semibold">
+                Color: <span className="font-medium">{product.color}</span>
+              </p>
+              <div className="mt-2 flex gap-2.5">
+                {colors.map((c) => {
+                  const active = c.id === product.id;
+                  return (
+                    <Link
+                      key={c.id}
+                      href={`/product/${c.slug}`}
+                      aria-label={c.color ?? c.name}
+                      aria-current={active ? "true" : undefined}
+                      className={`h-9 w-9 rounded-full border-2 ${active ? "border-ink ring-2 ring-white ring-inset" : "border-transparent hover:border-ink/30"}`}
+                      style={{ background: c.images?.[0] ? `center/cover url(${c.images[0]})` : swatchHex(c.color ?? "") }}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Size + add to bag */}
+          <div className="mt-7">
             <AddToCart product={product} />
           </div>
 
-          {product.description && <p className="mt-8 text-[15px] leading-relaxed text-ink/80">{product.description}</p>}
+          {product.description && (
+            <p className="mt-7 font-detail text-[15px] leading-relaxed text-ink/80">{product.description}</p>
+          )}
 
           {product.details && product.details.length > 0 && (
-            <ul className="mt-6 space-y-2 border-t border-ink/10 pt-6 text-[15px] text-ink/75">
+            <ul className="mt-4 space-y-1.5 font-detail text-[14px] text-ink/70">
               {product.details.map((d, i) => (
-                <li key={i} className="flex gap-3">
-                  <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-rose" />
+                <li key={i} className="flex gap-2">
+                  <span className="mt-[8px] h-1 w-1 shrink-0 rounded-full bg-rose" />
                   <span>{d}</span>
                 </li>
               ))}
             </ul>
           )}
 
-          <div className="mt-8 rounded-2xl bg-petal p-5 text-[14px] text-ink/75">
-            <p>Free US shipping over $75. 30-day exchanges on unworn items with tags and hygiene liner intact.</p>
-            <Link href="/policies/shipping-returns" className="mt-2 inline-block underline underline-offset-4 hover:text-rose">
+          {/* Complete the set */}
+          {completeTheSet.length > 0 && (
+            <div className="mt-9">
+              <p className="flex items-center gap-3 font-detail text-[15px] font-semibold">
+                <span className="h-px flex-1 bg-ink/15" />
+                Complete the set
+                <span className="h-px flex-1 bg-ink/15" />
+              </p>
+              <div className="mt-3 rounded-lg bg-petal px-4 py-3">
+                <p className="font-heading text-[18px] font-semibold tracking-heading text-rose">Free US shipping over $75</p>
+                <p className="font-detail text-[13px] text-ink/70">Add a matching piece to unlock it</p>
+              </div>
+              <div className="mt-3 grid grid-cols-3 gap-2">
+                {completeTheSet.map((p) => (
+                  <Link key={p.id} href={`/product/${p.slug}`} className="group">
+                    <ProductImage src={p.images?.[0]} alt={p.name} sizes="15vw" className="!rounded-md" />
+                    <p className="mt-1.5 truncate font-heading text-[15px] font-semibold tracking-heading text-rose group-hover:text-rose-deep">{p.name}</p>
+                    <p className="font-detail text-[13px] font-semibold text-ink/80">{moneyCode(p.price_cents)}</p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="mt-8 border-t border-ink/10 pt-4 font-detail text-[13px] text-ink/65">
+            Free US shipping over $75. 30-day exchanges on unworn items with tags and hygiene liner intact.{" "}
+            <Link href="/policies/shipping-returns" className="underline underline-offset-2 hover:text-rose">
               Shipping and returns
             </Link>
           </div>
@@ -91,15 +150,27 @@ export default async function ProductPage({ params }: Props) {
       </div>
 
       {related.length > 0 && (
-        <section className="mt-24">
-          <h2 className="font-display text-3xl tracking-tightest sm:text-4xl">Goes with</h2>
-          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
+        <section className="mt-20">
+          <h2 className="section-title text-center">You may also like</h2>
+          <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 lg:grid-cols-4">
             {related.map((p) => (
-              <ProductCard key={p.id} product={p} />
+              <ProductCard key={p.id} product={p} colors={everything.filter((x) => x.name === p.name && x.category === p.category)} />
             ))}
           </div>
         </section>
       )}
     </div>
+  );
+}
+
+function Stars() {
+  return (
+    <span className="flex gap-0.5 text-ink/40" aria-hidden>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <svg key={i} width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+          <path d="m12 3 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.4 6.3 20.5l1.2-6.4L2.8 9.7l6.4-.8L12 3Z" strokeLinejoin="round" />
+        </svg>
+      ))}
+    </span>
   );
 }
