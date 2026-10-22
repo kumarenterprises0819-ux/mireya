@@ -44,16 +44,16 @@ export default function ProductCard({
           )}
         </Link>
         {label && (
-          <span className="absolute left-3 top-3 rounded-md bg-white/95 px-2.5 py-1 font-detail text-[13px] font-semibold tracking-normal text-ink shadow-sm">
+          <span className="absolute left-2 top-2 rounded bg-white/95 px-2 py-0.5 font-detail text-[11px] font-semibold tracking-normal text-ink shadow-sm sm:left-3 sm:top-3 sm:px-2.5 sm:py-1 sm:text-[13px]">
             {label}
           </span>
         )}
         <HeartButton id={active.id} />
       </div>
 
-      <div className="mt-3">
+      <div className="mt-2 sm:mt-3">
         {/* Color swatches */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           {options.map((o) => {
             const selected = o.id === active.id;
             return (
@@ -63,7 +63,7 @@ export default function ProductCard({
                 aria-label={o.color ?? o.name}
                 aria-pressed={selected}
                 onClick={() => setActive(o)}
-                className={`h-8 w-8 rounded-lg border-2 transition ${
+                className={`h-6 w-6 rounded-md border-2 transition sm:h-8 sm:w-8 sm:rounded-lg ${
                   selected ? "border-ink ring-2 ring-white ring-inset" : "border-transparent hover:border-ink/30"
                 }`}
                 style={{ background: o.images?.[0] ? `center/cover url(${o.images[0]})` : swatchHex(o.color ?? "") }}
@@ -72,19 +72,19 @@ export default function ProductCard({
           })}
         </div>
 
-        <Link href={`/product/${active.slug}`} className="mt-2 block">
+        <Link href={`/product/${active.slug}`} className="mt-1.5 block sm:mt-2">
           {/* Name: Cormorant Garamond SemiBold, brand pink */}
-          <p className="font-heading text-[26px] font-semibold leading-tight tracking-heading text-rose">{active.name}</p>
+          <p className="font-heading text-[18px] font-semibold leading-tight tracking-heading text-rose sm:text-[26px]">{active.name}</p>
           {/* Subtitle: Rajdhani SemiBold */}
-          <p className="font-detail text-[15px] font-semibold tracking-normal text-ink">
+          <p className="font-detail text-[12px] font-semibold tracking-normal text-ink sm:text-[15px]">
             {active.color ? `${active.color} ${CATEGORY_LABELS[active.category]}` : CATEGORY_LABELS[active.category]}
           </p>
           {/* Price: Cormorant Garamond Bold, brand pink */}
-          <p className="mt-3 font-heading text-[26px] font-bold leading-none tracking-heading text-rose">
+          <p className="mt-1.5 font-heading text-[19px] font-bold leading-none tracking-heading text-rose sm:mt-3 sm:text-[26px]">
             {moneyCode(active.price_cents)}
           </p>
           {onSale && (
-            <p className="mt-1 font-heading text-[18px] font-semibold tracking-heading text-rose">Up to {pct}% Off</p>
+            <p className="mt-0.5 font-heading text-[13px] font-semibold tracking-heading text-rose sm:mt-1 sm:text-[18px]">Up to {pct}% Off</p>
           )}
         </Link>
       </div>
@@ -104,9 +104,9 @@ function HeartButton({ id }: { id: string }) {
       aria-label={on ? "Remove from saved" : "Save for later"}
       aria-pressed={on}
       onClick={() => toggle(id)}
-      className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-ink shadow-sm transition hover:bg-white"
+      className="absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-full bg-white/90 text-ink shadow-sm transition hover:bg-white sm:right-3 sm:top-3 sm:h-9 sm:w-9"
     >
-      <svg width="18" height="18" viewBox="0 0 24 24" fill={on ? "#b03a6a" : "none"} stroke={on ? "#b03a6a" : "currentColor"} strokeWidth="1.8" aria-hidden>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill={on ? "#b03a6a" : "none"} stroke={on ? "#b03a6a" : "currentColor"} strokeWidth="1.8" aria-hidden>
         <path d="M12 21s-7-4.6-9.3-9A5.3 5.3 0 0 1 12 6.2a5.3 5.3 0 0 1 9.3 5.8C19 16.4 12 21 12 21Z" strokeLinejoin="round" />
       </svg>
     </button>

@@ -18,7 +18,7 @@ export default function ProductImage({
   className?: string;
 }) {
   return (
-    <div className={`relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-petal ${className}`}>
+    <div className={`relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-petal sm:rounded-2xl ${className}`}>
       {src ? (
         <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
       ) : (
