@@ -53,7 +53,7 @@ export default async function ProductPage({ params }: Props) {
         <MobileGallery images={images} alt={product.name} />
       </div>
 
-      <div className="grid gap-6 px-4 lg:grid-cols-[1.55fr_1fr] lg:gap-12 lg:px-0">
+      <div className="grid gap-6 px-4 pt-6 lg:grid-cols-[1.55fr_1fr] lg:gap-12 lg:px-0 lg:pt-0">
         {/* ---------- Desktop gallery: two photos side by side, more below ---------- */}
         <div className="hidden grid-cols-2 gap-3 lg:grid">
           {images.map((src, i) => (
