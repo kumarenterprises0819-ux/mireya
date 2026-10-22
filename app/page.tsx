@@ -122,7 +122,7 @@ export default async function HomePage() {
       {/* ---------- Categories ---------- */}
       <section className="py-14">
         <h2 className="text-center section-title">Categories to love</h2>
-        <div className="mt-8 flex snap-x gap-4 overflow-x-auto px-4 pb-3 sm:px-6 lg:mx-auto lg:max-w-site lg:px-8">
+        <div className="mt-8 flex snap-x gap-3 overflow-x-auto px-4 pb-3 scroll-pl-4 sm:gap-4 sm:px-6 sm:scroll-pl-6 lg:mx-auto lg:max-w-site lg:px-8 lg:scroll-pl-8">
           {categories.map((c) => (
             <Link key={c.label} href={c.href} className="group w-[66vw] shrink-0 snap-start sm:w-[38vw] lg:w-[calc((100%-4rem)/5)]">
               <ImageSlot src={c.image} alt={c.label} className="aspect-[4/5] rounded-xl" sizes="(min-width:1024px) 20vw, 60vw" />
