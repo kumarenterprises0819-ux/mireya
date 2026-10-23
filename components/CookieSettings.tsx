@@ -84,7 +84,7 @@ export default function CookieSettings() {
       >
         <div className="flex items-center justify-between px-7 pt-6">
           <Logo className="h-9 w-auto text-rose" />
-          <button type="button" onClick={close} aria-label="Close" className="grid h-10 w-10 place-items-center rounded-md border border-ink/20 hover:bg-petal">
+          <button type="button" onClick={close} aria-label="Close" className="grid h-10 w-10 place-items-center rounded-full bg-petal text-ink/70 transition-colors hover:bg-rose hover:text-white">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
               <path d="M6 6l12 12M18 6 6 18" strokeLinecap="round" />
             </svg>
@@ -111,7 +111,7 @@ export default function CookieSettings() {
         </div>
 
         <div className="px-7 pb-7">
-          <button type="button" onClick={save} className="btn-primary w-full rounded-md py-4 font-display text-[16px] font-medium uppercase tracking-brand">
+          <button type="button" onClick={save} className="w-full rounded-md bg-ink py-4 font-display text-[16px] font-medium uppercase tracking-brand text-white shadow-[0_8px_24px_-12px_rgba(28,16,23,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-wine active:translate-y-0">
             {saved ? "Saved" : "Save settings"}
           </button>
         </div>
@@ -133,9 +133,19 @@ function Row({ title, body, always, on, onChange }: { title: string; body: strin
             role="switch"
             aria-checked={on}
             onClick={() => onChange?.(!on)}
-            className={`relative h-7 w-12 shrink-0 rounded-full transition-colors duration-300 ${on ? "bg-rose" : "bg-ink/25"}`}
+            className="group flex shrink-0 items-center gap-2.5 font-detail text-[12px] font-semibold uppercase tracking-wide text-ink/55"
           >
-            <span className={`absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${on ? "translate-x-[22px]" : "translate-x-0.5"}`} />
+            <span className="w-7 text-right">{on ? "On" : "Off"}</span>
+            <span
+              className={`relative block h-[30px] w-[52px] rounded-full border transition-colors duration-300 ${
+                on ? "border-rose bg-rose shadow-[inset_0_1px_2px_rgba(0,0,0,0.15)]" : "border-ink/20 bg-sand shadow-[inset_0_1px_2px_rgba(0,0,0,0.08)]"
+              }`}
+            >
+              <span
+                className="absolute top-1/2 block h-[24px] w-[24px] -translate-y-1/2 rounded-full bg-white shadow-[0_1px_3px_rgba(28,16,23,0.35)] transition-[left] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-active:scale-95"
+                style={{ left: on ? 25 : 2 }}
+              />
+            </span>
           </button>
         )}
       </div>
