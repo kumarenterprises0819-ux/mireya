@@ -8,12 +8,16 @@ import { promoBar } from "@/lib/home";
 import { NAV } from "@/lib/menu";
 import { aboutNav } from "@/lib/about";
 import Logo from "./Logo";
+import SearchOverlay from "./SearchOverlay";
+import { useWishlist } from "@/lib/wishlist";
 
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [hover, setHover] = useState<string | null>(null);
+  const [search, setSearch] = useState(false);
+  const savedCount = useWishlist((s) => s.ids.length);
   const count = useCart((s) => s.items.reduce((n, i) => n + i.qty, 0));
   const pathname = usePathname();
 
@@ -21,6 +25,7 @@ export default function Header() {
   useEffect(() => {
     setOpen(false);
     setHover(null);
+    setSearch(false);
   }, [pathname]);
 
   if (pathname?.startsWith("/admin")) return null;
@@ -75,8 +80,16 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center justify-end gap-3 md:gap-4">
-            <Link href="/shop" aria-label="Search" className="-mr-1 p-1 hover:text-rose md:mr-0">
+            <button type="button" onClick={() => setSearch(true)} aria-label="Search" className="-mr-1 p-1 hover:text-rose md:mr-0">
               <SearchIcon />
+            </button>
+            <Link href="/wishlist" aria-label="Favorites" className="relative p-1 hover:text-rose">
+              <HeartIcon />
+              {mounted && savedCount > 0 && (
+                <span className="absolute -right-1 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-rose px-1 text-[10px] text-white">
+                  {savedCount}
+                </span>
+              )}
             </Link>
             <Link href="/cart" aria-label="Bag" className="relative p-1 hover:text-rose">
               <BagIcon />
@@ -173,6 +186,7 @@ export default function Header() {
         );
       })}
 
+      <SearchOverlay open={search} onClose={() => setSearch(false)} />
     </header>
   );
 }
@@ -182,6 +196,14 @@ function SearchIcon() {
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
       <circle cx="11" cy="11" r="7" />
       <path d="m20 20-3.5-3.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function HeartIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+      <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" strokeLinejoin="round" />
     </svg>
   );
 }
