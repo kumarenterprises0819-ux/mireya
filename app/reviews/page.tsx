@@ -2,10 +2,12 @@ import Link from "next/link";
 import ImageSlot from "@/components/ImageSlot";
 import ReviewList, { Stars } from "@/components/ReviewList";
 import { reviews, reviewsPage } from "@/lib/reviews";
+import { getSiteImages, img } from "@/lib/site-images";
 
 export const metadata = { title: "Reviews", description: "What customers say about Mireya bras, lingerie and sleepwear." };
 
-export default function ReviewsPage() {
+export default async function ReviewsPage() {
+  const S = await getSiteImages();
   const total = reviews.length;
   const avg = total ? reviews.reduce((s, r) => s + r.rating, 0) / total : 0;
   const counts = [5, 4, 3, 2, 1].map((n) => ({ n, c: reviews.filter((r) => r.rating === n).length }));
@@ -17,7 +19,7 @@ export default function ReviewsPage() {
       {/* Hero */}
       <div className="container-site pt-4 lg:pt-6">
         <div className="grid overflow-hidden rounded-lg bg-petal sm:rounded-2xl lg:grid-cols-2">
-          <ImageSlot src={reviewsPage.hero.image} alt="Mireya customer" priority sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[4/5] sm:aspect-square lg:aspect-auto lg:min-h-[560px]" />
+          <ImageSlot src={img(S, "reviews.hero", reviewsPage.hero.image)} alt="Mireya customer" priority sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[4/5] sm:aspect-square lg:aspect-auto lg:min-h-[560px]" />
           <div className="flex flex-col items-center justify-center px-6 py-12 text-center lg:px-12">
             <p className="font-script text-[22px] leading-[1.8] text-rose sm:text-[30px]">{reviewsPage.hero.script}</p>
             <h1 className="mt-3 font-heading text-[36px] font-semibold leading-[1.05] tracking-heading text-rose sm:text-[56px]">{reviewsPage.hero.headline}</h1>
