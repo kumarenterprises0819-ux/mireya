@@ -66,7 +66,7 @@ export default function Footer() {
             title="About mireya"
             links={[
               ["/about", "Our Story"],
-              ["/shop?f=new", "The mireya Journal"],
+              ["/journal", "The mireya Journal"],
               ["/shop?f=best", "Reviews"],
               ["/about", "Press"],
             ]}
