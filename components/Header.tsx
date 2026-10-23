@@ -27,7 +27,7 @@ export default function Header() {
   const onAbout = pathname === "/about";
 
   return (
-    <header className="relative sticky top-0 z-40 border-b border-ink/15 bg-porcelain/95 backdrop-blur" onMouseLeave={() => setHover(null)}>
+    <header className="relative sticky top-0 z-40 border-b border-ink/15 bg-porcelain/80 backdrop-blur-xl backdrop-saturate-150" onMouseLeave={() => setHover(null)}>
       {/* Promo bar */}
       <div className="bg-petal text-ink">
         <div className="container-site relative flex h-9 items-center justify-center text-[14px]">
@@ -128,8 +128,10 @@ export default function Header() {
             <div
               key={n.label}
               aria-hidden={!isOpen}
-              className={`absolute left-0 right-0 top-full border-b border-ink/15 bg-porcelain shadow-[0_16px_32px_-16px_rgba(28,16,23,0.25)] transition-all duration-200 ease-out ${
-                isOpen ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
+              className={`absolute left-0 right-0 top-full border-b border-ink/10 bg-porcelain/85 shadow-[0_24px_48px_-24px_rgba(28,16,23,0.25)] backdrop-blur-2xl backdrop-saturate-150 transition-[opacity,transform,filter] will-change-[opacity,transform] ${
+                isOpen
+                  ? "pointer-events-auto translate-y-0 opacity-100 blur-0 duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+                  : "pointer-events-none -translate-y-1.5 opacity-0 blur-[6px] duration-[320ms] ease-[cubic-bezier(0.65,0,0.35,1)]"
               }`}
             >
               <div className="container-site flex justify-center gap-20 py-9">
