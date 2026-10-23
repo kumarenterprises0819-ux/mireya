@@ -27,7 +27,9 @@ export default function Header() {
   const onAbout = pathname === "/about";
 
   return (
-    <header className="relative sticky top-0 z-40 border-b border-ink/15 bg-porcelain/80 backdrop-blur-xl backdrop-saturate-150" onMouseLeave={() => setHover(null)}>
+    <header className="relative sticky top-0 z-40" onMouseLeave={() => setHover(null)}>
+      {/* Glass bars. (The blur lives here, not on <header>, so the dropdown below can blur the page itself.) */}
+      <div className="border-b border-ink/15 bg-porcelain/80 backdrop-blur-xl backdrop-saturate-150">
       {/* Promo bar */}
       <div className="bg-petal text-ink">
         <div className="container-site relative flex h-9 items-center justify-center text-[14px]">
@@ -121,38 +123,6 @@ export default function Header() {
           ))}
         </div>
 
-        {/* Dropdown panel */}
-        {NAV.filter((n) => n.columns).map((n) => {
-          const isOpen = hover === n.label;
-          return (
-            <div
-              key={n.label}
-              aria-hidden={!isOpen}
-              className={`absolute left-0 right-0 top-full border-b border-ink/10 bg-porcelain/85 shadow-[0_24px_48px_-24px_rgba(28,16,23,0.25)] backdrop-blur-2xl backdrop-saturate-150 transition-[opacity,transform,filter] will-change-[opacity,transform] ${
-                isOpen
-                  ? "pointer-events-auto translate-y-0 opacity-100 blur-0 duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
-                  : "pointer-events-none -translate-y-1.5 opacity-0 blur-[6px] duration-[320ms] ease-[cubic-bezier(0.65,0,0.35,1)]"
-              }`}
-            >
-              <div className="container-site flex justify-center gap-20 py-9">
-                {n.columns!.map((col) => (
-                  <div key={col.title} className="min-w-[170px]">
-                    <p className="font-detail text-[15px] font-semibold text-ink">{col.title}</p>
-                    <ul className="mt-3 space-y-2.5">
-                      {col.links.map((l) => (
-                        <li key={l.label}>
-                          <Link href={l.href} className={`font-detail text-[15px] text-ink/85 hover:text-rose ${l.bold ? "font-semibold" : "font-medium"}`}>
-                            {l.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </div>
-          );
-        })}
       </nav>
 
       {/* Mobile menu */}
@@ -168,6 +138,41 @@ export default function Header() {
           </Link>
         </nav>
       )}
+      </div>
+
+{/* Dropdown panel */}
+      {NAV.filter((n) => n.columns).map((n) => {
+        const isOpen = hover === n.label;
+        return (
+          <div
+            key={n.label}
+            aria-hidden={!isOpen}
+            className={`absolute left-0 right-0 top-full hidden border-b border-ink/10 bg-porcelain/85 md:block shadow-[0_24px_48px_-24px_rgba(28,16,23,0.25)] backdrop-blur-2xl backdrop-saturate-150 transition-[opacity,transform,filter] will-change-[opacity,transform] ${
+              isOpen
+                ? "pointer-events-auto translate-y-0 opacity-100 blur-0 duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+                : "pointer-events-none -translate-y-1.5 opacity-0 blur-[6px] duration-[320ms] ease-[cubic-bezier(0.65,0,0.35,1)]"
+            }`}
+          >
+            <div className="container-site flex justify-center gap-20 py-9">
+              {n.columns!.map((col) => (
+                <div key={col.title} className="min-w-[170px]">
+                  <p className="font-detail text-[15px] font-semibold text-ink">{col.title}</p>
+                  <ul className="mt-3 space-y-2.5">
+                    {col.links.map((l) => (
+                      <li key={l.label}>
+                        <Link href={l.href} className={`font-detail text-[15px] text-ink/85 hover:text-rose ${l.bold ? "font-semibold" : "font-medium"}`}>
+                          {l.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+
     </header>
   );
 }
