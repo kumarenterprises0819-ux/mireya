@@ -19,6 +19,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <Link href="/admin/products" className="border-b border-transparent pb-0.5 hover:border-[#9e1f55]">
               products
             </Link>
+            <Link href="/admin/images" className="border-b border-transparent pb-0.5 hover:border-[#9e1f55]">
+              site images
+            </Link>
           </nav>
           <Link href="/" className="ml-auto font-detail text-[14px] font-semibold text-ink/60 hover:text-rose">
             View store →
