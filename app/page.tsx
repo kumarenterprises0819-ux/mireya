@@ -2,6 +2,7 @@ import Link from "next/link";
 import ImageSlot from "@/components/ImageSlot";
 import ProductRow from "@/components/ProductRow";
 import { getProducts } from "@/lib/products";
+import { getSiteImages, img } from "@/lib/site-images";
 import {
   hero,
   savingsStrip,
@@ -20,12 +21,13 @@ import {
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const [best, loved, newest, sale, everything] = await Promise.all([
+  const [best, loved, newest, sale, everything, S] = await Promise.all([
     getProducts({ featured: true, limit: 10 }),
     getProducts({ limit: 10 }),
     getProducts({ filter: "new", limit: 10 }),
     getProducts({ filter: "sale", limit: 10 }),
     getProducts(), // used to find other colors of the same style for the swatches
+    getSiteImages(),
   ]);
   const onRepeat = best.length ? best : loved;
   const fallFor = sale.length >= 4 ? sale : [...sale, ...newest.filter((p) => !sale.some((x) => x.id === p.id))].slice(0, 10);
@@ -36,7 +38,7 @@ export default async function HomePage() {
       <section className="px-0 sm:px-4 lg:px-6">
         {hero.mode === "image" ? (
           <Link href="/shop" aria-label="Shop the collection" className="block">
-            <ImageSlot src={hero.image} alt="Softness, worn close — silk, lace, loungewear" priority className="aspect-[16/9] sm:rounded-2xl" />
+            <ImageSlot src={img(S, "home.hero", hero.image)} alt="Softness, worn close — silk, lace, loungewear" priority className="aspect-[16/9] sm:rounded-2xl" />
           </Link>
         ) : (
           <>
@@ -72,12 +74,12 @@ export default async function HomePage() {
                   ))}
                 </div>
               </div>
-              <ImageSlot src={hero.mobileImage ?? hero.image} alt="Mireya campaign" priority className="aspect-[4/5]" sizes="100vw" />
+              <ImageSlot src={img(S, "home.hero.mobile", hero.mobileImage) ?? img(S, "home.hero", hero.image)} alt="Mireya campaign" priority className="aspect-[4/5]" sizes="100vw" />
             </div>
 
             {/* ---- Desktop: text over the photo ---- */}
             <ImageSlot
-              src={hero.image}
+              src={img(S, "home.hero", hero.image)}
               alt="Mireya campaign"
               priority
               className="hidden items-center sm:rounded-2xl lg:flex lg:aspect-[16/9]"
@@ -120,9 +122,9 @@ export default async function HomePage() {
       <section className="px-0 sm:px-4 lg:px-6">
         <Link href={featureBanner.href} aria-label={featureBanner.alt} className="block">
           {/* phone: tall */}
-          <ImageSlot src={featureBanner.mobileImage ?? featureBanner.image} alt={featureBanner.alt} className="aspect-[4/5] sm:hidden" sizes="100vw" />
+          <ImageSlot src={img(S, "home.feature.mobile", featureBanner.mobileImage) ?? img(S, "home.feature", featureBanner.image)} alt={featureBanner.alt} className="aspect-[4/5] sm:hidden" sizes="100vw" />
           {/* desktop: wide */}
-          <ImageSlot src={featureBanner.image} alt={featureBanner.alt} className="hidden aspect-[16/9] sm:block sm:rounded-2xl lg:aspect-[21/9]" sizes="100vw" />
+          <ImageSlot src={img(S, "home.feature", featureBanner.image)} alt={featureBanner.alt} className="hidden aspect-[16/9] sm:block sm:rounded-2xl lg:aspect-[21/9]" sizes="100vw" />
         </Link>
       </section>
       <ProductRow title={featureRow.title} products={newest.length ? newest : onRepeat} siblings={everything} href={featureRow.href} />
@@ -138,7 +140,7 @@ export default async function HomePage() {
         <div className="mt-8 flex snap-x gap-3 overflow-x-auto px-4 pb-3 scroll-pl-4 sm:gap-4 sm:px-6 sm:scroll-pl-6 lg:mx-auto lg:max-w-site lg:px-8 lg:scroll-pl-8">
           {categories.map((c) => (
             <Link key={c.label} href={c.href} className="group w-[46vw] shrink-0 snap-start sm:w-[32vw] lg:w-[calc((100%-4rem)/5)]">
-              <ImageSlot src={c.image} alt={c.label} className="aspect-[4/5] rounded-lg sm:rounded-2xl" sizes="(min-width:1024px) 20vw, 46vw" />
+              <ImageSlot src={img(S, `home.cat.${c.href.split("c=")[1]}`, c.image)} alt={c.label} className="aspect-[4/5] rounded-lg sm:rounded-2xl" sizes="(min-width:1024px) 20vw, 46vw" />
               <p className="mt-2 font-heading text-[18px] font-semibold leading-tight tracking-heading text-rose group-hover:text-rose-deep sm:mt-3 sm:text-[26px]">{c.label}</p>
             </Link>
           ))}
@@ -147,7 +149,7 @@ export default async function HomePage() {
 
       {/* ---------- The Mireya Edit ---------- */}
       <section className="container-site">
-        <ImageSlot src={edit.image} alt={edit.title} className="aspect-[4/5] rounded-2xl sm:aspect-[16/9]" sizes="100vw" />
+        <ImageSlot src={img(S, "home.edit", edit.image)} alt={edit.title} className="aspect-[4/5] rounded-2xl sm:aspect-[16/9]" sizes="100vw" />
         <div className="py-10 text-center">
           <h2 className="section-title">{edit.title}</h2>
           {/* Zapfino Extra LT Pro 49pt (65px), tracking -40 */}
@@ -174,7 +176,7 @@ export default async function HomePage() {
 
       {/* ---------- Campaign image ---------- */}
       <section className="container-site">
-        <ImageSlot src={campaignImage} alt="Mireya campaign" className="aspect-[4/5] rounded-2xl sm:aspect-[16/7] lg:aspect-[21/9]" sizes="100vw" />
+        <ImageSlot src={img(S, "home.campaign", campaignImage)} alt="Mireya campaign" className="aspect-[4/5] rounded-2xl sm:aspect-[16/7] lg:aspect-[21/9]" sizes="100vw" />
       </section>
 
       {/* ---------- Fit quiz ---------- */}
@@ -197,9 +199,9 @@ export default async function HomePage() {
           </div>
           {/* GIF: plain <img> so the animation plays (next/image would freeze it) */}
           <div className="relative order-1 aspect-square bg-sand p-4 lg:order-2 lg:aspect-auto lg:min-h-[460px] lg:p-0">
-            {fitQuiz.image ? (
+            {img(S, "home.fit", fitQuiz.image) ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={fitQuiz.image} alt="Find your fit" className="h-full w-full rounded-lg object-cover lg:rounded-none" />
+              <img src={img(S, "home.fit", fitQuiz.image)!} alt="Find your fit" className="h-full w-full rounded-lg object-cover lg:rounded-none" />
             ) : (
               <div className="art-placeholder h-full w-full rounded-lg opacity-60 lg:rounded-none" />
             )}
@@ -214,7 +216,7 @@ export default async function HomePage() {
       <section className="py-10 text-center">
         <h2 className="section-title">{sections.justLanded.title}</h2>
         <div className="mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 scroll-pl-4 sm:gap-4 sm:px-6 sm:scroll-pl-6 lg:mx-auto lg:max-w-site lg:px-8 lg:scroll-pl-8">
-          {justLanded.map((item, i) => (
+          {justLanded.map((raw, i) => { const item = { ...raw, video: img(S, `home.landed.${i + 1}`, raw.video), poster: img(S, `home.landed.${i + 1}.poster`, raw.poster) }; return (
             <Link
               key={i}
               href={item.href}
@@ -235,7 +237,7 @@ export default async function HomePage() {
                 <ImageSlot src={item.poster} alt={`New arrival ${i + 1}`} className="absolute inset-0" sizes="(min-width:1024px) 25vw, 74vw" />
               )}
             </Link>
-          ))}
+          ); })}
         </div>
         <Link
           href={sections.justLanded.href}
