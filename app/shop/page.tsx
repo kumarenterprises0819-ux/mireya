@@ -17,7 +17,7 @@ const SORTS = [
   { label: "Price: high to low", value: "price-desc" },
 ];
 
-type Params = { c?: string; f?: string; color?: string; sort?: string };
+type Params = { c?: string; f?: string; color?: string; sort?: string; q?: string };
 
 function pageKey(p: Params) {
   if (p.f && FILTERS.includes(p.f as ProductFilter)) return p.f;
@@ -28,16 +28,21 @@ function pageKey(p: Params) {
 export function generateMetadata({ searchParams }: { searchParams: Params }) {
   const key = pageKey(searchParams);
   const page = shopPages[key];
+  if (searchParams.q) return { title: `Search: ${searchParams.q}` };
   return { title: page.title ? (page.sub ? `${page.title} — ${page.sub}` : page.title) : key === "new" ? "New arrivals" : "Shop" };
 }
 
 export default async function ShopPage({ searchParams }: { searchParams: Params }) {
   const key = pageKey(searchParams);
-  const page = shopPages[key];
+  const page = searchParams.q ? { title: `Results for “${searchParams.q}”` } : shopPages[key];
   const category = searchParams.c && CATEGORY_LABELS[searchParams.c] ? searchParams.c : undefined;
   const filter = FILTERS.includes(searchParams.f as ProductFilter) ? (searchParams.f as ProductFilter) : undefined;
 
   let products = await getProducts({ category, filter });
+  const q = (searchParams.q ?? "").trim().toLowerCase();
+  if (q) {
+    products = products.filter((p) => `${p.name} ${p.color ?? ""} ${CATEGORY_LABELS[p.category] ?? ""} ${p.description ?? ""}`.toLowerCase().includes(q));
+  }
 
   // Color options come from what's actually in this listing
   const colorOptions = Array.from(new Set(products.map((p) => p.color).filter(Boolean) as string[]))
@@ -66,7 +71,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Params 
       {/* Title (hidden when title is empty) */}
       {page.title && (
       <div className="text-center">
-        <h1 className="font-heading text-[40px] font-semibold uppercase leading-none tracking-heading text-rose sm:text-[52px]">{page.title}</h1>
+        <h1 className={`font-heading text-[40px] font-semibold leading-none ${searchParams.q ? "" : "uppercase"} tracking-heading text-rose sm:text-[52px]`}>{page.title}</h1>
         {page.sub && <p className="mt-2 font-heading text-[28px] font-medium leading-none tracking-heading text-rose sm:text-[44px]">{page.sub}</p>}
       </div>
       )}
@@ -88,7 +93,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Params 
 
       {/* Filters */}
       <div className={page.title || page.tiles ? "mt-10 border-t border-ink/15 pt-6 lg:mt-12" : ""}>
-        <ShopFilters groups={groups} current={{ c: searchParams.c, f: searchParams.f, color: searchParams.color, sort: searchParams.sort }} sortOptions={SORTS} count={products.length} />
+        <ShopFilters groups={groups} current={{ c: searchParams.c, f: searchParams.f, color: searchParams.color, sort: searchParams.sort, q: searchParams.q }} sortOptions={SORTS} count={products.length} />
       </div>
 
       {/* Grid */}
