@@ -38,7 +38,7 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
   useEffect(() => {
     if (open) {
       setQ("");
-      window.setTimeout(() => input.current?.focus(), 350);
+      window.setTimeout(() => input.current?.focus({ preventScroll: true }), 200);
       if (!products) fetch("/api/products").then((r) => r.json()).then(setProducts).catch(() => setProducts([]));
     }
   }, [open, products]);
@@ -73,14 +73,19 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
 
   return (
     <div
-      className={`fixed inset-0 z-50 overflow-y-auto bg-porcelain/85 backdrop-blur-2xl backdrop-saturate-150 transition-[opacity,transform,filter] ${
-        shown ? "opacity-100 scale-100 blur-0 duration-[700ms] ease-[cubic-bezier(0.16,1,0.3,1)]" : "opacity-0 scale-[1.01] blur-[8px] duration-[400ms] ease-[cubic-bezier(0.65,0,0.35,1)]"
+      className={`fixed inset-0 z-50 overflow-y-auto bg-porcelain/85 backdrop-blur-2xl backdrop-saturate-150 transition-opacity will-change-[opacity] ${
+        shown ? "opacity-100 duration-[500ms] ease-[cubic-bezier(0.16,1,0.3,1)]" : "opacity-0 duration-[350ms] ease-[cubic-bezier(0.65,0,0.35,1)]"
       }`}
       role="dialog"
       aria-modal="true"
       aria-label="Search"
     >
-      <div className="container-site pb-16 pt-6 lg:pt-10">
+      <div
+        className={`container-site pb-16 pt-5 transition-[opacity,transform,filter] will-change-[opacity,transform] lg:pt-10 ${
+          shown ? "translate-y-0 opacity-100 blur-0 duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)]" : "-translate-y-3 opacity-0 blur-[6px] duration-[300ms] ease-[cubic-bezier(0.65,0,0.35,1)]"
+        }`}
+        style={{ transitionDelay: shown ? "80ms" : "0ms" }}
+      >
         <div className="flex items-start justify-between gap-6">
           <form
             onSubmit={(e) => {
@@ -89,18 +94,18 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
             }}
             className="flex-1"
           >
-            <div className="flex items-center gap-4 border-b-2 border-ink/25 pb-3 focus-within:border-rose">
+            <div className="flex items-center gap-3 border-b-2 border-ink/25 pb-2.5 focus-within:border-rose sm:gap-4 sm:pb-3">
               <SearchIcon />
               <input
                 ref={input}
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Search bras, lingerie, sleep…"
-                className="w-full bg-transparent font-heading text-[28px] font-medium tracking-heading text-rose placeholder:text-rose/40 focus:outline-none sm:text-[40px]"
+                className="w-full bg-transparent font-heading text-[22px] font-medium tracking-heading text-rose placeholder:text-rose/40 focus:outline-none sm:text-[36px]"
               />
             </div>
           </form>
-          <button type="button" onClick={onClose} aria-label="Close search" className="mt-2 grid h-10 w-10 shrink-0 place-items-center rounded-full hover:bg-petal">
+          <button type="button" onClick={onClose} aria-label="Close search" className="mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full hover:bg-petal sm:mt-2 sm:h-10 sm:w-10">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
               <path d="M6 6l12 12M18 6 6 18" strokeLinecap="round" />
             </svg>
@@ -112,13 +117,13 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
             <p className="font-detail text-[13px] font-semibold uppercase tracking-wide text-ink/55">Popular searches</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {SUGGESTIONS.map((s) => (
-                <button key={s} type="button" onClick={() => setQ(s)} className="rounded-md bg-petal px-3.5 py-2 font-detail text-[14px] font-semibold hover:bg-rose hover:text-white">
+                <button key={s} type="button" onClick={() => setQ(s)} className="rounded-md bg-petal px-3 py-1.5 font-detail text-[13px] font-semibold hover:bg-rose hover:text-white sm:px-3.5 sm:py-2 sm:text-[14px]">
                   {s}
                 </button>
               ))}
             </div>
             <p className="mt-8 font-detail text-[13px] font-semibold uppercase tracking-wide text-ink/55">Browse</p>
-            <div className="mt-3 flex flex-wrap gap-x-8 gap-y-2 font-heading text-[22px] font-semibold tracking-heading text-[#9e1f55]">
+            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 font-heading text-[18px] font-semibold tracking-heading text-[#9e1f55] sm:gap-x-8 sm:text-[22px]">
               {Object.entries(CATEGORY_LABELS).map(([c, l]) => (
                 <Link key={c} href={`/shop?c=${c}`} onClick={onClose} className="hover:text-rose">
                   {l.toLowerCase()}
@@ -157,7 +162,7 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
 
 function SearchIcon() {
   return (
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="shrink-0 text-rose" aria-hidden>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="shrink-0 text-rose sm:h-7 sm:w-7" aria-hidden>
       <circle cx="11" cy="11" r="7" />
       <path d="m20 20-3.5-3.5" strokeLinecap="round" />
     </svg>

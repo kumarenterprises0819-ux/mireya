@@ -50,7 +50,7 @@ export default function Header() {
 
       {/* Main row: logo left, Shop / About centered, icons right */}
       <div className="border-b border-ink/15">
-        <div className="container-site grid h-14 grid-cols-[auto_1fr_auto] items-center md:h-[72px] md:grid-cols-[1fr_auto_1fr]">
+        <div className="container-site grid h-14 grid-cols-[1fr_auto_1fr] items-center md:h-[72px]">
           {/* Phone: menu button left. Desktop: logo left. */}
           <div className="flex items-center">
             <button
@@ -73,7 +73,7 @@ export default function Header() {
 
           {/* Phone: logo centered */}
           <Link href="/" className="justify-self-center text-rose md:hidden" aria-label="Mireya home">
-            <Logo className="h-9 w-auto" />
+            <Logo className="h-8 w-auto" />
           </Link>
 
           <nav className="hidden items-center gap-7 font-heading text-[22px] font-semibold leading-none tracking-heading text-[#9e1f55] md:flex">
