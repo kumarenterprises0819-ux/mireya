@@ -28,7 +28,7 @@ export default function Header() {
     setSearch(false);
   }, [pathname]);
 
-  if (pathname?.startsWith("/admin")) return null;
+  if (pathname?.startsWith("/admin") || pathname === "/checkout") return null;
   const onAbout = pathname === "/about";
 
   return (

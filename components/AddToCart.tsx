@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { useCart } from "@/lib/cart";
+import { useBagDrawer, useCart } from "@/lib/cart";
+import { useWishlist } from "@/lib/wishlist";
 import type { ProductWithVariants } from "@/lib/types";
 
 /** "34C" -> { band: "34", cup: "C" }; anything else (XS, M, 2X) -> null */
@@ -14,8 +14,10 @@ function splitBra(size: string) {
 const CUP_ORDER = ["AA", "A", "B", "C", "D", "DD", "DDD", "E", "F", "G", "H"];
 
 export default function AddToCart({ product }: { product: ProductWithVariants }) {
-  const router = useRouter();
   const add = useCart((s) => s.add);
+  const showDrawer = useBagDrawer((s) => s.show);
+  const saved = useWishlist((s) => s.ids.includes(product.id));
+  const toggleSaved = useWishlist((s) => s.toggle);
   const inStock = product.variants.filter((v) => v.stock > 0);
   const [variantId, setVariantId] = useState<string | null>(inStock.length === 1 ? inStock[0].id : null);
   const [added, setAdded] = useState(false);
@@ -24,6 +26,7 @@ export default function AddToCart({ product }: { product: ProductWithVariants })
   const selected = product.variants.find((v) => v.id === variantId);
 
   // Bra sizing (band + cup) if every size looks like "34C"
+  const isTop = product.category === "bras" || product.category === "bralettes";
   const isBra = product.variants.length > 0 && product.variants.every((v) => splitBra(v.size));
   const bands = isBra ? Array.from(new Set(product.variants.map((v) => splitBra(v.size)!.band))).sort((a, b) => +a - +b) : [];
   const cups = isBra
@@ -50,7 +53,20 @@ export default function AddToCart({ product }: { product: ProductWithVariants })
       size: selected.size,
       color: product.color,
       priceCents: product.price_cents,
+      compareAtCents: product.compare_at_cents,
       image: product.images?.[0] ?? null,
+    });
+    showDrawer({
+      variantId: selected.id,
+      productId: product.id,
+      slug: product.slug,
+      name: product.name,
+      size: selected.size,
+      color: product.color,
+      priceCents: product.price_cents,
+      compareAtCents: product.compare_at_cents,
+      image: product.images?.[0] ?? null,
+      qty: 1,
     });
     setAdded(true);
     setTimeout(() => setAdded(false), 2500);
@@ -139,23 +155,20 @@ export default function AddToCart({ product }: { product: ProductWithVariants })
       )}
       {error && <p className="mt-2 text-[14px] text-rose-deep">{error}</p>}
 
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-        <button type="button" onClick={handleAdd} className="flex-1 rounded-md bg-ink py-4 font-detail text-[16px] font-semibold uppercase tracking-wide text-white transition-colors hover:bg-wine">
-          {added ? "Added to bag" : "Add to bag"}
+      <div className="mt-6 flex gap-3">
+        <button type="button" onClick={handleAdd} className="flex-1 rounded-md bg-ink py-4 font-display text-[16px] font-medium uppercase tracking-brand text-white transition-colors hover:bg-wine">
+          {added ? "Added to bag" : isTop ? "Add top only" : "Add to bag"}
         </button>
         <button
           type="button"
-          onClick={() => {
-            if (!selected) {
-              setError("Pick a size first.");
-              return;
-            }
-            handleAdd();
-            router.push("/cart");
-          }}
-          className="flex-1 rounded-md border border-ink py-4 font-detail text-[16px] font-semibold uppercase tracking-wide transition-colors hover:bg-petal"
+          onClick={() => toggleSaved(product.id)}
+          aria-pressed={saved}
+          aria-label={saved ? "Remove from favorites" : "Save to favorites"}
+          className={`grid w-14 shrink-0 place-items-center rounded-md border transition-colors ${saved ? "border-rose bg-rose text-white" : "border-ink hover:bg-petal"}`}
         >
-          Buy now
+          <svg width="22" height="22" viewBox="0 0 24 24" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.6" aria-hidden>
+            <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" strokeLinejoin="round" />
+          </svg>
         </button>
       </div>
     </div>
