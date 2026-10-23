@@ -37,8 +37,17 @@ export default function Footer() {
       <div className="container-site grid gap-12 py-10 md:grid-cols-[1.3fr_1fr_1fr]">
         <div className="space-y-6 text-[15px]">
           <div>
-            <p className="font-semibold">Shipping &amp; Returns</p>
-            <p className="font-medium text-ink/75">Free US shipping on orders over $75. Easy 30-day returns.</p>
+            <p className="font-semibold">
+              <Link href="/policies/shipping-returns" className="hover:text-rose">
+                Shipping &amp; Returns
+              </Link>
+            </p>
+            <p className="font-medium text-ink/75">
+              Free US shipping on orders over $75.{" "}
+              <Link href="/policies/shipping-returns" className="underline underline-offset-2 hover:text-rose">
+                Free 30-day exchanges.
+              </Link>
+            </p>
           </div>
           <div>
             <p className="font-semibold">Fit Help</p>
