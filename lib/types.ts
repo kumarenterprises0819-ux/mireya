@@ -35,6 +35,7 @@ export type CartItem = {
   size: string;
   color: string | null;
   priceCents: number;
+  compareAtCents?: number | null;
   image: string | null;
   qty: number;
 };

@@ -45,3 +45,12 @@ export const useCart = create<CartState>()(
     { name: "mireya-cart" }
   )
 );
+
+/** "Added to your bag" side panel (not persisted). */
+type DrawerState = { open: boolean; item: CartItem | null; show: (item: CartItem) => void; close: () => void };
+export const useBagDrawer = create<DrawerState>()((set) => ({
+  open: false,
+  item: null,
+  show: (item) => set({ open: true, item }),
+  close: () => set({ open: false }),
+}));
