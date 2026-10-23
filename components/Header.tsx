@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useCart } from "@/lib/cart";
 import { promoBar } from "@/lib/home";
 import { NAV } from "@/lib/menu";
+import { aboutNav } from "@/lib/about";
 import Logo from "./Logo";
 
 
@@ -23,6 +24,7 @@ export default function Header() {
   }, [pathname]);
 
   if (pathname?.startsWith("/admin")) return null;
+  const onAbout = pathname === "/about";
 
   return (
     <header className="relative sticky top-0 z-40 border-b border-ink/15 bg-porcelain/95 backdrop-blur" onMouseLeave={() => setHover(null)}>
@@ -86,8 +88,25 @@ export default function Header() {
         </div>
       </div>
 
+      {/* About sub-row (desktop): replaces the category row while on /about */}
+      {onAbout && (
+        <nav className="hidden md:block">
+          <div className="container-site flex h-12 items-center justify-center gap-10 font-heading text-[20px] font-semibold leading-none tracking-heading text-[#9e1f55]">
+            {aboutNav.map((n) => (
+              <Link
+                key={n.href}
+                href={n.href}
+                className={`border-b pb-0.5 transition-colors ${pathname === n.href ? "border-[#9e1f55]" : "border-transparent hover:border-[#9e1f55]"}`}
+              >
+                {n.label}
+              </Link>
+            ))}
+          </div>
+        </nav>
+      )}
+
       {/* Category row (desktop) with hover menus */}
-      <nav className="hidden md:block">
+      <nav className={onAbout ? "hidden" : "hidden md:block"}>
         <div className="container-site flex h-12 items-center justify-center gap-10 font-heading text-[20px] font-semibold leading-none tracking-heading text-[#9e1f55]">
           {NAV.map((n) => (
             <Link
