@@ -14,11 +14,6 @@ export type Question = {
   showIf?: { id: string; equals: string };
 };
 
-export const feedbackIntro = {
-  title: "Tell us how we did",
-  body: "Four quick questions. It takes under a minute and helps us make Mireya better.",
-  start: "Start",
-};
 
 export const feedbackThanks = {
   title: "Thank you.",
