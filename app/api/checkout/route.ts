@@ -11,8 +11,11 @@ type Line = { variantId: string; qty: number };
  * Prices come from the database, never from the browser, so they can't be tampered with.
  */
 export async function POST(req: Request) {
+  if (process.env.NEXT_PUBLIC_DEMO === "true") {
+    return NextResponse.json({ error: "Checkout is off in demo mode. Connect Supabase and Stripe to enable it." }, { status: 400 });
+  }
   try {
-    const body = (await req.json()) as { items?: Line[] };
+    const body = (await req.json()) as { items?: Line[]; email?: string };
     const lines = (body.items ?? []).filter((l) => l.variantId && l.qty > 0 && l.qty <= 10);
     if (lines.length === 0) return NextResponse.json({ error: "Your bag is empty." }, { status: 400 });
 
@@ -84,6 +87,7 @@ export async function POST(req: Request) {
       ],
       automatic_tax: { enabled: automaticTax },
       allow_promotion_codes: true,
+      customer_email: body.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email) ? body.email : undefined,
       billing_address_collection: "auto",
       // The webhook reads this to know exactly which variants to deduct.
       metadata: { items: JSON.stringify(metaItems) },
