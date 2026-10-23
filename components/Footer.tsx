@@ -2,6 +2,7 @@ import Link from "next/link";
 import Waitlist from "./Waitlist";
 import { tagline, trust } from "@/lib/home";
 import Logo from "./Logo";
+import { CookieSettingsLink } from "./CookieSettings";
 
 const socials = [
   { label: "Instagram", href: "https://instagram.com/" },
@@ -130,9 +131,7 @@ export default function Footer() {
           <Link href="/policies/text-terms" className="hover:text-rose">
             Text Terms
           </Link>
-          <Link href="/policies/do-not-sell" className="hover:text-rose">
-            Do Not Sell or Share My Personal Information
-          </Link>
+          <CookieSettingsLink className="hover:text-rose">Do Not Sell or Share My Personal Information</CookieSettingsLink>
         </div>
         <p className="text-ink/60">© {new Date().getFullYear()} mireya. All rights reserved.</p>
       </div>
