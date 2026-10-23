@@ -70,10 +70,14 @@ export default function Footer() {
               </Link>
             </p>
             <p className="font-medium text-ink/75">
-              Questions or feedback?{" "}
+              Questions?{" "}
               <a href="mailto:hello@mireya.com" className="underline underline-offset-2 hover:text-rose">
-                We&apos;d love to hear from you.
-              </a>
+                Email us.
+              </a>{" "}
+              Or{" "}
+              <Link href="/feedback" className="underline underline-offset-2 hover:text-rose">
+                give us feedback.
+              </Link>
             </p>
           </div>
         </div>
