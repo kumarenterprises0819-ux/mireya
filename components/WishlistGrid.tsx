@@ -15,7 +15,7 @@ const copy = {
   image: null as string | null, // wide photo under the empty state, 21:9, 2400×1029 (e.g. "/wishlist/hero.jpg")
 };
 
-export default function WishlistGrid() {
+export default function WishlistGrid({ heroImage = null }: { heroImage?: string | null }) {
   const ids = useWishlist((s) => s.ids);
   const [products, setProducts] = useState<Product[] | null>(null);
   const [mounted, setMounted] = useState(false);
@@ -56,7 +56,7 @@ export default function WishlistGrid() {
         )}
 
         {!loading && saved.length === 0 && (
-          <ImageSlot src={copy.image} alt="Mireya" sizes="100vw" className="mt-4 aspect-[4/5] rounded-lg sm:aspect-[16/9] sm:rounded-2xl lg:aspect-[21/9]" />
+          <ImageSlot src={heroImage ?? copy.image} alt="Mireya" sizes="100vw" className="mt-4 aspect-[4/5] rounded-lg sm:aspect-[16/9] sm:rounded-2xl lg:aspect-[21/9]" />
         )}
       </div>
     </div>
