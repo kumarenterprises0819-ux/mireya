@@ -5,6 +5,7 @@ import ShopFilters from "@/components/ShopFilters";
 import { getProducts, type ProductFilter } from "@/lib/products";
 import { CATEGORY_LABELS } from "@/lib/format";
 import { shopPages } from "@/lib/shop";
+import { getSiteImages, img } from "@/lib/site-images";
 import type { Product } from "@/lib/types";
 
 export const revalidate = 60;
@@ -38,6 +39,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Params 
   const category = searchParams.c && CATEGORY_LABELS[searchParams.c] ? searchParams.c : undefined;
   const filter = FILTERS.includes(searchParams.f as ProductFilter) ? (searchParams.f as ProductFilter) : undefined;
 
+  const S = await getSiteImages();
   let products = await getProducts({ category, filter });
   const q = (searchParams.q ?? "").trim().toLowerCase();
   if (q) {
@@ -81,7 +83,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Params 
         <div className="-mx-4 mt-8 flex gap-3 overflow-x-auto px-4 pb-2 scroll-pl-4 snap-x sm:-mx-6 sm:px-6 lg:mx-0 lg:mt-10 lg:grid lg:grid-cols-6 lg:gap-4 lg:overflow-visible lg:px-0">
           {page.tiles.map((t) => (
             <Link key={t.label} href={t.href} className="group w-[40vw] shrink-0 snap-start sm:w-[28vw] lg:w-auto">
-              <ImageSlot src={t.image} alt={t.label} sizes="(min-width: 1024px) 16vw, 40vw" className="aspect-[4/5] rounded-lg" />
+              <ImageSlot src={img(S, `shop.tile.${t.href.includes("c=") ? t.href.split("c=")[1] : "all"}`, t.image)} alt={t.label} sizes="(min-width: 1024px) 16vw, 40vw" className="aspect-[4/5] rounded-lg" />
               <p className="mt-3 text-center font-heading text-[18px] font-semibold leading-tight tracking-heading text-rose sm:text-[22px]">
                 {t.label}
                 {t.from && <span className="block font-detail text-[14px] font-semibold text-ink sm:text-[15px]">{t.from}</span>}
