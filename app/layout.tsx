@@ -4,6 +4,8 @@ import { Cormorant_Garamond, Rajdhani } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PageTransition from "@/components/PageTransition";
+import { Suspense } from "react";
 
 /**
  * Brand font: Amandine, served from public/fonts.
@@ -65,7 +67,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${amandine.variable} ${cormorant.variable} ${rajdhani.variable} ${zapfino.variable}`}>
       <body className="min-h-screen flex flex-col">
         <Header />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1">
+          <Suspense fallback={children}>
+            <PageTransition>{children}</PageTransition>
+          </Suspense>
+        </main>
         <Footer />
       </body>
     </html>
