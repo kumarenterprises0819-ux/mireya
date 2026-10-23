@@ -9,7 +9,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
  * - Clicking any internal link first eases the current page out, then navigates.
  * Respects "reduce motion" in the user's OS settings.
  */
-const OUT_MS = 320;
+const OUT_MS = 480;
 
 export default function PageTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -24,7 +24,7 @@ export default function PageTransition({ children }: { children: React.ReactNode
   useEffect(() => {
     setLeaving(false);
     setEntered(false);
-    const t = window.setTimeout(() => setEntered(true), 30);
+    const t = window.setTimeout(() => setEntered(true), 60);
     lastKey.current = key;
     return () => window.clearTimeout(t);
   }, [key]);
@@ -57,10 +57,10 @@ export default function PageTransition({ children }: { children: React.ReactNode
   }, [router]);
 
   const cls = leaving
-    ? "opacity-0 -translate-y-3 blur-[2px] duration-[320ms] ease-[cubic-bezier(0.4,0,1,1)]"
+    ? "opacity-0 -translate-y-2 scale-[0.995] blur-[6px] duration-[480ms] ease-[cubic-bezier(0.65,0,0.35,1)]"
     : entered
-      ? "opacity-100 translate-y-0 blur-0 duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
-      : "opacity-0 translate-y-6 blur-[2px] duration-0";
+      ? "opacity-100 translate-y-0 scale-100 blur-0 duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+      : "opacity-0 translate-y-4 scale-[1.005] blur-[8px] duration-0";
 
   return <div className={`transition-[opacity,transform,filter] will-change-[opacity,transform] motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 motion-reduce:blur-0 ${cls}`}>{children}</div>;
 }
