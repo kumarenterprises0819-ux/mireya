@@ -5,32 +5,27 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/lib/cart";
 import { promoBar } from "@/lib/home";
+import { NAV } from "@/lib/menu";
 import Logo from "./Logo";
 
-export const NAV = [
-  { href: "/shop?f=sale", label: "sale" },
-  { href: "/shop?f=new", label: "new" },
-  { href: "/shop?f=best", label: "bestsellers" },
-  { href: "/shop?c=bras", label: "bras" },
-  { href: "/shop?c=sets", label: "lingerie" },
-  { href: "/shop?c=sleepwear", label: "sleep & lounge" },
-  { href: "/shop?c=bottoms", label: "panties" },
-  { href: "/shop?c=swim", label: "swim" },
-];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [hover, setHover] = useState<string | null>(null);
   const count = useCart((s) => s.items.reduce((n, i) => n + i.qty, 0));
   const pathname = usePathname();
 
   useEffect(() => setMounted(true), []);
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    setOpen(false);
+    setHover(null);
+  }, [pathname]);
 
   if (pathname?.startsWith("/admin")) return null;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/15 bg-porcelain/95 backdrop-blur">
+    <header className="relative sticky top-0 z-40 border-b border-ink/15 bg-porcelain/95 backdrop-blur" onMouseLeave={() => setHover(null)}>
       {/* Promo bar */}
       <div className="bg-petal text-ink">
         <div className="container-site relative flex h-9 items-center justify-center text-[14px]">
@@ -67,7 +62,7 @@ export default function Header() {
           </Link>
 
           <nav className="hidden items-center gap-7 font-heading text-[22px] font-semibold leading-none tracking-heading text-[#9e1f55] md:flex">
-            <Link href="/shop" className={pathname?.startsWith("/shop") || pathname === "/" ? "border-b border-[#9e1f55] pb-0.5" : "border-b border-transparent pb-0.5 hover:border-[#9e1f55]"}>
+            <Link href="/" className={pathname === "/" || pathname?.startsWith("/shop") || pathname?.startsWith("/product") ? "border-b border-[#9e1f55] pb-0.5" : "border-b border-transparent pb-0.5 hover:border-[#9e1f55]"}>
               shop
             </Link>
             <Link href="/about" className={pathname === "/about" ? "border-b border-[#9e1f55] pb-0.5" : "border-b border-transparent pb-0.5 hover:border-[#9e1f55]"}>
@@ -91,15 +86,52 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Category row (desktop) */}
+      {/* Category row (desktop) with hover menus */}
       <nav className="hidden md:block">
         <div className="container-site flex h-12 items-center justify-center gap-10 font-heading text-[20px] font-semibold leading-none tracking-heading text-[#9e1f55]">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="hover:text-rose">
+            <Link
+              key={n.href}
+              href={n.href}
+              onMouseEnter={() => setHover(n.columns ? n.label : null)}
+              onFocus={() => setHover(n.columns ? n.label : null)}
+              className={`border-b pb-0.5 transition-colors ${hover === n.label ? "border-[#9e1f55] text-rose" : "border-transparent hover:text-rose"}`}
+            >
               {n.label}
             </Link>
           ))}
         </div>
+
+        {/* Dropdown panel */}
+        {NAV.filter((n) => n.columns).map((n) => {
+          const isOpen = hover === n.label;
+          return (
+            <div
+              key={n.label}
+              aria-hidden={!isOpen}
+              className={`absolute left-0 right-0 top-full border-b border-ink/15 bg-porcelain shadow-[0_16px_32px_-16px_rgba(28,16,23,0.25)] transition-all duration-200 ease-out ${
+                isOpen ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
+              }`}
+            >
+              <div className="container-site flex justify-center gap-20 py-9">
+                {n.columns!.map((col) => (
+                  <div key={col.title} className="min-w-[170px]">
+                    <p className="font-detail text-[15px] font-semibold text-ink">{col.title}</p>
+                    <ul className="mt-3 space-y-2.5">
+                      {col.links.map((l) => (
+                        <li key={l.label}>
+                          <Link href={l.href} className={`font-detail text-[15px] text-ink/85 hover:text-rose ${l.bold ? "font-semibold" : "font-medium"}`}>
+                            {l.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        })}
       </nav>
 
       {/* Mobile menu */}
