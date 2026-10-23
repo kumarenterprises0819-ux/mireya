@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/lib/cart";
 import { promoBar } from "@/lib/home";
@@ -9,6 +9,7 @@ import { NAV } from "@/lib/menu";
 import { aboutNav } from "@/lib/about";
 import Logo from "./Logo";
 import SearchOverlay from "./SearchOverlay";
+import MobileMenu from "./MobileMenu";
 import { useWishlist } from "@/lib/wishlist";
 
 
@@ -17,6 +18,8 @@ export default function Header() {
   const [mounted, setMounted] = useState(false);
   const [hover, setHover] = useState<string | null>(null);
   const [search, setSearch] = useState(false);
+  const barRef = useRef<HTMLDivElement>(null);
+  const [menuTop, setMenuTop] = useState(0);
   const savedCount = useWishlist((s) => s.ids.length);
   const count = useCart((s) => s.items.reduce((n, i) => n + i.qty, 0));
   const pathname = usePathname();
@@ -34,7 +37,7 @@ export default function Header() {
   return (
     <header className="relative sticky top-0 z-40" onMouseLeave={() => setHover(null)}>
       {/* Glass bars. (The blur lives here, not on <header>, so the dropdown below can blur the page itself.) */}
-      <div className="border-b border-ink/15 bg-porcelain/80 backdrop-blur-xl backdrop-saturate-150">
+      <div ref={barRef} className="border-b border-ink/15 bg-porcelain/80 backdrop-blur-xl backdrop-saturate-150">
       {/* Promo bar */}
       <div className="bg-petal text-ink">
         <div className="container-site relative flex h-9 items-center justify-center text-[14px]">
@@ -54,11 +57,14 @@ export default function Header() {
               className="-ml-2 p-2 md:hidden"
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
-              onClick={() => setOpen((v) => !v)}
+              onClick={() => {
+                setMenuTop(barRef.current?.getBoundingClientRect().bottom ?? 0);
+                setOpen((v) => !v);
+              }}
             >
-              <span className="mb-[5px] block h-[1.5px] w-5 bg-ink" />
-              <span className="mb-[5px] block h-[1.5px] w-5 bg-ink" />
-              <span className="block h-[1.5px] w-5 bg-ink" />
+              <span className={`block h-[1.5px] w-5 bg-ink transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${open ? "translate-y-[6.5px] rotate-45" : ""}`} />
+              <span className={`my-[5px] block h-[1.5px] w-5 bg-ink transition-opacity duration-300 ${open ? "opacity-0" : ""}`} />
+              <span className={`block h-[1.5px] w-5 bg-ink transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${open ? "-translate-y-[6.5px] -rotate-45" : ""}`} />
             </button>
             <Link href="/" className="hidden text-rose md:block" aria-label="Mireya home">
               <Logo className="h-14 w-auto" />
@@ -138,19 +144,6 @@ export default function Header() {
 
       </nav>
 
-      {/* Mobile menu */}
-      {open && (
-        <nav className="flex flex-col gap-4 border-b border-ink/10 bg-porcelain px-5 py-5 font-heading text-[24px] font-semibold tracking-heading text-[#9e1f55] md:hidden">
-          {NAV.map((n) => (
-            <Link key={n.href} href={n.href}>
-              {n.label}
-            </Link>
-          ))}
-          <Link href="/about" className="text-ink/60">
-            About Mireya
-          </Link>
-        </nav>
-      )}
       </div>
 
 {/* Dropdown panel */}
@@ -187,6 +180,7 @@ export default function Header() {
       })}
 
       <SearchOverlay open={search} onClose={() => setSearch(false)} />
+      <MobileMenu open={open} onClose={() => setOpen(false)} top={menuTop} />
     </header>
   );
 }
