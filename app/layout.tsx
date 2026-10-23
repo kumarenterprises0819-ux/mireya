@@ -5,6 +5,8 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageTransition from "@/components/PageTransition";
+import BagDrawer from "@/components/BagDrawer";
+import FooterGate from "@/components/FooterGate";
 import { Suspense } from "react";
 
 /**
@@ -72,7 +74,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <PageTransition>{children}</PageTransition>
           </Suspense>
         </main>
-        <Footer />
+        <FooterGate>
+          <Footer />
+        </FooterGate>
+        <BagDrawer />
       </body>
     </html>
   );
