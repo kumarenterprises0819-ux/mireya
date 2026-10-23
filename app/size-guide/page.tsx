@@ -1,6 +1,7 @@
 import ImageSlot from "@/components/ImageSlot";
 import Accordion from "@/components/Accordion";
 import BraSketch from "@/components/BraSketch";
+import { getSiteImages, img } from "@/lib/site-images";
 import { fitHero, findSize, steps, sisterSize, styles, padding, alphaSizes, fitFaq } from "@/lib/fit";
 
 export const metadata = { title: "Size & fit guide", description: "Measure yourself in three steps and find your perfect bra size. Bras A to G cups, everything else XS to 3X." };
@@ -32,12 +33,13 @@ function Table({ heading, rows }: { heading: string[]; rows: string[][] }) {
   );
 }
 
-export default function SizeGuidePage() {
+export default async function SizeGuidePage() {
+  const S = await getSiteImages();
   return (
     <div className="pb-16 lg:pb-24">
       {/* Hero */}
       <div className="container-site pt-4 lg:pt-6">
-        <ImageSlot src={fitHero.image} alt="Fit guide" priority sizes="100vw" className="aspect-[4/5] rounded-lg sm:aspect-[16/9] sm:rounded-2xl lg:aspect-[21/9]">
+        <ImageSlot src={img(S, "fit.hero", fitHero.image)} alt="Fit guide" priority sizes="100vw" className="aspect-[4/5] rounded-lg sm:aspect-[16/9] sm:rounded-2xl lg:aspect-[21/9]">
           <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center lg:left-[8%] lg:w-[46%] lg:items-start lg:text-left">
             <p className="font-heading text-[40px] font-semibold leading-none tracking-heading text-rose sm:text-[60px]">{fitHero.title}</p>
             <p className="mt-2 font-script text-[26px] leading-[1.8] text-rose sm:text-[40px]">{fitHero.script}</p>
@@ -54,7 +56,7 @@ export default function SizeGuidePage() {
           <div className="mt-8 space-y-10 lg:mt-10 lg:space-y-12">
             {steps.map((s, i) => (
               <div key={s.title} className="grid gap-6 lg:grid-cols-2 lg:gap-10">
-                <ImageSlot src={s.image} alt={s.title} sizes="(min-width: 1024px) 40vw, 100vw" className={`aspect-[4/5] rounded-lg sm:rounded-2xl ${i % 2 ? "lg:order-2" : ""}`} />
+                <ImageSlot src={img(S, `fit.step.${i + 1}`, s.image)} alt={s.title} sizes="(min-width: 1024px) 40vw, 100vw" className={`aspect-[4/5] rounded-lg sm:rounded-2xl ${i % 2 ? "lg:order-2" : ""}`} />
                 <div className="lg:self-center">
                   <h2 className="font-heading text-[26px] font-semibold leading-tight tracking-heading text-rose sm:text-[30px]">{s.title}</h2>
                   <p className="mt-2 font-detail text-[15px] font-medium leading-relaxed text-ink/80">{s.body}</p>
