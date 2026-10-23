@@ -26,8 +26,9 @@ function pageKey(p: Params) {
 }
 
 export function generateMetadata({ searchParams }: { searchParams: Params }) {
-  const page = shopPages[pageKey(searchParams)];
-  return { title: page.sub ? `${page.title} — ${page.sub}` : page.title };
+  const key = pageKey(searchParams);
+  const page = shopPages[key];
+  return { title: page.title ? (page.sub ? `${page.title} — ${page.sub}` : page.title) : key === "new" ? "New arrivals" : "Shop" };
 }
 
 export default async function ShopPage({ searchParams }: { searchParams: Params }) {
@@ -62,11 +63,13 @@ export default async function ShopPage({ searchParams }: { searchParams: Params 
 
   return (
     <div className="container-site pb-16 pt-8 lg:pb-24 lg:pt-10">
-      {/* Title */}
+      {/* Title (hidden when title is empty) */}
+      {page.title && (
       <div className="text-center">
         <h1 className="font-heading text-[40px] font-semibold uppercase leading-none tracking-heading text-rose sm:text-[52px]">{page.title}</h1>
         {page.sub && <p className="mt-2 font-heading text-[28px] font-medium leading-none tracking-heading text-rose sm:text-[44px]">{page.sub}</p>}
       </div>
+      )}
 
       {/* Category tiles */}
       {page.tiles && (
@@ -84,7 +87,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Params 
       )}
 
       {/* Filters */}
-      <div className="mt-10 border-t border-ink/15 pt-6 lg:mt-12">
+      <div className={page.title || page.tiles ? "mt-10 border-t border-ink/15 pt-6 lg:mt-12" : ""}>
         <ShopFilters groups={groups} current={{ c: searchParams.c, f: searchParams.f, color: searchParams.color, sort: searchParams.sort }} sortOptions={SORTS} count={products.length} />
       </div>
 
