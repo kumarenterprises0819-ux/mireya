@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageTransition from "@/components/PageTransition";
 import BagDrawer from "@/components/BagDrawer";
+import CookieSettings from "@/components/CookieSettings";
 import FooterGate from "@/components/FooterGate";
 import { Suspense } from "react";
 
@@ -78,6 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
         </FooterGate>
         <BagDrawer />
+        <CookieSettings />
       </body>
     </html>
   );
