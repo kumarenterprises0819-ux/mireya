@@ -4,7 +4,7 @@
  */
 
 export type ShopPageContent = {
-  title: string; // big line
+  title: string; // big line; leave empty ("") to start straight at the filters, like the New page
   sub?: string; // second line (e.g. "Up to 40% off")
   tiles?: { label: string; from?: string; href: string; image: string | null }[]; // photo row under the title, 4:5 images 800×1000
   promo?: { eyebrow: string; big: string; small: string; note: string; href: string } | null; // first tile in the grid
@@ -61,7 +61,7 @@ export const shopPages: Record<string, ShopPageContent> = {
       { label: "Sleep & lounge", href: "/shop?c=sleepwear" },
     ],
   },
-  new: { title: "New arrivals", sub: "Just landed", tiles: tiles("?f=new") },
+  new: { title: "" }, // reference starts straight at the filters + grid
   best: { title: "Bestsellers", sub: "The styles you keep coming back for", tiles: tiles("?f=best") },
   bras: { title: "Bras", sub: "A to G cups" },
   bralettes: { title: "Bralettes", sub: "Wire-free, lace-first" },
