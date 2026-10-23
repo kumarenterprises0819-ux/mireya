@@ -20,16 +20,24 @@ export default async function SuccessPage({ searchParams }: { searchParams: { se
   }
 
   return (
-    <div className="container-site py-24 text-center">
+    <div className="container-site py-20 lg:py-28">
       <ClearCart />
-      <h1 className="font-display text-5xl italic tracking-tightest sm:text-6xl">Thank you.</h1>
-      <p className="mx-auto mt-5 max-w-md text-ink/75">
-        Your order is confirmed{total ? ` (${money(total)})` : ""}.
-        {email ? ` A receipt and tracking details are on their way to ${email}.` : " A receipt is on its way to your inbox."}
-      </p>
-      <Link href="/shop" className="btn-primary mt-10 py-4 px-8 text-base">
-        Keep shopping
-      </Link>
+      <div className="mx-auto max-w-2xl rounded-lg bg-petal px-6 py-14 text-center sm:rounded-2xl">
+        <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-white text-rose">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+            <path d="m5 12 5 5L20 7" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
+        <h1 className="mt-6 font-heading text-[40px] font-semibold leading-none tracking-heading text-rose sm:text-[56px]">Thank you.</h1>
+        <p className="mt-3 font-script text-[24px] leading-[1.8] text-rose sm:text-[30px]">Your order is on its way</p>
+        <p className="mx-auto mt-5 max-w-md font-detail text-[16px] font-medium leading-relaxed text-ink/80">
+          Your order is confirmed{total ? ` (${money(total)})` : ""}.
+          {email ? ` A receipt and tracking details are on their way to ${email}.` : " A receipt is on its way to your inbox."}
+        </p>
+        <Link href="/" className="btn-primary mt-8 inline-block rounded-md px-9 py-4 font-display text-[18px] font-medium uppercase tracking-brand">
+          Keep shopping
+        </Link>
+      </div>
     </div>
   );
 }
