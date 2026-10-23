@@ -14,7 +14,13 @@ export default function FeedbackForm() {
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
-  const [anim, setAnim] = useState(true);
+  const [anim, setAnim] = useState(false); // starts hidden, eases in on first paint
+
+  // First question glides in when the page opens (same motion as moving between questions)
+  useEffect(() => {
+    const t = window.setTimeout(() => setAnim(true), 120);
+    return () => window.clearTimeout(t);
+  }, []);
 
   const visible = useMemo(() => questions.filter((q) => !q.showIf || answers[q.showIf.id] === q.showIf.equals), [answers]);
   const q = step >= 0 ? visible[step] : null;
