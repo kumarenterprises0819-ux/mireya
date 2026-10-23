@@ -50,7 +50,11 @@ export default function Footer() {
             </p>
           </div>
           <div>
-            <p className="font-semibold">Fit Help</p>
+            <p className="font-semibold">
+              <Link href="/size-guide" className="hover:text-rose">
+                Fit Help
+              </Link>
+            </p>
             <p className="font-medium text-ink/75">
               Not sure of your size? Our{" "}
               <Link href="/size-guide" className="underline underline-offset-2 hover:text-rose">
@@ -60,7 +64,11 @@ export default function Footer() {
             </p>
           </div>
           <div>
-            <p className="font-semibold">Get in Touch</p>
+            <p className="font-semibold">
+              <Link href="mailto:hello@mireya.com" className="hover:text-rose">
+                Get in Touch
+              </Link>
+            </p>
             <p className="font-medium text-ink/75">
               Questions or feedback?{" "}
               <a href="mailto:hello@mireya.com" className="underline underline-offset-2 hover:text-rose">
