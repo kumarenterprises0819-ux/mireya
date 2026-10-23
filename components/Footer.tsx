@@ -127,10 +127,10 @@ export default function Footer() {
           <Link href="/policies/privacy" className="hover:text-rose">
             Privacy Policy
           </Link>
-          <Link href="/policies/terms" className="hover:text-rose">
+          <Link href="/policies/text-terms" className="hover:text-rose">
             Text Terms
           </Link>
-          <Link href="/policies/privacy" className="hover:text-rose">
+          <Link href="/policies/do-not-sell" className="hover:text-rose">
             Do Not Sell or Share My Personal Information
           </Link>
         </div>
