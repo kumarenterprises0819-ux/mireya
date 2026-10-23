@@ -68,7 +68,6 @@ export default function Footer() {
               ["/about", "Our Story"],
               ["/journal", "The mireya Journal"],
               ["/reviews", "Reviews"],
-              ["/about", "Press"],
             ]}
           />
           <FooterCol
@@ -77,7 +76,7 @@ export default function Footer() {
               ["mailto:hello@mireya.com", "Customer Service"],
               ["/size-guide", "Size & Fit Guide"],
               ["/policies/shipping-returns", "Shipping & Returns"],
-              ["/policies/shipping-returns", "FAQs"],
+              ["/faq", "FAQs"],
               ["mailto:hello@mireya.com", "Track My Order"],
             ]}
           />
