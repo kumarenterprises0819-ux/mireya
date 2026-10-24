@@ -8,7 +8,7 @@ import { welcome } from "@/lib/home";
 import { useAuth } from "@/lib/auth";
 
 const KEY = "mireya-welcome-seen";
-const DELAY_MS = 2500; // after the page settles
+const DELAY_MS = 12000; // fallback if they never scroll
 
 /**
  * First-visit welcome: photo on top, "Extra 15% off" + email sign-up below.
@@ -32,21 +32,23 @@ export default function WelcomePopup({ image }: { image: string | null }) {
       const seen = Number(localStorage.getItem(KEY) ?? 0);
       if (Date.now() - seen < 30 * 86400000) return;
     } catch {}
-    const t = window.setTimeout(() => {
+    let fired = false;
+    const fire = () => {
+      if (fired) return;
+      fired = true;
       setMounted(true);
       requestAnimationFrame(() => requestAnimationFrame(() => setShown(true)));
-    }, DELAY_MS);
-    return () => window.clearTimeout(t);
+      window.removeEventListener("scroll", onScroll);
+    };
+    const onScroll = () => window.scrollY > 240 && fire();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    const t = window.setTimeout(fire, DELAY_MS);
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener("scroll", onScroll);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  useEffect(() => {
-    if (!mounted) return;
-    document.body.style.overflow = shown ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [mounted, shown]);
 
   const close = () => {
     try {
@@ -83,25 +85,24 @@ export default function WelcomePopup({ image }: { image: string | null }) {
   }
 
   return (
-    <div className="fixed inset-0 z-[55] flex items-end justify-center sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
-      <div onClick={close} className={`absolute inset-0 bg-ink/35 backdrop-blur-md transition-opacity duration-500 ${shown ? "opacity-100" : "opacity-0"}`} />
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[55] flex justify-center sm:inset-x-auto sm:bottom-5 sm:right-5" role="dialog" aria-labelledby="welcome-title">
       <div
-        className={`relative w-full max-h-[92vh] overflow-y-auto rounded-t-2xl bg-porcelain shadow-2xl transition-[opacity,transform,filter] sm:max-w-md sm:rounded-2xl ${
+        className={`pointer-events-auto w-full max-h-[88vh] overflow-y-auto rounded-t-2xl bg-porcelain shadow-[0_24px_60px_-20px_rgba(28,16,23,0.45)] ring-1 ring-ink/10 transition-[opacity,transform,filter] sm:w-[340px] sm:rounded-2xl ${
           shown
-            ? "translate-y-0 scale-100 opacity-100 blur-0 duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
-            : "translate-y-10 scale-[0.98] opacity-0 blur-[6px] duration-[450ms] ease-[cubic-bezier(0.65,0,0.35,1)] sm:translate-y-4"
+            ? "translate-y-0 opacity-100 blur-0 duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+            : "translate-y-8 opacity-0 blur-[6px] duration-[450ms] ease-[cubic-bezier(0.65,0,0.35,1)]"
         }`}
       >
         {/* Collapse handle (phone) + close */}
-        <button type="button" onClick={close} aria-label="Close" className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-white/80 text-ink/70 backdrop-blur transition-colors hover:bg-rose hover:text-white">
+        <button type="button" onClick={close} aria-label="Close" className="absolute right-2.5 top-2.5 z-10 grid h-8 w-8 place-items-center rounded-full bg-white/80 text-ink/70 backdrop-blur transition-colors hover:bg-rose hover:text-white">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
             <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </button>
 
-        <ImageSlot src={image} alt="Welcome to Mireya" sizes="(min-width: 640px) 448px, 100vw" className="aspect-[4/3] sm:aspect-[5/4]" />
+        <ImageSlot src={image} alt="Welcome to Mireya" sizes="(min-width: 640px) 448px, 100vw" className="aspect-[16/10] sm:aspect-[4/3]" />
 
-        <div className="px-6 pb-7 pt-6 text-center">
+        <div className="px-5 pb-5 pt-4 text-center sm:px-6 sm:pb-6">
           {done ? (
             <>
               <p className="font-script text-[24px] leading-[1.6] text-rose">you&apos;re in</p>
@@ -116,22 +117,22 @@ export default function WelcomePopup({ image }: { image: string | null }) {
             </>
           ) : (
             <>
-              <p className="font-script text-[22px] leading-[1.6] text-rose sm:text-[24px]">{welcome.eyebrow.toLowerCase()}</p>
-              <h2 id="welcome-title" className="font-heading text-[36px] font-semibold leading-none tracking-heading text-rose sm:text-[42px]">
+              <p className="font-script text-[18px] leading-[1.6] text-rose">{welcome.eyebrow.toLowerCase()}</p>
+              <h2 id="welcome-title" className="font-heading text-[30px] font-semibold leading-none tracking-heading text-rose">
                 {welcome.title}
               </h2>
-              <p className="mx-auto mt-3 max-w-sm font-detail text-[15px] font-medium leading-relaxed text-ink/80">{welcome.body}</p>
-              <p className="mt-1.5 font-detail text-[12px] font-medium text-ink/55">{welcome.note}</p>
-              <form onSubmit={submit} className="mt-5">
+              <p className="mx-auto mt-2 max-w-sm font-detail text-[13.5px] font-medium leading-relaxed text-ink/80">{welcome.body}</p>
+              <p className="mt-1 font-detail text-[11px] font-medium text-ink/55">{welcome.note}</p>
+              <form onSubmit={submit} className="mt-4">
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email"
-                  className="w-full rounded-md border border-ink/20 bg-white px-4 py-3.5 font-detail text-[15px] font-medium placeholder:text-ink/40 focus:border-rose focus:outline-none"
+                  className="w-full rounded-md border border-ink/20 bg-white px-3.5 py-2.5 font-detail text-[14px] font-medium placeholder:text-ink/40 focus:border-rose focus:outline-none"
                 />
                 {error && <p className="mt-2 text-left font-detail text-[13px] font-semibold text-rose">{error}</p>}
-                <p className="mt-2.5 font-detail text-[11px] font-medium leading-relaxed text-ink/55">
+                <p className="mt-2 font-detail text-[10.5px] font-medium leading-relaxed text-ink/55">
                   By signing up you agree to our{" "}
                   <Link href="/policies/terms" onClick={close} className="underline underline-offset-2">
                     Terms of Use
@@ -142,11 +143,11 @@ export default function WelcomePopup({ image }: { image: string | null }) {
                   </Link>
                   .
                 </p>
-                <button type="submit" disabled={busy} className="mt-3 w-full rounded-md bg-ink py-4 font-detail text-[16px] font-normal uppercase tracking-[0.06em] text-white transition-colors hover:bg-wine disabled:opacity-60">
+                <button type="submit" disabled={busy} className="mt-2.5 w-full rounded-md bg-ink py-3 font-detail text-[14px] font-normal uppercase tracking-[0.06em] text-white transition-colors hover:bg-wine disabled:opacity-60">
                   {busy ? "One moment…" : welcome.cta}
                 </button>
               </form>
-              <p className="mt-4 font-detail text-[13px] font-medium text-ink/60">
+              <p className="mt-3 font-detail text-[12px] font-medium text-ink/60">
                 Already a member?{" "}
                 <button
                   type="button"
