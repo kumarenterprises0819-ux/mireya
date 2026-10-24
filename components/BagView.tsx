@@ -102,7 +102,7 @@ export default function BagView({ recommended }: { recommended: Product[] }) {
 
         {/* Right: summary */}
         {items.length > 0 && (
-          <aside className="space-y-5 lg:sticky lg:top-40 lg:self-start">
+          <aside className="space-y-5 lg:sticky lg:top-32 lg:self-start">
             <div className="rounded-lg bg-white p-6 shadow-sm sm:rounded-2xl">
               <p className="font-heading text-[26px] font-semibold tracking-heading text-rose">Order Summary</p>
               <dl className="mt-4 space-y-2 font-detail text-[15px] font-medium">

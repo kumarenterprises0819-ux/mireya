@@ -1,4 +1,3 @@
-import Link from "next/link";
 import ProductCard from "./ProductCard";
 import type { Product } from "@/lib/types";
 
@@ -43,13 +42,6 @@ export default function ProductRow({
           </div>
         ))}
       </div>
-      {href && (
-        <div className="mt-2 text-center">
-          <Link href={href} className="text-[14px] underline underline-offset-4 hover:text-rose">
-            {cta}
-          </Link>
-        </div>
-      )}
     </section>
   );
 }

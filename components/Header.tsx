@@ -40,6 +40,7 @@ export default function Header() {
       {/* Glass bars. (The blur lives here, not on <header>, so the dropdown below can blur the page itself.) */}
       <div ref={barRef} className="border-b border-ink/15 bg-porcelain/80 backdrop-blur-xl backdrop-saturate-150">
       {/* Promo bar */}
+      {promoBar.show && (
       <div className="bg-petal text-ink">
         <div className="container-site relative flex h-9 items-center justify-center text-[14px]">
           <span>{promoBar.text}</span>
@@ -48,6 +49,7 @@ export default function Header() {
           </Link>
         </div>
       </div>
+      )}
 
       {/* Main row: logo left, Shop / About centered, icons right */}
       <div className="border-b border-ink/15">
