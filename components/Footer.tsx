@@ -30,7 +30,7 @@ export default function Footer() {
       </div>
 
       {/* Tagline: Zapfino Extra LT Pro 55px, brand pink */}
-      <p className="container-site py-10 text-center font-script text-[30px] leading-[1.5] tracking-heading text-rose sm:text-[55px]">
+      <p className="container-site py-12 text-center font-script text-[32px] leading-[1.6] tracking-heading text-rose sm:py-16 sm:text-[64px] lg:text-[76px]">
         {tagline}
       </p>
 

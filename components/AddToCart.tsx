@@ -156,7 +156,7 @@ export default function AddToCart({ product }: { product: ProductWithVariants })
       {error && <p className="mt-2 text-[14px] text-rose-deep">{error}</p>}
 
       <div className="mt-6 flex gap-3">
-        <button type="button" onClick={handleAdd} className="flex-1 rounded-md bg-ink py-4 font-display text-[16px] font-medium uppercase tracking-brand text-white transition-colors hover:bg-wine">
+        <button type="button" onClick={handleAdd} className="flex-1 rounded-md bg-ink py-4 font-detail text-[15px] font-normal uppercase tracking-[0.06em] text-white transition-colors hover:bg-wine">
           {added ? "Added to bag" : isTop ? "Add top only" : "Add to bag"}
         </button>
         <button

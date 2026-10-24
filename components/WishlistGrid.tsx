@@ -36,7 +36,7 @@ export default function WishlistGrid({ heroImage = null }: { heroImage?: string 
           {loading ? null : saved.length === 0 ? (
             <>
               <p className="mx-auto mt-4 max-w-xl font-detail text-[15px] font-medium leading-relaxed text-ink/80">{copy.empty}</p>
-              <Link href={copy.href} className="mt-7 inline-block rounded-md border border-ink bg-white px-8 py-3.5 font-display text-[16px] font-medium uppercase tracking-brand transition-colors hover:bg-ink hover:text-white">
+              <Link href={copy.href} className="mt-7 inline-block rounded-md border border-ink bg-white px-8 py-3.5 font-detail text-[15px] font-normal uppercase tracking-[0.06em] transition-colors hover:bg-ink hover:text-white">
                 {copy.cta}
               </Link>
             </>

@@ -50,7 +50,7 @@ export default function CheckoutGate() {
       {mounted && items.length === 0 ? (
         <div className="container-site py-24 text-center">
           <p className="font-heading text-[28px] font-semibold tracking-heading text-rose">Your bag is empty.</p>
-          <Link href="/" className="btn-primary mt-6 inline-block rounded-md px-8 py-3.5 font-display text-[16px] font-medium uppercase tracking-brand">
+          <Link href="/" className="btn-primary mt-6 inline-block rounded-md px-8 py-3.5 font-detail text-[15px] font-normal uppercase tracking-[0.06em]">
             Start shopping
           </Link>
         </div>
@@ -59,7 +59,7 @@ export default function CheckoutGate() {
           <div className="lg:border-r lg:border-ink/15 lg:pr-20">
             <h1 className="font-heading text-[28px] font-semibold tracking-heading text-rose">New customer</h1>
             <p className="mt-2 font-detail text-[15px] font-medium text-ink/75">Check out as a guest. Your receipt and tracking are sent by email.</p>
-            <button type="button" onClick={() => start("new")} disabled={loading !== null} className="btn-primary mt-6 w-full rounded-md py-4 font-display text-[16px] font-medium uppercase tracking-brand disabled:opacity-60">
+            <button type="button" onClick={() => start("new")} disabled={loading !== null} className="btn-primary mt-6 w-full rounded-md py-4 font-detail text-[15px] font-normal uppercase tracking-[0.06em] disabled:opacity-60">
               {loading === "new" ? "Opening secure checkout…" : "Continue to checkout"}
             </button>
           </div>
@@ -74,7 +74,7 @@ export default function CheckoutGate() {
               className="mt-6"
             >
               <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email *" className="input w-full rounded-md py-3.5" />
-              <button type="submit" disabled={loading !== null} className="btn-primary mt-3 w-full rounded-md py-4 font-display text-[16px] font-medium uppercase tracking-brand disabled:opacity-60">
+              <button type="submit" disabled={loading !== null} className="btn-primary mt-3 w-full rounded-md py-4 font-detail text-[15px] font-normal uppercase tracking-[0.06em] disabled:opacity-60">
                 {loading === "returning" ? "Opening secure checkout…" : "Continue"}
               </button>
             </form>

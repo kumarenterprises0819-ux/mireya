@@ -87,10 +87,10 @@ export default function BagDrawer() {
         </div>
 
         <div className="mt-auto grid grid-cols-2 gap-3 border-t border-ink/15 px-6 py-5">
-          <button type="button" onClick={close} className="rounded-md border border-ink py-3.5 font-display text-[15px] font-medium uppercase tracking-brand transition-colors hover:bg-petal">
+          <button type="button" onClick={close} className="rounded-md border border-ink py-3.5 font-detail text-[14px] font-normal uppercase tracking-[0.06em] transition-colors hover:bg-petal">
             Keep shopping
           </button>
-          <Link href="/cart" onClick={close} className="rounded-md bg-ink py-3.5 text-center font-display text-[15px] font-medium uppercase tracking-brand text-white transition-colors hover:bg-wine">
+          <Link href="/cart" onClick={close} className="rounded-md bg-ink py-3.5 text-center font-detail text-[14px] font-normal uppercase tracking-[0.06em] text-white transition-colors hover:bg-wine">
             View bag ({count})
           </Link>
         </div>

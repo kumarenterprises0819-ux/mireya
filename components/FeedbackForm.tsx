@@ -95,7 +95,7 @@ export default function FeedbackForm() {
         <div className={`w-full max-w-2xl transition-all duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${slide}`}>
           {sent ? (
             <Screen title={feedbackThanks.title} hint={feedbackThanks.body}>
-              <Link href={feedbackThanks.href} className="btn-primary mt-8 inline-block rounded-md px-8 py-3.5 font-display text-[16px] font-medium uppercase tracking-brand">
+              <Link href={feedbackThanks.href} className="btn-primary mt-8 inline-block rounded-md px-8 py-3.5 font-detail text-[15px] font-normal uppercase tracking-[0.06em]">
                 {feedbackThanks.cta}
               </Link>
             </Screen>
@@ -218,7 +218,7 @@ function Choice({ active, onClick, keyHint, className = "", children }: { active
 
 function OkButton({ onClick, label }: { onClick: () => void; label: string }) {
   return (
-    <button type="button" onClick={onClick} className="btn-primary rounded-md px-7 py-3 font-display text-[16px] font-medium uppercase tracking-brand">
+    <button type="button" onClick={onClick} className="btn-primary rounded-md px-7 py-3 font-detail text-[15px] font-normal uppercase tracking-[0.06em]">
       {label}
     </button>
   );

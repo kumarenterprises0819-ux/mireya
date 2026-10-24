@@ -111,7 +111,7 @@ export default function CookieSettings() {
         </div>
 
         <div className="px-7 pb-7">
-          <button type="button" onClick={save} className="w-full rounded-md bg-ink py-4 font-display text-[16px] font-medium uppercase tracking-brand text-white shadow-[0_8px_24px_-12px_rgba(28,16,23,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-wine active:translate-y-0">
+          <button type="button" onClick={save} className="w-full rounded-md bg-ink py-4 font-detail text-[15px] font-normal uppercase tracking-[0.06em] text-white shadow-[0_8px_24px_-12px_rgba(28,16,23,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-wine active:translate-y-0">
             {saved ? "Saved" : "Save settings"}
           </button>
         </div>

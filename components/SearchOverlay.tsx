@@ -149,7 +149,7 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
               ))}
             </div>
             {results.length > 8 && (
-              <button type="button" onClick={submit} className="btn-primary mt-8 rounded-md px-7 py-3 font-display text-[16px] font-medium uppercase tracking-brand">
+              <button type="button" onClick={submit} className="btn-primary mt-8 rounded-md px-7 py-3 font-detail text-[15px] font-normal uppercase tracking-[0.06em]">
                 See all {results.length} results
               </button>
             )}

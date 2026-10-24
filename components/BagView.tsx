@@ -39,7 +39,7 @@ export default function BagView({ recommended }: { recommended: Product[] }) {
             <div className="mt-6 rounded-lg bg-petal px-6 py-14 text-center sm:rounded-2xl">
               <p className="font-heading text-[28px] font-semibold tracking-heading text-rose">Your bag is empty.</p>
               <p className="mt-2 font-detail text-[15px] font-medium text-ink/70">Let&apos;s fix that.</p>
-              <Link href="/" className="btn-primary mt-7 inline-block rounded-md px-8 py-3.5 font-display text-[16px] font-medium uppercase tracking-brand">
+              <Link href="/" className="btn-primary mt-7 inline-block rounded-md px-8 py-3.5 font-detail text-[15px] font-normal uppercase tracking-[0.06em]">
                 Start shopping
               </Link>
             </div>
@@ -116,7 +116,7 @@ export default function BagView({ recommended }: { recommended: Product[] }) {
                 <span className="font-heading text-[22px] font-semibold tracking-heading">Order Total (USD)</span>
                 <span className="font-heading text-[26px] font-bold tracking-heading text-rose">{money(total)}</span>
               </div>
-              <Link href="/checkout" className="btn-primary mt-5 block w-full rounded-md py-4 text-center font-display text-[16px] font-medium uppercase tracking-brand">
+              <Link href="/checkout" className="btn-primary mt-5 block w-full rounded-md py-4 text-center font-detail text-[15px] font-normal uppercase tracking-[0.06em]">
                 Continue to checkout
               </Link>
               <p className="mt-3 text-center font-detail text-[12px] font-medium text-ink/55">
@@ -131,7 +131,7 @@ export default function BagView({ recommended }: { recommended: Product[] }) {
               <p className="font-detail text-[15px] font-semibold">Promo code</p>
               <div className="mt-2 flex gap-2">
                 <input value={promo} onChange={(e) => setPromo(e.target.value)} placeholder="Promo code" className="input flex-1 rounded-md" />
-                <Link href="/checkout" className="rounded-md bg-ink px-5 py-2.5 font-display text-[14px] font-medium uppercase tracking-brand text-white hover:bg-wine">
+                <Link href="/checkout" className="rounded-md bg-ink px-5 py-2.5 font-detail text-[14px] font-normal uppercase tracking-[0.06em] text-white hover:bg-wine">
                   Add
                 </Link>
               </div>

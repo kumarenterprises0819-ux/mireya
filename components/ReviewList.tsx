@@ -36,7 +36,7 @@ export default function ReviewList({ reviews, pageSize }: { reviews: Review[]; p
       </ul>
       {shown < reviews.length && (
         <div className="mt-8 text-center">
-          <button type="button" onClick={() => setShown((s) => s + pageSize)} className="btn-primary rounded-md px-8 py-3.5 font-display text-[16px] font-medium uppercase tracking-brand">
+          <button type="button" onClick={() => setShown((s) => s + pageSize)} className="btn-primary rounded-md px-8 py-3.5 font-detail text-[15px] font-normal uppercase tracking-[0.06em]">
             Load more
           </button>
         </div>
