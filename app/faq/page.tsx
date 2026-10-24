@@ -25,7 +25,7 @@ export default function FaqPage() {
 
       <div className="mx-auto mt-12 max-w-4xl space-y-12 lg:mt-16">
         {faqGroups.map((g) => (
-          <section key={g.title} id={slug(g.title)} className="scroll-mt-40">
+          <section key={g.title} id={slug(g.title)} className="scroll-mt-32">
             <h2 className="mb-4 font-heading text-[28px] font-semibold tracking-heading text-rose sm:text-[34px]">{g.title}</h2>
             <Accordion items={g.items.map((it) => ({ title: it.q, body: <p>{it.a}</p> }))} />
           </section>

@@ -5,6 +5,7 @@ import ProductCard from "@/components/ProductCard";
 import AddToCart from "@/components/AddToCart";
 import Accordion from "@/components/Accordion";
 import MobileGallery from "@/components/MobileGallery";
+import CompleteTheSet from "@/components/CompleteTheSet";
 import { getProductBySlug, getProducts } from "@/lib/products";
 import { moneyCode, CATEGORY_LABELS, swatchHex } from "@/lib/format";
 
@@ -32,7 +33,9 @@ export default async function ProductPage({ params }: Props) {
   // "Complete the set": other styles in the same color, then same category
   const sameColor = everything.filter((p) => p.id !== product.id && p.name !== product.name && p.color === product.color);
   const sameCat = everything.filter((p) => p.id !== product.id && p.name !== product.name && p.category === product.category);
-  const completeTheSet = [...sameColor, ...sameCat.filter((p) => !sameColor.includes(p))].slice(0, 3);
+  const completeTheSet = [...sameColor, ...sameCat.filter((p) => !sameColor.includes(p))].slice(0, 4);
+  // Need sizes for the quick "+ Add item" buttons
+  const setProducts = (await Promise.all(completeTheSet.map((p) => getProductBySlug(p.slug)))).filter(Boolean) as NonNullable<Awaited<ReturnType<typeof getProductBySlug>>>[];
   const related = everything.filter((p) => p.id !== product.id && p.name !== product.name).slice(0, 4);
 
   const onSale = !!product.compare_at_cents && product.compare_at_cents > product.price_cents;
@@ -69,7 +72,7 @@ export default async function ProductPage({ params }: Props) {
         </div>
 
         {/* ---------- Buy panel ---------- */}
-        <div className="lg:sticky lg:top-36 lg:self-start">
+        <div className="lg:sticky lg:top-28 lg:self-start">
           <div className="hidden lg:block">
             <p className="font-detail text-[13px] font-semibold uppercase tracking-wide text-ink/55">
               {CATEGORY_LABELS[product.category]}
@@ -117,29 +120,7 @@ export default async function ProductPage({ params }: Props) {
             <AddToCart product={product} />
           </div>
 
-          {/* Complete the set */}
-          {completeTheSet.length > 0 && (
-            <div className="mt-9">
-              <p className="flex items-center gap-3 font-detail text-[15px] font-semibold">
-                <span className="h-px flex-1 bg-ink/15" />
-                Complete the set
-                <span className="h-px flex-1 bg-ink/15" />
-              </p>
-              <div className="mt-3 rounded-lg bg-petal px-4 py-3">
-                <p className="font-heading text-[18px] font-semibold tracking-heading text-rose">Free US shipping over $75</p>
-                <p className="font-detail text-[13px] text-ink/70">Add a matching piece to unlock it</p>
-              </div>
-              <div className="mt-3 grid grid-cols-3 gap-2">
-                {completeTheSet.map((p) => (
-                  <Link key={p.id} href={`/product/${p.slug}`} className="group">
-                    <ProductImage src={p.images?.[0]} alt={p.name} sizes="15vw" className="!rounded-md" />
-                    <p className="mt-1.5 truncate font-heading text-[15px] font-semibold tracking-heading text-rose group-hover:text-rose-deep">{p.name}</p>
-                    <p className="font-detail text-[13px] font-semibold text-ink/80">{moneyCode(p.price_cents)}</p>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
+          <CompleteTheSet products={setProducts} />
 
           <div className="mt-8">
             <Accordion

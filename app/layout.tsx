@@ -8,6 +8,8 @@ import PageTransition from "@/components/PageTransition";
 import BagDrawer from "@/components/BagDrawer";
 import CookieSettings from "@/components/CookieSettings";
 import AccountModal from "@/components/AccountModal";
+import WelcomePopup from "@/components/WelcomePopup";
+import { getSiteImages, img } from "@/lib/site-images";
 import FooterGate from "@/components/FooterGate";
 import { Suspense } from "react";
 
@@ -66,7 +68,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const S = await getSiteImages();
   return (
     <html lang="en" className={`${amandine.variable} ${cormorant.variable} ${rajdhani.variable} ${zapfino.variable}`}>
       <body className="min-h-screen flex flex-col">
@@ -82,6 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <BagDrawer />
         <CookieSettings />
         <AccountModal />
+        <WelcomePopup image={img(S, "home.welcome")} />
       </body>
     </html>
   );

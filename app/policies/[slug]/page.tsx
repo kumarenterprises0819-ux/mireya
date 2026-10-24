@@ -31,7 +31,7 @@ export default function PolicyPage({ params }: Props) {
 
       <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-[280px_1fr] lg:gap-16">
         {/* Side menu */}
-        <aside className="lg:sticky lg:top-44 lg:self-start">
+        <aside className="lg:sticky lg:top-36 lg:self-start">
           <nav className="rounded-lg bg-petal/70 px-6 py-6 sm:rounded-2xl">
             <ul className="space-y-3 font-detail text-[14px] font-medium leading-snug text-ink/80">
               {policy.sections.map((s) => (
@@ -74,7 +74,7 @@ export default function PolicyPage({ params }: Props) {
           {policy.notice && <p className="mt-5 text-[15px] font-semibold uppercase leading-relaxed text-ink">{policy.notice}</p>}
 
           {policy.sections.map((s) => (
-            <section key={s.heading} id={slugify(s.heading)} className="mt-12 scroll-mt-44">
+            <section key={s.heading} id={slugify(s.heading)} className="mt-12 scroll-mt-36">
               <h2 className="font-heading text-[24px] font-semibold leading-tight tracking-heading text-rose sm:text-[26px]">{s.heading}</h2>
               {s.summary && <p className="mt-3 underline decoration-rose/50 underline-offset-4">{s.summary}</p>}
               {s.body?.map((p, i) => (
