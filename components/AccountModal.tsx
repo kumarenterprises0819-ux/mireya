@@ -19,6 +19,21 @@ export default function AccountModal() {
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [social, setSocial] = useState<string | null>(null);
+
+  async function oauth(provider: "google" | "apple" | "facebook") {
+    if (!AUTH_ENABLED) return setError("Sign-in is not available in demo mode.");
+    setSocial(provider);
+    setError(null);
+    const { error } = await supabaseBrowser().auth.signInWithOAuth({
+      provider,
+      options: { redirectTo: `${window.location.origin}/account` },
+    });
+    if (error) {
+      setSocial(null);
+      setError(error.message);
+    }
+  }
 
   useEffect(() => init(), [init]);
   useEffect(() => closeModal(), [pathname, closeModal]);
@@ -115,6 +130,22 @@ export default function AccountModal() {
                 {busy ? "Sending…" : "Continue"}
               </button>
             </form>
+            <p className="mt-6 flex items-center gap-3 font-detail text-[12px] font-semibold uppercase tracking-wide text-ink/50">
+              <span className="h-px flex-1 bg-ink/15" />
+              or sign in with
+              <span className="h-px flex-1 bg-ink/15" />
+            </p>
+            <div className="mt-4 grid grid-cols-3 gap-3">
+              <button type="button" onClick={() => oauth("facebook")} disabled={!!social} aria-label="Continue with Facebook" className="grid h-12 place-items-center rounded-md bg-[#1877F2] text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.4V14h2.8v8h3.3Z" /></svg>
+              </button>
+              <button type="button" onClick={() => oauth("apple")} disabled={!!social} aria-label="Continue with Apple" className="grid h-12 place-items-center rounded-md bg-ink text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-3.8ZM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.5 2.8-1.3Z" /></svg>
+              </button>
+              <button type="button" onClick={() => oauth("google")} disabled={!!social} aria-label="Continue with Google" className="grid h-12 place-items-center rounded-md border border-ink/15 bg-white transition-transform hover:-translate-y-0.5 disabled:opacity-60">
+                <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.3-.2-1.9H12v3.7h5.4c-.2 1.2-.9 2.3-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3Z" /><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6C4.8 19.8 8.1 22 12 22Z" /><path fill="#FBBC05" d="M6.4 13.9c-.2-.6-.3-1.2-.3-1.9s.1-1.3.3-1.9V7.5H3.1C2.4 8.9 2 10.4 2 12s.4 3.1 1.1 4.5l3.3-2.6Z" /><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8C16.9 3 14.7 2 12 2 8.1 2 4.8 4.2 3.1 7.5l3.3 2.6C7.2 7.7 9.4 5.9 12 5.9Z" /></svg>
+              </button>
+            </div>
             <p className="mt-5 font-detail text-[12px] font-medium leading-relaxed text-ink/55">
               By continuing you agree to our{" "}
               <Link href="/policies/terms" onClick={closeModal} className="underline underline-offset-2 hover:text-rose">
