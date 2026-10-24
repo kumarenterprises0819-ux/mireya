@@ -12,6 +12,7 @@ export const SLOT_GROUPS: SlotGroup[] = [
   {
     title: "Home page",
     slots: [
+      { key: "home.welcome", label: "Welcome pop-up photo", hint: "4:3 · 1200×900" },
       { key: "home.hero", label: "Hero banner (desktop)", hint: "16:9 · 2400×1350 · model on the left, text sits right" },
       { key: "home.hero.mobile", label: "Hero banner (phone)", hint: "4:5 · 1200×1500" },
       { key: "home.feature", label: "Feature banner (desktop)", hint: "21:9 · 2400×1029" },

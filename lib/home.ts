@@ -5,14 +5,28 @@
  * reference them as "/home/hero.jpg". Leave a slot as null to show a placeholder.
  */
 
+/** Thin bar above the header. Set `show: false` to hide it. */
 export const promoBar = {
+  show: false,
   text: "Up to 40% off select styles",
   linkLabel: "See details",
   href: "/shop?f=sale",
 };
 
+/** Welcome pop-up (first visit). Set `show: false` to turn off. Photo: 4:5 or square, 1200×1200. */
+export const welcome = {
+  show: true,
+  image: null as string | null,
+  eyebrow: "Welcome to Mireya",
+  title: "Extra 15% off",
+  body: "We\u2019re happy you\u2019re here. Drop your email for an extra 15% off your first order when you sign up for emails.",
+  note: "New subscribers only. One per customer.",
+  cta: "Sign up for 15% off",
+  code: "WELCOME15", // shown after signing up
+};
+
 /** Small "Savings available" strip shown under the header on phones. Set to null to hide. */
-export const savingsStrip = { text: "Savings available", linkLabel: "View all", href: "/shop?f=sale" } as
+export const savingsStrip = null as
   | { text: string; linkLabel: string; href: string }
   | null;
 
