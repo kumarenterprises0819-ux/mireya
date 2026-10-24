@@ -74,7 +74,7 @@ export default async function ReviewsPage() {
       <div className="container-site mt-16 lg:mt-20">
         <div className="rounded-lg bg-petal px-6 py-12 text-center sm:rounded-2xl">
           <p className="font-heading text-[28px] font-semibold tracking-heading text-rose sm:text-[36px]">{reviewsPage.cta.title}</p>
-          <Link href={reviewsPage.cta.href} className="btn-primary mt-6 inline-block rounded-md px-9 py-4 font-display text-[18px] font-medium uppercase tracking-brand">
+          <Link href={reviewsPage.cta.href} className="btn-primary mt-6 inline-block rounded-md px-9 py-4 font-detail text-[17px] font-normal uppercase tracking-[0.06em]">
             {reviewsPage.cta.button}
           </Link>
         </div>

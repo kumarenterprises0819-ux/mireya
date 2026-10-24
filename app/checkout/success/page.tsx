@@ -34,7 +34,7 @@ export default async function SuccessPage({ searchParams }: { searchParams: { se
           Your order is confirmed{total ? ` (${money(total)})` : ""}.
           {email ? ` A receipt and tracking details are on their way to ${email}.` : " A receipt is on its way to your inbox."}
         </p>
-        <Link href="/" className="btn-primary mt-8 inline-block rounded-md px-9 py-4 font-display text-[18px] font-medium uppercase tracking-brand">
+        <Link href="/" className="btn-primary mt-8 inline-block rounded-md px-9 py-4 font-detail text-[17px] font-normal uppercase tracking-[0.06em]">
           Keep shopping
         </Link>
       </div>

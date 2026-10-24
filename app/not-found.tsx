@@ -41,10 +41,10 @@ export default function NotFound() {
         </p>
         <p className="mt-6 font-heading text-[120px] font-light leading-none tracking-heading text-rose/15 sm:text-[160px]">404</p>
         <div className="mt-2 flex flex-col gap-3 sm:flex-row">
-          <Link href="/" className="btn-primary rounded-md px-8 py-4 font-display text-[16px] font-medium uppercase tracking-brand">
+          <Link href="/" className="btn-primary rounded-md px-8 py-4 font-detail text-[15px] font-normal uppercase tracking-[0.06em]">
             Take me home
           </Link>
-          <Link href="/shop?f=new" className="rounded-md border border-rose bg-white px-8 py-4 font-display text-[16px] font-medium uppercase tracking-brand text-rose transition-colors hover:bg-petal">
+          <Link href="/shop?f=new" className="rounded-md border border-rose bg-white px-8 py-4 font-detail text-[15px] font-normal uppercase tracking-[0.06em] text-rose transition-colors hover:bg-petal">
             See what&apos;s new
           </Link>
         </div>

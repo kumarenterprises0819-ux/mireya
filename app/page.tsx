@@ -157,13 +157,13 @@ export default async function HomePage() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-24 gap-y-4">
             <Link
               href={edit.primary.href}
-              className="bg-black px-8 py-3 font-display text-[24px] font-medium leading-none text-white transition-colors hover:bg-[#262626]"
+              className="rounded-md bg-black px-8 py-3.5 font-detail text-[17px] font-normal uppercase leading-none tracking-[0.06em] text-white transition-colors hover:bg-[#262626] sm:text-[18px]"
             >
               {edit.primary.label}
             </Link>
             <Link
               href={edit.secondary.href}
-              className="font-display text-[24px] font-medium uppercase leading-none text-ink hover:text-rose"
+              className="font-detail text-[17px] font-normal uppercase leading-none tracking-[0.06em] text-ink underline-offset-4 hover:text-rose hover:underline sm:text-[18px]"
             >
               {edit.secondary.label}
             </Link>
@@ -192,7 +192,7 @@ export default async function HomePage() {
             {/* Amandine Medium 22, tracking -40 */}
             <Link
               href={fitQuiz.href}
-              className="mt-6 bg-black px-12 py-3 font-display text-[20px] font-medium uppercase leading-none tracking-[-0.04em] text-white transition-colors hover:bg-[#262626] sm:text-[22px]"
+              className="mt-6 rounded-md bg-black px-12 py-3.5 font-detail text-[17px] font-normal uppercase leading-none tracking-[0.06em] text-white transition-colors hover:bg-[#262626] sm:text-[18px]"
             >
               {fitQuiz.cta}
             </Link>
@@ -241,7 +241,7 @@ export default async function HomePage() {
         </div>
         <Link
           href={sections.justLanded.href}
-          className="mt-6 inline-block bg-ink px-7 py-3 text-[13px] font-medium uppercase tracking-wide text-porcelain hover:bg-wine"
+          className="mt-6 inline-block rounded-md bg-ink px-9 py-3.5 font-detail text-[17px] font-normal uppercase leading-none tracking-[0.06em] text-porcelain transition-colors hover:bg-wine sm:text-[18px]"
         >
           {sections.justLanded.cta}
         </Link>
@@ -255,7 +255,7 @@ export default async function HomePage() {
           <p className="mx-auto mt-4 max-w-3xl font-heading text-[19px] font-light leading-snug tracking-heading sm:text-[24px]">{gifts.body}</p>
           <Link
             href={gifts.href}
-            className="mt-7 inline-block bg-rose px-9 py-3 font-display text-[19px] font-normal uppercase leading-none tracking-normal text-white transition-colors hover:bg-rose-deep sm:text-[22px]"
+            className="mt-7 inline-block rounded-md bg-rose px-9 py-3.5 font-detail text-[17px] font-normal uppercase leading-none tracking-[0.06em] text-white transition-colors hover:bg-rose-deep sm:text-[18px]"
           >
             {gifts.cta}
           </Link>
@@ -292,7 +292,7 @@ function SplitBanner({
         {note && <p className="mt-2 text-[13px] text-white/50">{note}</p>}
         <Link
           href={href}
-          className={`mt-8 inline-block px-9 py-3 font-display text-[19px] font-normal uppercase leading-none tracking-normal transition-colors sm:text-[22px] ${
+          className={`mt-8 inline-block rounded-md px-9 py-3.5 font-detail text-[17px] font-normal uppercase leading-none tracking-[0.06em] transition-colors sm:text-[18px] ${
             ctaStyle === "rose" ? "bg-rose text-white hover:bg-rose-deep" : "bg-[#171717] text-white hover:bg-[#262626]"
           }`}
         >

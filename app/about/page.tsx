@@ -69,7 +69,7 @@ export default async function AboutPage() {
           {closing.text}{" "}
           <span className="font-script text-[28px] font-normal sm:text-[50px]">{closing.script}</span>
         </p>
-        <Link href={closing.href} className="btn-primary mt-8 inline-block rounded-md px-9 py-4 font-display text-[18px] font-medium uppercase tracking-brand">
+        <Link href={closing.href} className="btn-primary mt-8 inline-block rounded-md px-9 py-4 font-detail text-[17px] font-normal uppercase tracking-[0.06em]">
           {closing.cta}
         </Link>
       </div>

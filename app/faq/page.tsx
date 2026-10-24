@@ -35,7 +35,7 @@ export default function FaqPage() {
       <div className="mx-auto mt-16 max-w-4xl rounded-lg bg-petal px-6 py-10 text-center sm:rounded-2xl">
         <p className="font-heading text-[26px] font-semibold tracking-heading text-rose sm:text-[32px]">Still have a question?</p>
         <p className="mt-2 font-detail text-[15px] font-medium text-ink/80">We answer every email within one business day.</p>
-        <Link href="mailto:hello@mireya.com" className="btn-primary mt-6 inline-block rounded-md px-8 py-3.5 font-display text-[16px] font-medium uppercase tracking-brand">
+        <Link href="mailto:hello@mireya.com" className="btn-primary mt-6 inline-block rounded-md px-8 py-3.5 font-detail text-[15px] font-normal uppercase tracking-[0.06em]">
           Email us
         </Link>
       </div>
