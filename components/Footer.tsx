@@ -30,7 +30,7 @@ export default function Footer() {
       </div>
 
       {/* Tagline: Zapfino Extra LT Pro 55px, brand pink */}
-      <p className="container-site py-12 text-center font-script text-[32px] leading-[1.6] tracking-heading text-rose sm:py-16 sm:text-[64px] lg:text-[76px]">
+      <p className="container-site px-6 py-12 text-center font-script text-[42px] leading-[1.55] tracking-heading text-rose sm:py-16 sm:text-[64px] lg:text-[76px]">
         {tagline}
       </p>
 
@@ -120,7 +120,7 @@ export default function Footer() {
       </div>
 
       <div className="container-site flex flex-col gap-4 py-8 text-[13px] font-medium sm:flex-row sm:items-center sm:justify-between">
-        <Logo className="h-9 w-auto text-rose" />
+        <Logo className="h-12 w-auto text-rose sm:h-9" />
         <div className="flex flex-wrap gap-4">
           <Link href="/policies/terms" className="hover:text-rose">
             Terms of Use
