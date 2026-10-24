@@ -4,12 +4,18 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useCart } from "@/lib/cart";
 import Logo from "./Logo";
+import { useAuth } from "@/lib/auth";
 
 /** New customer → straight to secure checkout. Returning customer → email first (pre-fills checkout). */
 export default function CheckoutGate() {
   const items = useCart((s) => s.items);
   const [mounted, setMounted] = useState(false);
   const [email, setEmail] = useState("");
+  const { user, init } = useAuth();
+  useEffect(() => init(), [init]);
+  useEffect(() => {
+    if (user?.email && !email) setEmail(user.email);
+  }, [user, email]);
   const [loading, setLoading] = useState<"new" | "returning" | null>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => setMounted(true), []);

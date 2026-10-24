@@ -103,6 +103,7 @@ export default function MobileMenu({ open, onClose, top }: { open: boolean; onCl
             style={{ transitionDelay: shown ? `${60 + NAV.length * 45}ms` : "0ms" }}
           >
             {[
+              ["/account", "My account"],
               ["/about", "About Mireya"],
               ["/size-guide", "Find your fit"],
               ["/wishlist", "Favorites"],

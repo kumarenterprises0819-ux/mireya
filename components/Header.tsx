@@ -10,6 +10,7 @@ import { aboutNav } from "@/lib/about";
 import Logo from "./Logo";
 import SearchOverlay from "./SearchOverlay";
 import MobileMenu from "./MobileMenu";
+import AccountButton from "./AccountButton";
 import { useWishlist } from "@/lib/wishlist";
 
 
@@ -85,10 +86,11 @@ export default function Header() {
             </Link>
           </nav>
 
-          <div className="flex items-center justify-end gap-3 md:gap-4">
+          <div className="flex items-center justify-end gap-2 md:gap-4">
             <button type="button" onClick={() => setSearch(true)} aria-label="Search" className="-mr-1 p-1 hover:text-rose md:mr-0">
               <SearchIcon />
             </button>
+            <AccountButton />
             <Link href="/wishlist" aria-label="Favorites" className="relative p-1 hover:text-rose">
               <HeartIcon />
               {mounted && savedCount > 0 && (
