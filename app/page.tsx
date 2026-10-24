@@ -141,7 +141,7 @@ export default async function HomePage() {
           {categories.map((c) => (
             <Link key={c.label} href={c.href} className="group w-[46vw] shrink-0 snap-start sm:w-[32vw] lg:w-[calc((100%-4rem)/5)]">
               <ImageSlot src={img(S, `home.cat.${c.href.split("c=")[1]}`, c.image)} alt={c.label} className="aspect-[4/5] rounded-lg sm:rounded-2xl" sizes="(min-width:1024px) 20vw, 46vw" />
-              <p className="mt-2 font-heading text-[18px] font-semibold leading-tight tracking-heading text-rose group-hover:text-rose-deep sm:mt-3 sm:text-[26px]">{c.label}</p>
+              <p className="mt-2 font-detail text-[14px] font-normal uppercase leading-tight tracking-[0.08em] text-rose group-hover:text-rose-deep sm:mt-3 sm:text-[17px]">{c.label}</p>
             </Link>
           ))}
         </div>
