@@ -18,7 +18,7 @@ export default function ProductReviews({ reviews, productName }: { reviews: Prod
     return (
       <section className="mt-16 rounded-lg bg-petal px-6 py-12 text-center sm:rounded-2xl lg:mt-20">
         <Stars n={0} size={16} className="justify-center text-ink/40" />
-        <p className="mt-3 font-didot text-[30px] italic leading-tight text-rose sm:text-[36px]">This product has not been reviewed yet!</p>
+        <p className="mt-3 font-heading text-[32px] italic font-normal leading-tight tracking-heading text-rose sm:text-[40px]">This product has not been reviewed yet!</p>
         <p className="mt-2 font-detail text-[14px] font-medium text-ink/70">Be the first to rate {productName} and write a review.</p>
         <a href="mailto:hello@mireya.com?subject=Review" className="mt-6 inline-block rounded-md border border-ink bg-white px-7 py-3 font-detail text-[14px] font-normal uppercase tracking-[0.06em] transition-colors hover:bg-ink hover:text-white">
           Write a review
@@ -42,7 +42,7 @@ export default function ProductReviews({ reviews, productName }: { reviews: Prod
       {/* Summary band */}
       <div className="grid gap-10 rounded-lg bg-petal px-8 py-12 sm:rounded-2xl lg:grid-cols-[1fr_1.4fr_1fr] lg:gap-16 lg:px-16 lg:py-16">
         <div>
-          <h2 className="font-didot text-[34px] italic leading-none text-rose sm:text-[40px]">Customer Reviews</h2>
+          <h2 className="font-heading text-[36px] italic font-normal leading-none tracking-heading text-rose sm:text-[44px]">Customer Reviews</h2>
           <div className="mt-6 flex items-center gap-4">
             <p className="font-didot text-[34px] leading-none text-rose">
               {avg.toFixed(1)}
@@ -94,7 +94,7 @@ export default function ProductReviews({ reviews, productName }: { reviews: Prod
         {shown.map((r, i) => (
           <li key={i} className="grid gap-3 py-8 lg:grid-cols-[1fr_2.2fr] lg:gap-10 lg:px-10">
             <div>
-              <p className="font-didot text-[22px] italic leading-tight text-rose">{r.name}</p>
+              <p className="font-heading text-[24px] italic font-normal leading-tight tracking-heading text-rose">{r.name}</p>
               <p className="mt-1 font-heading text-[15px] font-medium text-rose">
                 {r.date}
                 {r.size ? <span className="text-ink/40"> | </span> : null}
@@ -122,7 +122,7 @@ export default function ProductReviews({ reviews, productName }: { reviews: Prod
       </ul>
 
       {pages > 1 && (
-        <div className="mt-10 flex items-center justify-center gap-2 font-didot text-[16px] italic">
+        <div className="mt-10 flex items-center justify-center gap-2 font-heading text-[18px] italic font-medium">
           <button type="button" disabled={page === 1} onClick={() => setPage(page - 1)} aria-label="Previous" className="grid h-9 w-9 place-items-center disabled:opacity-30">‹</button>
           {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
             <button key={n} type="button" onClick={() => setPage(n)} className={`grid h-9 w-9 place-items-center rounded border ${n === page ? "border-ink text-rose" : "border-ink/20 text-rose/70 hover:border-rose"}`}>

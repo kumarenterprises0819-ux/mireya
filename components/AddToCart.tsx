@@ -85,8 +85,8 @@ export default function AddToCart({ product }: { product: ProductWithVariants })
       {isBra ? (
         <>
           <div className="flex items-center justify-between">
-            <p className="font-detail text-[15px] font-semibold">Band Size{band ? <span className="font-medium">: {band}</span> : ""}</p>
-            <a href="/size-guide" className="font-detail text-[14px] font-semibold underline underline-offset-2 hover:text-rose">
+            <p className="font-heading text-[18px] font-medium tracking-heading text-rose">Band Size{band ? <span className="font-medium">: {band}</span> : ""}</p>
+            <a href="/size-guide" className="font-heading text-[17px] font-medium tracking-heading text-rose underline-offset-2 hover:underline">
               Size Guide
             </a>
           </div>
@@ -106,7 +106,7 @@ export default function AddToCart({ product }: { product: ProductWithVariants })
               />
             ))}
           </div>
-          <p className="mt-5 font-detail text-[15px] font-semibold">Cup Size{cup ? <span className="font-medium">: {cup}</span> : ""}</p>
+          <p className="mt-5 font-heading text-[18px] font-medium tracking-heading text-rose">Cup Size{cup ? <span className="font-medium">: {cup}</span> : ""}</p>
           <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Cup size">
             {cups.map((c) => (
               <SizeBox
@@ -127,10 +127,10 @@ export default function AddToCart({ product }: { product: ProductWithVariants })
       ) : (
         <>
           <div className="flex items-center justify-between">
-            <p className="font-detail text-[15px] font-semibold">
+            <p className="font-heading text-[18px] font-medium tracking-heading text-rose">
               Size{selected ? <span className="font-medium">: {selected.size}</span> : ""}
             </p>
-            <a href="/size-guide" className="font-detail text-[14px] font-semibold underline underline-offset-2 hover:text-rose">
+            <a href="/size-guide" className="font-heading text-[17px] font-medium tracking-heading text-rose underline-offset-2 hover:underline">
               Size Guide
             </a>
           </div>
