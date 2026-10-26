@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import ProductImage from "./ProductImage";
-import { CATEGORY_LABELS, swatchHex } from "@/lib/format";
+import { moneyCode, CATEGORY_LABELS, swatchHex } from "@/lib/format";
 import { sitewideSale } from "@/lib/home";
 import { useWishlist } from "@/lib/wishlist";
 import type { Product } from "@/lib/types";
@@ -19,10 +19,13 @@ export default function ProductCard({
   product,
   colors,
   priority = false,
+  priceStyle = "simple",
 }: {
   product: Product;
   colors?: Product[];
   priority?: boolean;
+  /** "simple" = "USD 30.00" (home page rows); "sale" = Didot price with the was-price and sale line (shop listing). */
+  priceStyle?: "simple" | "sale";
 }) {
   const options = colors && colors.length > 1 ? colors : [product];
   const [active, setActive] = useState(product);
@@ -82,15 +85,24 @@ export default function ProductCard({
           <p className="font-detail text-[12px] font-semibold tracking-normal text-ink sm:text-[14px]">
             {active.color ? `${active.color} ${CATEGORY_LABELS[active.category]}` : CATEGORY_LABELS[active.category]}
           </p>
-          {/* Price: Didot Bold, brand pink; "was" price grey */}
-          <p className="mt-1.5 flex items-baseline gap-2 sm:mt-2.5">
-            <Price cents={active.price_cents} className="text-[18px] text-rose sm:text-[21px]" />
-            {onSale && <Price cents={compareAt!} className="text-[13px] text-ink/50 line-through sm:text-[15px]" />}
-          </p>
-          {onSale && (
-            <p className="mt-1 font-heading text-[13px] font-bold text-rose sm:text-[14px]">
-              {pct}% {sitewideSale.label}
+          {priceStyle === "simple" ? (
+            /* Price: Cormorant Garamond Bold, brand pink, lining figures */
+            <p className="mt-2 font-heading text-[19px] font-bold leading-none tracking-[-0.02em] text-rose sm:mt-3 sm:text-[24px]">
+              {moneyCode(active.price_cents)}
             </p>
+          ) : (
+            <>
+              {/* Price: Didot Bold, brand pink; "was" price grey */}
+              <p className="mt-1.5 flex items-baseline gap-2 sm:mt-2.5">
+                <Price cents={active.price_cents} className="text-[18px] text-rose sm:text-[21px]" />
+                {onSale && <Price cents={compareAt!} className="text-[13px] text-ink/50 line-through sm:text-[15px]" />}
+              </p>
+              {onSale && (
+                <p className="mt-1 font-heading text-[13px] font-bold text-rose sm:text-[14px]">
+                  {pct}% {sitewideSale.label}
+                </p>
+              )}
+            </>
           )}
         </Link>
       </div>
