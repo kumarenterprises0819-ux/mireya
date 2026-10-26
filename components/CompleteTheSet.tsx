@@ -35,11 +35,15 @@ export default function CompleteTheSet({ products }: { products: ProductWithVari
 
   return (
     <div className="mt-9">
-      <p className="flex items-center gap-3 font-detail text-[15px] font-semibold">
+      <p className="flex items-center gap-3 font-didot text-[20px] italic text-rose">
         <span className="h-px flex-1 bg-ink/15" />
         Complete the set
         <span className="h-px flex-1 bg-ink/15" />
       </p>
+      <div className="mt-3 rounded-md bg-petal px-4 py-2.5">
+        <p className="font-didot text-[18px] italic leading-none text-rose">Free US shipping over $75</p>
+        <p className="mt-1 font-detail text-[12px] font-medium text-ink/70">Start adding items to unlock the offer</p>
+      </div>
       <div className="-mx-1 mt-4 flex gap-3 overflow-x-auto px-1 pb-2 snap-x scroll-pl-1">
         {products.map((p) => {
           const onSale = !!p.compare_at_cents && p.compare_at_cents > p.price_cents;

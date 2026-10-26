@@ -8,7 +8,7 @@ export default function Accordion({
     <div className="divide-y divide-ink/15 border-y border-ink/15">
       {items.map((it) => (
         <details key={it.title} open={it.open} className="group">
-          <summary className="flex cursor-pointer list-none items-center justify-between py-4 font-detail text-[16px] font-semibold [&::-webkit-details-marker]:hidden">
+          <summary className="flex cursor-pointer list-none items-center justify-between py-4 font-heading text-[18px] font-medium tracking-heading text-rose [&::-webkit-details-marker]:hidden">
             <span>{it.title}</span>
             <span className="flex items-center gap-3">
               {it.right}
@@ -17,7 +17,7 @@ export default function Accordion({
               </svg>
             </span>
           </summary>
-          <div className="pb-5 font-detail text-[15px] leading-relaxed text-ink/80">{it.body}</div>
+          <div className="pb-5 font-heading text-[15px] font-normal leading-relaxed text-rose/90">{it.body}</div>
         </details>
       ))}
     </div>
