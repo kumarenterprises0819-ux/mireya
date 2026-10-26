@@ -13,6 +13,7 @@ const config: Config = {
         wine: "#5E1B33",
         mauve: "#B98A98",
         sand: "#EFE4DF",
+        linen: "#EDE7DA",
       },
       fontFamily: {
         display: ["var(--font-amandine)", "Georgia", "serif"],
