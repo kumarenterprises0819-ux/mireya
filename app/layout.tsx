@@ -33,8 +33,8 @@ const amandine = localFont({
 });
 
 /** Script accent lines (e.g. under "The Mireya Edit"): Zapfino Extra LT Pro, served from public/fonts. */
-/** Didot-style serif for product titles (GFS Didot, open licence). */
-const didot = localFont({ src: "../public/fonts/GFSDidot-Regular.woff2", variable: "--font-didot", display: "swap" });
+/** Didot Bold: product prices. Served from public/fonts. */
+const didot = localFont({ src: "../public/fonts/Didot-Bold.woff2", weight: "700", variable: "--font-didot", display: "swap" });
 
 const zapfino = localFont({
   src: "../public/fonts/ZapfinoExtraLTPro.woff2",

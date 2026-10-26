@@ -79,7 +79,7 @@ export default async function ProductPage({ params }: Props) {
             <p className="font-heading text-[13px] font-medium uppercase tracking-[0.12em] text-rose">
               {CATEGORY_LABELS[product.category]}
             </p>
-            <h1 className="mt-1 font-didot text-[34px] italic leading-tight text-rose sm:text-[38px]">
+            <h1 className="mt-1 font-heading text-[36px] font-normal italic leading-tight tracking-heading text-rose sm:text-[42px]">
               {product.name}
             </h1>
             <p className="mt-1.5 flex items-center gap-2 font-heading text-[14px] font-medium text-rose">
@@ -88,10 +88,10 @@ export default async function ProductPage({ params }: Props) {
           </div>
 
           <div className="flex items-baseline gap-3 lg:mt-4">
-            <p className="font-didot text-[30px] leading-none text-rose">{moneyCode(product.price_cents)}</p>
-            {onSale && <p className="font-didot text-[18px] text-rose/50 line-through">{moneyCode(product.compare_at_cents!)}</p>}
+            <Price cents={product.price_cents} className="text-[34px] text-rose" />
+            {onSale && <Price cents={product.compare_at_cents!} className="text-[20px] text-rose/45 line-through" />}
           </div>
-          {onSale && <p className="mt-1 font-heading text-[15px] font-medium tracking-heading text-rose">{pct}% Off</p>}
+          {onSale && <p className="mt-1 font-heading text-[16px] font-medium tracking-heading text-rose">{pct}% Off</p>}
 
           {/* Offers strip */}
           <div className="mt-5 hidden divide-y divide-ink/10 rounded-md border border-ink/15 font-detail text-[13px] font-medium lg:block">
@@ -201,5 +201,17 @@ export default async function ProductPage({ params }: Props) {
         <RecentlyViewed current={product} pool={everything} />
       </div>
     </div>
+  );
+}
+
+/** "$22" with superscript cents, in Didot Bold. */
+function Price({ cents, className = "" }: { cents: number; className?: string }) {
+  const d = Math.floor(cents / 100);
+  const c = String(cents % 100).padStart(2, "0");
+  return (
+    <p className={`font-didot font-bold leading-none ${className}`}>
+      ${d}
+      <sup className="ml-0.5 text-[0.5em] font-bold">{c}</sup>
+    </p>
   );
 }
