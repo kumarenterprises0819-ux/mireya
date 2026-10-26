@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import ProductImage from "./ProductImage";
 import { useBagDrawer, useCart } from "@/lib/cart";
 import { money } from "@/lib/format";
@@ -12,6 +12,7 @@ export default function CompleteTheSet({ products }: { products: ProductWithVari
   const add = useCart((s) => s.add);
   const show = useBagDrawer((s) => s.show);
   const [picking, setPicking] = useState<string | null>(null);
+  const track = useRef<HTMLDivElement>(null);
 
   if (products.length === 0) return null;
 
@@ -44,14 +45,15 @@ export default function CompleteTheSet({ products }: { products: ProductWithVari
         <p className="font-heading text-[20px] italic font-medium leading-none tracking-heading text-rose">Free US shipping over $75</p>
         <p className="mt-1 font-detail text-[12px] font-medium text-ink/70">Start adding items to unlock the offer</p>
       </div>
-      <div className="-mx-2 mt-4 flex gap-3 overflow-x-auto px-2 pb-4 pt-1 snap-x scroll-pl-2">
+      <div className="relative">
+      <div ref={track} className="scrollbar-none -mx-2 mt-4 flex gap-3 overflow-x-auto px-2 pb-4 pt-1 snap-x scroll-pl-2">
         {products.map((p) => {
           const onSale = !!p.compare_at_cents && p.compare_at_cents > p.price_cents;
           const pct = onSale ? Math.round((1 - p.price_cents / p.compare_at_cents!) * 100) : 0;
           const inStock = p.variants.filter((v) => v.stock > 0);
           const open = picking === p.id;
           return (
-            <div key={p.id} className="w-[calc((100%-1.5rem)/3)] shrink-0 snap-start rounded-lg bg-white shadow-[0_6px_22px_-6px_rgba(28,16,23,0.16),0_1px_3px_rgba(28,16,23,0.05)]">
+            <div key={p.id} className="w-[calc((100%-1.75rem)/2.45)] shrink-0 snap-start rounded-md bg-white shadow-[3px_4px_10px_-2px_rgba(28,16,23,0.13)]">
               <Link href={`/product/${p.slug}`}>
                 <ProductImage src={p.images?.[0]} alt={p.name} sizes="15vw" className="!rounded-b-none !rounded-t-lg" />
               </Link>
@@ -83,6 +85,17 @@ export default function CompleteTheSet({ products }: { products: ProductWithVari
             </div>
           );
         })}
+      </div>
+      {products.length > 2 && (
+        <button
+          type="button"
+          aria-label="Scroll to see more"
+          onClick={() => track.current?.scrollBy({ left: track.current.clientWidth * 0.8, behavior: "smooth" })}
+          className="absolute right-1 top-[38%] grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white text-ink shadow-[0_3px_12px_rgba(28,16,23,0.16)] transition-transform duration-300 hover:scale-105"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m9 6 6 6-6 6" /></svg>
+        </button>
+      )}
       </div>
     </div>
   );
