@@ -91,11 +91,11 @@ export default async function ProductPage({ params }: Props) {
           </div>
 
           <div className="flex items-baseline gap-3 lg:mt-5">
-            <Price cents={product.price_cents} className="text-[42px] text-rose" />
-            {onSale && <Price cents={compareAt!} className="text-[26px] text-ink/50 line-through decoration-[1.5px]" />}
+            <Price cents={product.price_cents} className="text-[30px] text-rose" />
+            {onSale && <Price cents={compareAt!} className="text-[19px] text-ink/50 line-through decoration-[1.5px]" />}
           </div>
           {onSale && (
-            <p className="mt-2.5 flex items-center gap-2 font-heading text-[17px] font-bold text-rose">
+            <p className="mt-2 flex items-center gap-2 font-heading text-[16px] font-bold text-rose">
               {pct}% {sitewideSale.label} <InfoIcon />
             </p>
           )}
