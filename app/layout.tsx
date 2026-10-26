@@ -34,7 +34,14 @@ const amandine = localFont({
 
 /** Script accent lines (e.g. under "The Mireya Edit"): Zapfino Extra LT Pro, served from public/fonts. */
 /** Didot Bold: product prices. Served from public/fonts. */
-const didot = localFont({ src: "../public/fonts/Didot-Bold.woff2", weight: "700", variable: "--font-didot", display: "swap" });
+const didot = localFont({
+  src: [
+    { path: "../public/fonts/Didot-Regular.woff2", weight: "400" },
+    { path: "../public/fonts/Didot-Bold.woff2", weight: "700" },
+  ],
+  variable: "--font-didot",
+  display: "swap",
+});
 
 const zapfino = localFont({
   src: "../public/fonts/ZapfinoExtraLTPro.woff2",
