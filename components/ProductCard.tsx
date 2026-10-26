@@ -87,7 +87,7 @@ export default function ProductCard({
           </p>
           {priceStyle === "simple" ? (
             /* Price: Cormorant Garamond Bold, brand pink, lining figures */
-            <PriceCode cents={active.price_cents} className="mt-2 text-[21px] sm:mt-3 sm:text-[27px]" />
+            <PriceCode cents={active.price_cents} className="mt-1.5 text-[18px] sm:mt-2.5 sm:text-[22px]" />
           ) : (
             <>
               {/* Price: Didot Bold, brand pink; "was" price grey */}
