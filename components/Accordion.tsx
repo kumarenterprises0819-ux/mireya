@@ -17,7 +17,7 @@ export default function Accordion({
               </svg>
             </span>
           </summary>
-          <div className="pb-5 font-heading text-[15px] font-normal leading-relaxed text-rose/90">{it.body}</div>
+          <div className="pb-5 font-heading text-[16px] font-medium leading-relaxed text-ink">{it.body}</div>
         </details>
       ))}
     </div>
