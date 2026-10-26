@@ -87,7 +87,7 @@ export default function ProductCard({
           </p>
           {priceStyle === "simple" ? (
             /* Price: Cormorant Garamond Bold, brand pink, lining figures */
-            <PriceCode cents={active.price_cents} className="mt-2 text-[20px] sm:mt-3 sm:text-[25px]" />
+            <PriceCode cents={active.price_cents} className="mt-2 text-[21px] sm:mt-3 sm:text-[27px]" />
           ) : (
             <>
               {/* Price: Didot Bold, brand pink; "was" price grey */}
@@ -114,12 +114,11 @@ export default function ProductCard({
  */
 function PriceCode({ cents, className = "" }: { cents: number; className?: string }) {
   return (
-    <p className={`font-heading font-bold leading-none tracking-[-0.02em] text-rose ${className}`}>
-      <span className="text-[0.7em]">U</span>
-      <span className="text-[0.875em]">$</span>
-      <span className="text-[0.7em]">D</span>
-      <span> </span>
-      {(cents / 100).toFixed(2)}
+    <p className={`flex items-baseline font-heading font-bold leading-none tracking-[-0.02em] text-rose ${className}`}>
+      <span className="text-[0.9em]">U</span>
+      <span>$</span>
+      <span className="text-[0.9em]">D</span>
+      <span className="ml-[0.22em]">{(cents / 100).toFixed(2)}</span>
     </p>
   );
 }
