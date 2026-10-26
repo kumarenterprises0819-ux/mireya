@@ -13,6 +13,17 @@ export const promoBar = {
   href: "/shop?f=sale",
 };
 
+/**
+ * Sitewide sale shown on product pages. When `active`, every product shows a struck-out
+ * "was" price (its own compare-at price if set, otherwise worked out from `pct`) and the label.
+ * Set `active: false` to only show discounts on products that have a compare-at price.
+ */
+export const sitewideSale = {
+  active: true,
+  pct: 50,
+  label: "OFF Sitewide",
+};
+
 /** Welcome pop-up (first visit). Set `show: false` to turn off. Photo: 4:5 or square, 1200×1200. */
 export const welcome = {
   show: true,
