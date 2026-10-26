@@ -194,7 +194,7 @@ export default async function ProductPage({ params }: Props) {
 
       {related.length > 0 && (
         <section className="mt-16 px-4 lg:mt-20 lg:px-0">
-          <h2 className="text-center font-detail text-[16px] font-bold">You might also love these</h2>
+          <h2 className="section-title text-center">You might also love these</h2>
           <div className="-mx-4 mt-6 flex gap-3 overflow-x-auto px-4 pb-2 snap-x scroll-pl-4 lg:mx-0 lg:px-0 lg:scroll-pl-0 lg:gap-4">
             {related.map((p) => (
               <div key={p.id} className="w-[46vw] shrink-0 snap-start sm:w-[32vw] lg:w-[calc((100%-4rem)/5)]">
