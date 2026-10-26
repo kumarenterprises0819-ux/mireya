@@ -80,7 +80,7 @@ export default function ProductCard({
 
         <Link href={`/product/${active.slug}`} className="mt-1.5 block sm:mt-2">
           {/* Name: Cormorant Garamond SemiBold, brand pink */}
-          <p className="truncate font-heading text-[18px] font-bold leading-[1.1] tracking-[-0.08em] text-rose sm:text-[23px]">{active.name}</p>
+          <p className="truncate font-heading text-[18px] font-bold leading-[1.1] tracking-[-0.045em] text-rose sm:text-[23px]">{active.name}</p>
           {/* Subtitle: Rajdhani SemiBold */}
           <p className="-mt-0.5 font-detail text-[12px] font-semibold leading-tight tracking-[-0.02em] text-ink sm:text-[14px]">
             {active.color ? `${active.color} ${CATEGORY_LABELS[active.category]}` : CATEGORY_LABELS[active.category]}
