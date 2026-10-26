@@ -18,11 +18,11 @@ export default function MobileGallery({ images, alt }: { images: (string | null)
     <div className="relative">
       <div ref={ref} onScroll={onScroll} className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {images.map((src, k) => (
-          <div key={k} className="relative aspect-[4/5] w-full shrink-0 snap-start bg-petal">
+          <div key={k} className="relative aspect-[4/5] w-full shrink-0 snap-start bg-linen">
             {src ? (
               <Image src={src} alt={`${alt} ${k + 1}`} fill sizes="100vw" priority={k === 0} className="object-cover" />
             ) : (
-              <div className="art-placeholder absolute inset-0" />
+              <div className="absolute inset-0 bg-linen" />
             )}
           </div>
         ))}

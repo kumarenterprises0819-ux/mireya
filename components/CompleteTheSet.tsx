@@ -44,26 +44,26 @@ export default function CompleteTheSet({ products }: { products: ProductWithVari
         <p className="font-heading text-[20px] italic font-medium leading-none tracking-heading text-rose">Free US shipping over $75</p>
         <p className="mt-1 font-detail text-[12px] font-medium text-ink/70">Start adding items to unlock the offer</p>
       </div>
-      <div className="-mx-1 mt-4 flex gap-3 overflow-x-auto px-1 pb-2 snap-x scroll-pl-1">
+      <div className="-mx-2 mt-4 flex gap-3 overflow-x-auto px-2 pb-4 pt-1 snap-x scroll-pl-2">
         {products.map((p) => {
           const onSale = !!p.compare_at_cents && p.compare_at_cents > p.price_cents;
           const pct = onSale ? Math.round((1 - p.price_cents / p.compare_at_cents!) * 100) : 0;
           const inStock = p.variants.filter((v) => v.stock > 0);
           const open = picking === p.id;
           return (
-            <div key={p.id} className="w-[46%] shrink-0 snap-start rounded-lg border border-ink/10 bg-white sm:w-[40%]">
+            <div key={p.id} className="w-[calc((100%-1.5rem)/3)] shrink-0 snap-start rounded-lg bg-white shadow-[0_6px_22px_-6px_rgba(28,16,23,0.16),0_1px_3px_rgba(28,16,23,0.05)]">
               <Link href={`/product/${p.slug}`}>
-                <ProductImage src={p.images?.[0]} alt={p.name} sizes="20vw" className="!rounded-b-none !rounded-t-lg" />
+                <ProductImage src={p.images?.[0]} alt={p.name} sizes="15vw" className="!rounded-b-none !rounded-t-lg" />
               </Link>
-              <div className="px-3 py-3 font-detail">
-                <Link href={`/product/${p.slug}`} className="block truncate font-heading text-[16px] font-semibold tracking-heading text-rose hover:text-rose-deep">
+              <div className="px-3 pb-3 pt-2.5 font-detail">
+                <Link href={`/product/${p.slug}`} className="block truncate font-heading text-[17px] font-medium tracking-heading text-rose hover:text-rose-deep">
                   {p.name}
                 </Link>
-                <p className="mt-1 text-[15px] font-semibold text-rose">
+                <p className="mt-1 font-didot text-[21px] font-bold leading-none text-ink">
                   {money(p.price_cents)}
-                  {onSale && <span className="ml-1.5 text-[12px] font-medium text-ink/45 line-through">{money(p.compare_at_cents!)}</span>}
+                  {onSale && <span className="ml-1.5 font-heading text-[13px] font-medium text-ink/45 line-through">{money(p.compare_at_cents!)}</span>}
                 </p>
-                {onSale && <p className="text-[12px] font-semibold text-rose">Up to {pct}% off</p>}
+                {onSale && <p className="mt-1 font-heading text-[15px] font-medium text-rose">Up to {pct}% off</p>}
 
                 {open ? (
                   <div className="mt-3 flex flex-wrap gap-1.5">
@@ -75,8 +75,8 @@ export default function CompleteTheSet({ products }: { products: ProductWithVari
                     {inStock.length === 0 && <span className="text-[12px] text-ink/60">Sold out</span>}
                   </div>
                 ) : (
-                  <button type="button" onClick={() => setPicking(p.id)} className="mt-3 flex items-center gap-1 text-[13px] font-semibold underline-offset-2 hover:text-rose hover:underline">
-                    <span className="text-[16px] leading-none">+</span> Add item
+                  <button type="button" onClick={() => setPicking(p.id)} className="mt-4 flex items-center gap-1.5 text-[14px] font-semibold text-ink hover:text-rose">
+                    <span className="text-[18px] leading-none">+</span> <span className="underline underline-offset-[3px]">Add item</span>
                   </button>
                 )}
               </div>

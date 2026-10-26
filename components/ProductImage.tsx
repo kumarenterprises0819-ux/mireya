@@ -18,13 +18,11 @@ export default function ProductImage({
   className?: string;
 }) {
   return (
-    <div className={`relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-petal sm:rounded-2xl ${className}`}>
+    <div className={`relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-linen sm:rounded-2xl ${className}`}>
       {src ? (
         <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
       ) : (
-        <div className="art-placeholder absolute inset-0 grid place-items-center">
-          <span className="font-display italic text-2xl text-wine/50">Photo coming</span>
-        </div>
+        <div className="absolute inset-0 bg-linen" aria-hidden />
       )}
     </div>
   );
