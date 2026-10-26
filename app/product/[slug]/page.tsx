@@ -87,20 +87,25 @@ export default async function ProductPage({ params }: Props) {
             </p>
           </div>
 
-          <div className="flex items-baseline gap-3 lg:mt-4">
+          <div className="flex items-baseline gap-3 lg:mt-5">
             <Price cents={product.price_cents} className="text-[34px] text-rose" />
-            {onSale && <Price cents={product.compare_at_cents!} className="text-[20px] text-rose/45 line-through" />}
+            {onSale && <Price cents={product.compare_at_cents!} className="text-[24px] text-ink/50 line-through decoration-[1.5px]" />}
           </div>
-          {onSale && <p className="mt-1 font-heading text-[16px] font-medium tracking-heading text-rose">{pct}% Off</p>}
+          {onSale && (
+            <p className="mt-2 flex items-center gap-2 font-heading text-[19px] font-medium tracking-heading text-rose">
+              {pct}% OFF Sitewide <InfoIcon />
+            </p>
+          )}
 
           {/* Offers strip */}
-          <div className="mt-5 hidden divide-y divide-ink/10 rounded-md border border-ink/15 font-detail text-[13px] font-medium lg:block">
-            <p className="flex items-center gap-2 px-3 py-2">
-              <span className="text-rose">&#9906;</span> Free shipping on orders above $75
+          <div className="mt-5 hidden divide-y divide-ink/10 rounded-md border border-ink/15 font-detail text-[17px] font-normal text-ink/80 lg:block">
+            <p className="flex items-center justify-between gap-3 px-4 py-2.5">
+              <span className="flex items-center gap-3"><TagIcon /> Free Shipping on orders above $100</span>
+              <InfoIcon />
             </p>
-            <p className="flex items-center justify-between gap-2 px-3 py-2">
-              <span className="flex items-center gap-2"><span className="text-rose">&#9733;</span> 15% off your first order</span>
-              <Link href="/account" className="font-semibold underline underline-offset-2 hover:text-rose">Sign up ›</Link>
+            <p className="flex items-center justify-between gap-3 px-4 py-2.5">
+              <span className="flex items-center gap-3"><TagIcon /> 15% off your first order</span>
+              <Link href="/account" className="font-medium underline underline-offset-2 hover:text-rose">Sign up ›</Link>
             </p>
           </div>
 
@@ -205,6 +210,24 @@ export default async function ProductPage({ params }: Props) {
 }
 
 /** "$22" with superscript cents, in Didot Bold. */
+function InfoIcon() {
+  return (
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="shrink-0 text-ink/80" aria-hidden>
+      <circle cx="12" cy="12" r="9.5" />
+      <path d="M12 11v6M12 7.5v.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function TagIcon() {
+  return (
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="shrink-0 text-rose" aria-hidden>
+      <path d="M3 12.5V4.5A1.5 1.5 0 0 1 4.5 3h8l8.5 8.5a1.5 1.5 0 0 1 0 2.1l-6.9 6.9a1.5 1.5 0 0 1-2.1 0L3 12.5Z" strokeLinejoin="round" />
+      <circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
 function Price({ cents, className = "" }: { cents: number; className?: string }) {
   const d = Math.floor(cents / 100);
   const c = String(cents % 100).padStart(2, "0");
