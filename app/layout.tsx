@@ -36,8 +36,8 @@ const amandine = localFont({
 /** Didot Bold: product prices. Served from public/fonts. */
 const didot = localFont({
   src: [
-    { path: "../public/fonts/DidotLT-Regular.woff2", weight: "400" },
-    { path: "../public/fonts/DidotLT-Bold.woff2", weight: "700" },
+    { path: "../public/fonts/DidotApple-Regular.woff2", weight: "400" },
+    { path: "../public/fonts/DidotApple-Bold.woff2", weight: "700" },
   ],
   variable: "--font-didot",
   display: "swap",

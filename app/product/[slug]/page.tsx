@@ -95,7 +95,7 @@ export default async function ProductPage({ params }: Props) {
             {onSale && <Price cents={compareAt!} className="text-[26px] text-ink/50 line-through decoration-[1.5px]" />}
           </div>
           {onSale && (
-            <p className="mt-3 flex items-center gap-2.5 font-didot text-[22px] font-normal text-rose [-webkit-text-stroke:0.6px_currentColor]">
+            <p className="mt-2.5 flex items-center gap-2 font-heading text-[17px] font-bold text-rose">
               {pct}% {sitewideSale.label} <InfoIcon />
             </p>
           )}
@@ -235,7 +235,7 @@ function Price({ cents, className = "" }: { cents: number; className?: string })
   const d = Math.floor(cents / 100);
   const c = String(cents % 100).padStart(2, "0");
   return (
-    <p className={`font-didot font-bold leading-none [-webkit-text-stroke:0.016em_currentColor] ${className}`}>
+    <p className={`font-didot font-bold leading-none ${className}`}>
       ${d}
       <sup className="ml-0.5 text-[0.55em] font-bold">{c}</sup>
     </p>
