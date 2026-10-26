@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import ProductImage from "./ProductImage";
-import { moneyCode, CATEGORY_LABELS, swatchHex } from "@/lib/format";
+import { CATEGORY_LABELS, swatchHex } from "@/lib/format";
 import { sitewideSale } from "@/lib/home";
 import { useWishlist } from "@/lib/wishlist";
 import type { Product } from "@/lib/types";
@@ -80,16 +80,14 @@ export default function ProductCard({
 
         <Link href={`/product/${active.slug}`} className="mt-1.5 block sm:mt-2">
           {/* Name: Cormorant Garamond SemiBold, brand pink */}
-          <p className="truncate font-heading text-[17px] font-semibold leading-tight tracking-heading text-rose sm:text-[21px]">{active.name}</p>
+          <p className="truncate font-heading text-[18px] font-bold leading-[1.1] tracking-[-0.08em] text-rose sm:text-[23px]">{active.name}</p>
           {/* Subtitle: Rajdhani SemiBold */}
-          <p className="font-detail text-[12px] font-semibold tracking-normal text-ink sm:text-[14px]">
+          <p className="-mt-0.5 font-detail text-[12px] font-semibold leading-tight tracking-[-0.02em] text-ink sm:text-[14px]">
             {active.color ? `${active.color} ${CATEGORY_LABELS[active.category]}` : CATEGORY_LABELS[active.category]}
           </p>
           {priceStyle === "simple" ? (
             /* Price: Cormorant Garamond Bold, brand pink, lining figures */
-            <p className="mt-2 font-heading text-[19px] font-bold leading-none tracking-[-0.02em] text-rose sm:mt-3 sm:text-[24px]">
-              {moneyCode(active.price_cents)}
-            </p>
+            <PriceCode cents={active.price_cents} className="mt-2 text-[20px] sm:mt-3 sm:text-[25px]" />
           ) : (
             <>
               {/* Price: Didot Bold, brand pink; "was" price grey */}
@@ -107,6 +105,22 @@ export default function ProductCard({
         </Link>
       </div>
     </div>
+  );
+}
+
+/**
+ * "U$D 30.00" in Cormorant Garamond Bold. The letters, the $ and the number are three sizes
+ * (ratio 19.6 : 24.6 : 28.1), so the $ and digits don't look small next to the letters.
+ */
+function PriceCode({ cents, className = "" }: { cents: number; className?: string }) {
+  return (
+    <p className={`font-heading font-bold leading-none tracking-[-0.02em] text-rose ${className}`}>
+      <span className="text-[0.7em]">U</span>
+      <span className="text-[0.875em]">$</span>
+      <span className="text-[0.7em]">D</span>
+      <span> </span>
+      {(cents / 100).toFixed(2)}
+    </p>
   );
 }
 
