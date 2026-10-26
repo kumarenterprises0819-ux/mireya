@@ -23,7 +23,7 @@ export default function RecentlyViewed({ current, pool }: { current: Product; po
 
   return (
     <section className="mt-16 px-4 lg:mt-20 lg:px-0">
-      <h2 className="section-title not-italic">Recently Viewed</h2>
+      <h2 className="font-heading text-[24px] font-bold leading-none tracking-heading text-rose sm:text-[28px]">Recently Viewed</h2>
       <div className="-mx-4 mt-4 flex gap-3 overflow-x-auto px-4 pb-2 snap-x scroll-pl-4 lg:mx-0 lg:px-0 lg:scroll-pl-0 lg:gap-4">
         {items.map((p) => (
           <div key={p.id} className="w-[46vw] shrink-0 snap-start sm:w-[32vw] lg:w-[calc((100%-4rem)/5)]">
