@@ -37,7 +37,7 @@ export default function ProductRow({
       </div>
       <div className="mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 scroll-pl-4 sm:gap-4 sm:px-6 sm:scroll-pl-6 [scrollbar-width:thin] lg:mx-auto lg:max-w-site lg:px-8 lg:scroll-pl-8">
         {styles.map((p, i) => (
-          <div key={p.id} className="w-[46vw] shrink-0 snap-start sm:w-[32vw] lg:w-[calc((100%-3rem)/4)]">
+          <div key={p.id} className="w-[46vw] shrink-0 snap-start sm:w-[32vw] lg:w-[calc((100%-3.5rem)/4.5)]">
             <ProductCard product={p} colors={colorsFor(p)} priority={i < 2} />
           </div>
         ))}

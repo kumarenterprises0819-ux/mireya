@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import ProductImage from "./ProductImage";
-import { moneyCode, CATEGORY_LABELS, swatchHex } from "@/lib/format";
+import { CATEGORY_LABELS, swatchHex } from "@/lib/format";
+import { sitewideSale } from "@/lib/home";
 import { useWishlist } from "@/lib/wishlist";
 import type { Product } from "@/lib/types";
 
@@ -27,8 +28,10 @@ export default function ProductCard({
   const [active, setActive] = useState(product);
   useEffect(() => setActive(product), [product]);
 
-  const onSale = !!active.compare_at_cents && active.compare_at_cents > active.price_cents;
-  const pct = onSale ? Math.round((1 - active.price_cents / active.compare_at_cents!) * 100) : 0;
+  const ownCompare = active.compare_at_cents && active.compare_at_cents > active.price_cents ? active.compare_at_cents : null;
+  const compareAt = ownCompare ?? (sitewideSale.active ? Math.round((active.price_cents * 100) / (100 - sitewideSale.pct)) : null);
+  const onSale = compareAt !== null;
+  const pct = onSale ? Math.round((1 - active.price_cents / compareAt) * 100) : 0;
   const isNew = Date.now() - new Date(active.created_at).getTime() < NEW_DAYS * 86400000;
   const label = active.featured ? "Bestseller" : isNew ? "New Style" : onSale ? "Sale" : null;
 
@@ -74,21 +77,35 @@ export default function ProductCard({
 
         <Link href={`/product/${active.slug}`} className="mt-1.5 block sm:mt-2">
           {/* Name: Cormorant Garamond SemiBold, brand pink */}
-          <p className="font-heading text-[18px] font-semibold leading-tight tracking-heading text-rose sm:text-[26px]">{active.name}</p>
+          <p className="truncate font-heading text-[17px] font-semibold leading-tight tracking-heading text-rose sm:text-[21px]">{active.name}</p>
           {/* Subtitle: Rajdhani SemiBold */}
-          <p className="font-detail text-[12px] font-semibold tracking-normal text-ink sm:text-[15px]">
+          <p className="font-detail text-[12px] font-semibold tracking-normal text-ink sm:text-[14px]">
             {active.color ? `${active.color} ${CATEGORY_LABELS[active.category]}` : CATEGORY_LABELS[active.category]}
           </p>
-          {/* Price: Cormorant Garamond Bold, brand pink */}
-          <p className="mt-1.5 font-heading text-[19px] font-bold leading-none tracking-heading text-rose sm:mt-3 sm:text-[26px]">
-            {moneyCode(active.price_cents)}
+          {/* Price: Didot Bold, brand pink; "was" price grey */}
+          <p className="mt-1.5 flex items-baseline gap-2 sm:mt-2.5">
+            <Price cents={active.price_cents} className="text-[18px] text-rose sm:text-[21px]" />
+            {onSale && <Price cents={compareAt!} className="text-[13px] text-ink/50 line-through sm:text-[15px]" />}
           </p>
           {onSale && (
-            <p className="mt-0.5 font-heading text-[13px] font-semibold tracking-heading text-rose sm:mt-1 sm:text-[18px]">Up to {pct}% Off</p>
+            <p className="mt-1 font-heading text-[13px] font-bold text-rose sm:text-[14px]">
+              {pct}% {sitewideSale.label}
+            </p>
           )}
         </Link>
       </div>
     </div>
+  );
+}
+
+function Price({ cents, className = "" }: { cents: number; className?: string }) {
+  const d = Math.floor(cents / 100);
+  const c = String(cents % 100).padStart(2, "0");
+  return (
+    <span className={`font-didot font-bold leading-none ${className}`}>
+      ${d}
+      <sup className="ml-px text-[0.55em] font-bold">{c}</sup>
+    </span>
   );
 }
 
