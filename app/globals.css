@@ -13,6 +13,10 @@
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    /* Cormorant ships old-style figures (3, 6, 9 dip below the line); lining figures look cleaner in prices. */
+    font-variant-numeric: lining-nums;
     scroll-behavior: smooth;
   }
   @media (prefers-reduced-motion: reduce) {

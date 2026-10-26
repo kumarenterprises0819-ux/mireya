@@ -121,7 +121,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Params 
             </Link>
           )}
           {products.map((p, i) => (
-            <ProductCard key={p.id} product={p} colors={colorsFor(p)} priority={i < 4} />
+            <ProductCard key={p.id} product={p} colors={colorsFor(p)} priority={i < 4} priceStyle="sale" />
           ))}
         </div>
       )}
