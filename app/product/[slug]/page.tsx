@@ -153,11 +153,11 @@ export default async function ProductPage({ params }: Props) {
                   body: (
                     <>
                       <p>Free standard shipping on US orders of $75 or more. Below that, a flat $6.95.</p>
-                      <p className="mt-2 font-semibold text-ink">Free 30-day exchanges on unworn items with tags and hygiene liner intact.</p>
-                      <p className="mt-2">
-                        For more,{" "}
-                        <Link href="/policies/shipping-returns" className="underline underline-offset-2 hover:text-rose">
-                          see shipping &amp; returns
+                      <p className="mt-1.5 font-semibold">Free 30-day exchanges on unworn items with tags and hygiene liner intact.</p>
+                      <p className="mt-1.5 font-semibold">
+                        For more shipping information, please click{" "}
+                        <Link href="/policies/shipping-returns" className="underline underline-offset-[3px] hover:text-rose">
+                          here
                         </Link>
                         .
                       </p>
