@@ -101,13 +101,13 @@ export default async function ProductPage({ params }: Props) {
           )}
 
           {/* Offers strip */}
-          <div className="mt-5 hidden divide-y divide-ink/10 rounded-md border border-ink/15 font-detail text-[17px] font-normal text-ink/80 lg:block">
-            <p className="flex items-center justify-between gap-3 px-4 py-2.5">
-              <span className="flex items-center gap-3"><TagIcon /> Free Shipping on orders above $100</span>
+          <div className="mt-5 hidden divide-y divide-ink/[0.07] rounded-lg border border-ink/[0.06] bg-white font-detail text-[15px] font-normal text-ink/75 shadow-[0_6px_22px_-6px_rgba(28,16,23,0.14),0_1px_3px_rgba(28,16,23,0.05)] lg:block">
+            <p className="flex items-center justify-between gap-3 px-4 py-2">
+              <span className="flex items-center gap-2.5"><TagIcon /> Free Shipping on orders above $100</span>
               <InfoIcon />
             </p>
-            <p className="flex items-center justify-between gap-3 px-4 py-2.5">
-              <span className="flex items-center gap-3"><TagIcon /> 15% off your first order</span>
+            <p className="flex items-center justify-between gap-3 px-4 py-2">
+              <span className="flex items-center gap-2.5"><TagIcon /> 15% off your first order</span>
               <Link href="/account" className="font-medium underline underline-offset-2 hover:text-rose">Sign up ›</Link>
             </p>
           </div>
@@ -215,7 +215,7 @@ export default async function ProductPage({ params }: Props) {
 /** "$22" with superscript cents, in Didot Bold. */
 function InfoIcon() {
   return (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="shrink-0 text-ink/80" aria-hidden>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="shrink-0 text-ink/70" aria-hidden>
       <circle cx="12" cy="12" r="9.5" />
       <path d="M12 11v6M12 7.5v.5" strokeLinecap="round" />
     </svg>
@@ -224,7 +224,7 @@ function InfoIcon() {
 
 function TagIcon() {
   return (
-    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="shrink-0 text-rose" aria-hidden>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="shrink-0 text-rose" aria-hidden>
       <path d="M3 12.5V4.5A1.5 1.5 0 0 1 4.5 3h8l8.5 8.5a1.5 1.5 0 0 1 0 2.1l-6.9 6.9a1.5 1.5 0 0 1-2.1 0L3 12.5Z" strokeLinejoin="round" />
       <circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none" />
     </svg>
