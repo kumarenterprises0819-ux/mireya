@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ProductImage from "./ProductImage";
 import { useBagDrawer, useCart } from "@/lib/cart";
 import { money } from "@/lib/format";
@@ -13,6 +13,22 @@ export default function CompleteTheSet({ products }: { products: ProductWithVari
   const show = useBagDrawer((s) => s.show);
   const [picking, setPicking] = useState<string | null>(null);
   const track = useRef<HTMLDivElement>(null);
+  const [canLeft, setCanLeft] = useState(false);
+  const [canRight, setCanRight] = useState(true);
+
+  const updateArrows = () => {
+    const t = track.current;
+    if (!t) return;
+    setCanLeft(t.scrollLeft > 4);
+    setCanRight(t.scrollLeft + t.clientWidth < t.scrollWidth - 4);
+  };
+  useEffect(() => {
+    updateArrows();
+    window.addEventListener("resize", updateArrows);
+    return () => window.removeEventListener("resize", updateArrows);
+  }, [products.length]);
+
+  const scrollBy = (dir: 1 | -1) => track.current?.scrollBy({ left: dir * track.current.clientWidth * 0.7, behavior: "smooth" });
 
   if (products.length === 0) return null;
 
@@ -46,39 +62,39 @@ export default function CompleteTheSet({ products }: { products: ProductWithVari
         <p className="mt-1 font-detail text-[12px] font-medium text-ink/70">Start adding items to unlock the offer</p>
       </div>
       <div className="relative">
-      <div ref={track} className="scrollbar-none -mx-2 mt-4 flex gap-3 overflow-x-auto px-2 pb-4 pt-1 snap-x scroll-pl-2">
+      <div ref={track} onScroll={updateArrows} className="scrollbar-none -mx-2 mt-4 flex gap-3 overflow-x-auto px-2 pb-4 pt-1 snap-x scroll-pl-2">
         {products.map((p) => {
           const onSale = !!p.compare_at_cents && p.compare_at_cents > p.price_cents;
           const pct = onSale ? Math.round((1 - p.price_cents / p.compare_at_cents!) * 100) : 0;
           const inStock = p.variants.filter((v) => v.stock > 0);
           const open = picking === p.id;
           return (
-            <div key={p.id} className="w-[calc((100%-1.75rem)/2.45)] shrink-0 snap-start rounded-md bg-white shadow-[3px_4px_10px_-2px_rgba(28,16,23,0.13)]">
+            <div key={p.id} className="w-[calc((100%-2.25rem)/3.3)] shrink-0 snap-start rounded-md bg-white shadow-[3px_4px_10px_-2px_rgba(28,16,23,0.10)]">
               <Link href={`/product/${p.slug}`}>
                 <ProductImage src={p.images?.[0]} alt={p.name} sizes="15vw" className="!rounded-b-none !rounded-t-lg" />
               </Link>
-              <div className="px-3 pb-3 pt-2.5 font-detail">
-                <Link href={`/product/${p.slug}`} className="block truncate font-heading text-[17px] font-medium tracking-heading text-rose hover:text-rose-deep">
+              <div className="px-2.5 pb-2.5 pt-2 font-detail">
+                <Link href={`/product/${p.slug}`} className="block truncate font-heading text-[15px] font-medium tracking-heading text-rose hover:text-rose-deep">
                   {p.name}
                 </Link>
-                <p className="mt-1 font-didot text-[21px] font-bold leading-none text-ink">
+                <p className="mt-1 font-didot text-[18px] font-bold leading-none text-ink">
                   {money(p.price_cents)}
-                  {onSale && <span className="ml-1.5 font-heading text-[13px] font-medium text-ink/45 line-through">{money(p.compare_at_cents!)}</span>}
+                  {onSale && <span className="ml-1.5 font-heading text-[12px] font-medium text-ink/45 line-through">{money(p.compare_at_cents!)}</span>}
                 </p>
-                {onSale && <p className="mt-1 font-heading text-[15px] font-medium text-rose">Up to {pct}% off</p>}
+                {onSale && <p className="mt-1 font-heading text-[13px] font-medium text-rose">Up to {pct}% off</p>}
 
                 {open ? (
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {inStock.map((v) => (
-                      <button key={v.id} type="button" onClick={() => addItem(p, v.id)} className="rounded border border-ink/25 bg-white px-2 py-1 text-[12px] font-semibold hover:border-ink hover:bg-petal">
+                      <button key={v.id} type="button" onClick={() => addItem(p, v.id)} className="rounded border border-ink/25 bg-white px-1.5 py-0.5 text-[11px] font-semibold hover:border-ink hover:bg-petal">
                         {v.size}
                       </button>
                     ))}
                     {inStock.length === 0 && <span className="text-[12px] text-ink/60">Sold out</span>}
                   </div>
                 ) : (
-                  <button type="button" onClick={() => setPicking(p.id)} className="mt-4 flex items-center gap-1.5 text-[14px] font-semibold text-ink hover:text-rose">
-                    <span className="text-[18px] leading-none">+</span> <span className="underline underline-offset-[3px]">Add item</span>
+                  <button type="button" onClick={() => setPicking(p.id)} className="mt-3 flex items-center gap-1 text-[13px] font-semibold text-ink hover:text-rose">
+                    <span className="text-[16px] leading-none">+</span> <span className="underline underline-offset-[3px]">Add item</span>
                   </button>
                 )}
               </div>
@@ -86,17 +102,29 @@ export default function CompleteTheSet({ products }: { products: ProductWithVari
           );
         })}
       </div>
-      {products.length > 2 && (
-        <button
-          type="button"
-          aria-label="Scroll to see more"
-          onClick={() => track.current?.scrollBy({ left: track.current.clientWidth * 0.8, behavior: "smooth" })}
-          className="absolute right-1 top-[38%] grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white text-ink shadow-[0_3px_12px_rgba(28,16,23,0.16)] transition-transform duration-300 hover:scale-105"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m9 6 6 6-6 6" /></svg>
-        </button>
+      {products.length > 3 && (
+        <>
+          <Arrow dir={-1} visible={canLeft} onClick={() => scrollBy(-1)} />
+          <Arrow dir={1} visible={canRight} onClick={() => scrollBy(1)} />
+        </>
       )}
       </div>
     </div>
+  );
+}
+
+function Arrow({ dir, visible, onClick }: { dir: 1 | -1; visible: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-label={dir === 1 ? "Scroll right" : "Scroll left"}
+      onClick={onClick}
+      tabIndex={visible ? 0 : -1}
+      className={`absolute top-[36%] grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white text-ink shadow-[0_3px_12px_rgba(28,16,23,0.16)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-105 ${dir === 1 ? "right-1" : "left-1"} ${visible ? "opacity-100" : "pointer-events-none scale-75 opacity-0"}`}
+    >
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d={dir === 1 ? "m9 6 6 6-6 6" : "m15 6-6 6 6 6"} />
+      </svg>
+    </button>
   );
 }
