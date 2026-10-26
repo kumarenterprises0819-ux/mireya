@@ -10,6 +10,7 @@ import RecentlyViewed from "@/components/RecentlyViewed";
 import CompleteTheSet from "@/components/CompleteTheSet";
 import { getProductBySlug, getProducts } from "@/lib/products";
 import { moneyCode, CATEGORY_LABELS, swatchHex } from "@/lib/format";
+import { sitewideSale } from "@/lib/home";
 
 export const revalidate = 60;
 
@@ -40,8 +41,10 @@ export default async function ProductPage({ params }: Props) {
   const setProducts = (await Promise.all(completeTheSet.map((p) => getProductBySlug(p.slug)))).filter(Boolean) as NonNullable<Awaited<ReturnType<typeof getProductBySlug>>>[];
   const related = everything.filter((p) => p.id !== product.id && p.name !== product.name).slice(0, 6);
 
-  const onSale = !!product.compare_at_cents && product.compare_at_cents > product.price_cents;
-  const pct = onSale ? Math.round((1 - product.price_cents / product.compare_at_cents!) * 100) : 0;
+  const ownCompare = product.compare_at_cents && product.compare_at_cents > product.price_cents ? product.compare_at_cents : null;
+  const compareAt = ownCompare ?? (sitewideSale.active ? Math.round((product.price_cents * 100) / (100 - sitewideSale.pct)) : null);
+  const onSale = compareAt !== null;
+  const pct = onSale ? Math.round((1 - product.price_cents / compareAt) * 100) : 0;
   const images = (product.images?.length ? product.images : []).concat(Array(Math.max(0, 4 - (product.images?.length ?? 0))).fill(null)).slice(0, 8);
 
   return (
@@ -88,12 +91,12 @@ export default async function ProductPage({ params }: Props) {
           </div>
 
           <div className="flex items-baseline gap-3 lg:mt-5">
-            <Price cents={product.price_cents} className="text-[34px] text-rose" />
-            {onSale && <Price cents={product.compare_at_cents!} className="text-[24px] text-ink/50 line-through decoration-[1.5px]" />}
+            <Price cents={product.price_cents} className="text-[42px] text-rose" />
+            {onSale && <Price cents={compareAt!} className="text-[26px] text-ink/50 line-through decoration-[1.5px]" />}
           </div>
           {onSale && (
-            <p className="mt-2 flex items-center gap-2 font-heading text-[19px] font-medium tracking-heading text-rose">
-              {pct}% OFF Sitewide <InfoIcon />
+            <p className="mt-3 flex items-center gap-2.5 font-didot text-[22px] font-normal text-rose [-webkit-text-stroke:0.6px_currentColor]">
+              {pct}% {sitewideSale.label} <InfoIcon />
             </p>
           )}
 
@@ -232,9 +235,9 @@ function Price({ cents, className = "" }: { cents: number; className?: string })
   const d = Math.floor(cents / 100);
   const c = String(cents % 100).padStart(2, "0");
   return (
-    <p className={`font-didot font-bold leading-none ${className}`}>
+    <p className={`font-didot font-bold leading-none [-webkit-text-stroke:0.016em_currentColor] ${className}`}>
       ${d}
-      <sup className="ml-0.5 text-[0.5em] font-bold">{c}</sup>
+      <sup className="ml-0.5 text-[0.55em] font-bold">{c}</sup>
     </p>
   );
 }
