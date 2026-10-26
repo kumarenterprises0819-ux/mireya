@@ -19,6 +19,7 @@ const config: Config = {
         heading: ["var(--font-cormorant)", "Georgia", "serif"],
         detail: ["var(--font-rajdhani)", "system-ui", "sans-serif"],
         script: ["var(--font-zapfino)", "cursive"],
+        didot: ["var(--font-didot)", "Didot", "Bodoni MT", "serif"],
         sans: ["var(--font-amandine)", "Georgia", "serif"],
       },
       letterSpacing: {
