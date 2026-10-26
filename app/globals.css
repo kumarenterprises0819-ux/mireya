@@ -48,3 +48,7 @@
     radial-gradient(120% 90% at 20% 10%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 55%),
     linear-gradient(160deg, #f9e7eb 0%, #e9c6cf 55%, #d3a6b4 100%);
 }
+
+/* Hide the scrollbar on horizontal card tracks (still scrollable). */
+.scrollbar-none { scrollbar-width: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }

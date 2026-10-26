@@ -36,7 +36,8 @@ export default async function ProductPage({ params }: Props) {
   // "Complete the set": other styles in the same color, then same category
   const sameColor = everything.filter((p) => p.id !== product.id && p.name !== product.name && p.color === product.color);
   const sameCat = everything.filter((p) => p.id !== product.id && p.name !== product.name && p.category === product.category);
-  const completeTheSet = [...sameColor, ...sameCat.filter((p) => !sameColor.includes(p))].slice(0, 4);
+  const others = everything.filter((p) => p.id !== product.id && p.name !== product.name);
+  const completeTheSet = [...sameColor, ...sameCat, ...others].filter((p, i, a) => a.indexOf(p) === i).slice(0, 6);
   // Need sizes for the quick "+ Add item" buttons
   const setProducts = (await Promise.all(completeTheSet.map((p) => getProductBySlug(p.slug)))).filter(Boolean) as NonNullable<Awaited<ReturnType<typeof getProductBySlug>>>[];
   const related = everything.filter((p) => p.id !== product.id && p.name !== product.name).slice(0, 6);
