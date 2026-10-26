@@ -102,7 +102,7 @@ export default async function ProductPage({ params }: Props) {
           )}
 
           {/* Offers strip */}
-          <div className="mt-5 hidden divide-y divide-ink/[0.07] rounded-lg border border-ink/[0.06] bg-white font-detail text-[15px] font-normal text-ink/75 shadow-[0_6px_22px_-6px_rgba(28,16,23,0.14),0_1px_3px_rgba(28,16,23,0.05)] lg:block">
+          <div className="mt-5 hidden divide-y divide-ink/[0.07] rounded-lg border border-ink/[0.06] bg-white font-detail text-[15px] font-normal text-ink/75 shadow-[3px_4px_10px_-2px_rgba(28,16,23,0.10)] lg:block">
             <p className="flex items-center justify-between gap-3 px-4 py-2">
               <span className="flex items-center gap-2.5"><TagIcon /> Free Shipping on orders above $100</span>
               <InfoIcon />
