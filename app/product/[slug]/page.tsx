@@ -5,6 +5,8 @@ import ProductCard from "@/components/ProductCard";
 import AddToCart from "@/components/AddToCart";
 import Accordion from "@/components/Accordion";
 import MobileGallery from "@/components/MobileGallery";
+import ProductReviews, { Stars as RatingStars } from "@/components/ProductReviews";
+import RecentlyViewed from "@/components/RecentlyViewed";
 import CompleteTheSet from "@/components/CompleteTheSet";
 import { getProductBySlug, getProducts } from "@/lib/products";
 import { moneyCode, CATEGORY_LABELS, swatchHex } from "@/lib/format";
@@ -36,11 +38,11 @@ export default async function ProductPage({ params }: Props) {
   const completeTheSet = [...sameColor, ...sameCat.filter((p) => !sameColor.includes(p))].slice(0, 4);
   // Need sizes for the quick "+ Add item" buttons
   const setProducts = (await Promise.all(completeTheSet.map((p) => getProductBySlug(p.slug)))).filter(Boolean) as NonNullable<Awaited<ReturnType<typeof getProductBySlug>>>[];
-  const related = everything.filter((p) => p.id !== product.id && p.name !== product.name).slice(0, 4);
+  const related = everything.filter((p) => p.id !== product.id && p.name !== product.name).slice(0, 6);
 
   const onSale = !!product.compare_at_cents && product.compare_at_cents > product.price_cents;
   const pct = onSale ? Math.round((1 - product.price_cents / product.compare_at_cents!) * 100) : 0;
-  const images = product.images?.length ? product.images : [null, null];
+  const images = (product.images?.length ? product.images : []).concat(Array(Math.max(0, 4 - (product.images?.length ?? 0))).fill(null)).slice(0, 8);
 
   return (
     <div className="py-4 lg:container-site lg:py-8">
@@ -49,7 +51,7 @@ export default async function ProductPage({ params }: Props) {
         <p className="font-detail text-[13px] font-semibold uppercase tracking-wide text-ink/55">{CATEGORY_LABELS[product.category]}</p>
         <h1 className="mt-0.5 font-heading text-[28px] font-semibold leading-tight tracking-heading text-rose">{product.name}</h1>
         <p className="mt-1 flex items-center gap-1.5 font-detail text-[13px] text-ink/60">
-          <Stars /> (No reviews yet)
+          <RatingStars n={0} size={13} className="text-rose" /> (No reviews yet)
         </p>
       </div>
       <div className="lg:hidden">
@@ -74,28 +76,39 @@ export default async function ProductPage({ params }: Props) {
         {/* ---------- Buy panel ---------- */}
         <div className="lg:sticky lg:top-28 lg:self-start">
           <div className="hidden lg:block">
-            <p className="font-detail text-[13px] font-semibold uppercase tracking-wide text-ink/55">
+            <p className="font-heading text-[13px] font-medium uppercase tracking-[0.12em] text-rose">
               {CATEGORY_LABELS[product.category]}
             </p>
-            <h1 className="mt-1 font-heading text-[32px] font-semibold leading-tight tracking-heading text-rose sm:text-[38px]">
+            <h1 className="mt-1 font-didot text-[34px] italic leading-tight text-rose sm:text-[38px]">
               {product.name}
             </h1>
-            <p className="mt-1 flex items-center gap-1.5 font-detail text-[14px] text-ink/60">
-              <Stars /> (No reviews yet)
+            <p className="mt-1.5 flex items-center gap-2 font-heading text-[14px] font-medium text-rose">
+              <RatingStars n={0} size={13} className="text-rose" /> (No reviews yet)
             </p>
           </div>
 
-          <div className="flex items-baseline gap-3 lg:mt-5">
-            <p className="font-heading text-[30px] font-bold leading-none tracking-heading text-rose">{moneyCode(product.price_cents)}</p>
-            {onSale && <p className="font-detail text-[16px] text-ink/45 line-through">{moneyCode(product.compare_at_cents!)}</p>}
+          <div className="flex items-baseline gap-3 lg:mt-4">
+            <p className="font-didot text-[30px] leading-none text-rose">{moneyCode(product.price_cents)}</p>
+            {onSale && <p className="font-didot text-[18px] text-rose/50 line-through">{moneyCode(product.compare_at_cents!)}</p>}
           </div>
-          {onSale && <p className="mt-1 font-heading text-[17px] font-semibold tracking-heading text-rose">Up to {pct}% Off</p>}
+          {onSale && <p className="mt-1 font-heading text-[15px] font-medium tracking-heading text-rose">{pct}% Off</p>}
+
+          {/* Offers strip */}
+          <div className="mt-5 hidden divide-y divide-ink/10 rounded-md border border-ink/15 font-detail text-[13px] font-medium lg:block">
+            <p className="flex items-center gap-2 px-3 py-2">
+              <span className="text-rose">&#9906;</span> Free shipping on orders above $75
+            </p>
+            <p className="flex items-center justify-between gap-2 px-3 py-2">
+              <span className="flex items-center gap-2"><span className="text-rose">&#9733;</span> 15% off your first order</span>
+              <Link href="/account" className="font-semibold underline underline-offset-2 hover:text-rose">Sign up ›</Link>
+            </p>
+          </div>
 
           {/* Color */}
           {colors.length > 0 && (
             <div className="mt-7">
-              <p className="font-detail text-[15px] font-semibold">
-                Color: <span className="font-medium">{product.color}</span>
+              <p className="font-heading text-[15px] font-medium text-rose">
+                Color: <span className="text-ink/70">{product.color}</span>
               </p>
               <div className="mt-2 flex gap-2.5">
                 {colors.map((c) => {
@@ -163,7 +176,7 @@ export default async function ProductPage({ params }: Props) {
                   title: "Sustainability Features",
                   body: <p>Made in small runs to avoid overproduction. Packaging is recyclable and plastic-free.</p>,
                 },
-                { title: "Reviews", right: <Stars />, body: <p>No reviews yet. Be the first to review this style.</p> },
+                { title: "Reviews", right: <RatingStars n={0} size={13} className="text-ink/40" />, body: <p>No reviews yet. Be the first to review this style.</p> },
               ]}
             />
           </div>
@@ -172,26 +185,21 @@ export default async function ProductPage({ params }: Props) {
 
       {related.length > 0 && (
         <section className="mt-16 px-4 lg:mt-20 lg:px-0">
-          <h2 className="section-title text-center">You may also like</h2>
-          <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 lg:grid-cols-4">
+          <h2 className="text-center font-detail text-[16px] font-bold">You might also love these</h2>
+          <div className="-mx-4 mt-6 flex gap-3 overflow-x-auto px-4 pb-2 snap-x scroll-pl-4 lg:mx-0 lg:px-0 lg:scroll-pl-0 lg:gap-4">
             {related.map((p) => (
-              <ProductCard key={p.id} product={p} colors={everything.filter((x) => x.name === p.name && x.category === p.category)} />
+              <div key={p.id} className="w-[46vw] shrink-0 snap-start sm:w-[32vw] lg:w-[calc((100%-4rem)/5)]">
+                <ProductCard product={p} colors={everything.filter((x) => x.name === p.name && x.category === p.category)} />
+              </div>
             ))}
           </div>
         </section>
       )}
-    </div>
-  );
-}
 
-function Stars() {
-  return (
-    <span className="flex gap-0.5 text-ink/40" aria-hidden>
-      {[0, 1, 2, 3, 4].map((i) => (
-        <svg key={i} width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-          <path d="m12 3 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.4 6.3 20.5l1.2-6.4L2.8 9.7l6.4-.8L12 3Z" strokeLinejoin="round" />
-        </svg>
-      ))}
-    </span>
+      <div className="px-4 lg:px-0">
+        <ProductReviews reviews={[]} productName={product.name} />
+        <RecentlyViewed current={product} pool={everything} />
+      </div>
+    </div>
   );
 }

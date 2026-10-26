@@ -33,6 +33,9 @@ const amandine = localFont({
 });
 
 /** Script accent lines (e.g. under "The Mireya Edit"): Zapfino Extra LT Pro, served from public/fonts. */
+/** Didot-style serif for product titles (GFS Didot, open licence). */
+const didot = localFont({ src: "../public/fonts/GFSDidot-Regular.woff2", variable: "--font-didot", display: "swap" });
+
 const zapfino = localFont({
   src: "../public/fonts/ZapfinoExtraLTPro.woff2",
   variable: "--font-zapfino",
@@ -71,7 +74,7 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const S = await getSiteImages();
   return (
-    <html lang="en" className={`${amandine.variable} ${cormorant.variable} ${rajdhani.variable} ${zapfino.variable}`}>
+    <html lang="en" className={`${amandine.variable} ${cormorant.variable} ${rajdhani.variable} ${zapfino.variable} ${didot.variable}`}>
       <body className="min-h-screen flex flex-col">
         <Header />
         <main className="flex-1">
