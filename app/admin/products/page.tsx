@@ -177,11 +177,11 @@ export default async function ProductsPage({ searchParams }: { searchParams: { q
                     </td>
                     <td className="px-3 py-4">
                       <div className="flex gap-3">
-                        <Link href={`/admin/products/${p.id}#photos`} className="block h-16 w-[52px] shrink-0 overflow-hidden rounded-md bg-linen">
+                        <Link href={`/product/${p.slug}`} target="_blank" className="block h-16 w-[52px] shrink-0 overflow-hidden rounded-md bg-linen">
                           {p.images?.[0] ? <img src={p.images[0]} alt="" className="h-full w-full object-cover" /> : <span className="grid h-full place-items-center text-center text-[9px] font-semibold uppercase leading-tight text-ink/40">No photo</span>}
                         </Link>
                         <div className="min-w-0">
-                          <Link href={`/admin/products/${p.id}`} className="font-heading text-[19px] font-semibold leading-tight tracking-heading text-rose hover:underline">
+                          <Link href={`/product/${p.slug}`} target="_blank" title="Open on the store" className="font-heading text-[19px] font-semibold leading-tight tracking-heading text-rose hover:underline">
                             {p.name}
                             {p.color ? <span className="font-medium text-ink/55"> — {p.color}</span> : ""}
                           </Link>
