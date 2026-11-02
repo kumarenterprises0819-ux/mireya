@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 
 /** File button that submits its form as soon as a file is chosen. */
-export default function UploadButton({ label, accept }: { label: string; accept: string }) {
+export default function UploadButton({ label, accept, name = "file", multiple = false }: { label: string; accept: string; name?: string; multiple?: boolean }) {
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   return (
@@ -19,8 +19,9 @@ export default function UploadButton({ label, accept }: { label: string; accept:
       <input
         ref={input}
         type="file"
-        name="file"
+        name={name}
         accept={accept}
+        multiple={multiple}
         className="hidden"
         onChange={(e) => {
           if (e.target.files?.length) {
