@@ -69,7 +69,7 @@ export default function CompleteTheSet({ products }: { products: ProductWithVari
           const inStock = p.variants.filter((v) => v.stock > 0);
           const open = picking === p.id;
           return (
-            <div key={p.id} className="w-[calc((100%-2.25rem)/3.3)] shrink-0 snap-start rounded-md bg-white shadow-[3px_4px_10px_-2px_rgba(28,16,23,0.10)]">
+            <div key={p.id} className="w-[calc((100%-1.25rem)/2.2)] lg:w-[calc((100%-2.25rem)/3.3)] shrink-0 snap-start rounded-md bg-white shadow-[3px_4px_10px_-2px_rgba(28,16,23,0.10)]">
               <Link href={`/product/${p.slug}`}>
                 <ProductImage src={p.images?.[0]} alt={p.name} sizes="15vw" className="!rounded-b-none !rounded-t-lg" />
               </Link>
