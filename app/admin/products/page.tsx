@@ -1,6 +1,7 @@
 import { supabaseAdmin } from "@/lib/supabase";
 import { money, CATEGORY_LABELS } from "@/lib/format";
-import { createProduct, updateStock, toggleProduct, updateImages, deleteProduct } from "../actions";
+import { createProduct, updateStock, toggleProduct, deleteProduct, updateProduct, addProductPhotos, editProductPhoto } from "../actions";
+import UploadButton from "@/components/UploadButton";
 import type { Product, Variant } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -73,10 +74,14 @@ export default async function ProductsPage() {
             <textarea name="details" rows={3} className={field} placeholder={"88% nylon, 12% spandex\nAdjustable straps\nMachine wash cold"} />
           </div>
           <div>
-            <label className={label}>Image URLs (one per line)</label>
-            <textarea name="images" rows={3} className={field} placeholder="https://xcqjgllnaqnhgmocbaat.supabase.co/storage/v1/object/public/products/..." />
-            <p className="mt-1 text-[12px] font-medium text-ink/55">Upload photos in Supabase → Storage → products, then paste the public URL here. First line is the main photo.</p>
+            <label className={label}>Photos</label>
+            <input name="photos" type="file" accept="image/*" multiple className="block w-full text-[13px] font-medium file:mr-3 file:rounded-md file:border-0 file:bg-ink file:px-3 file:py-2 file:text-[12px] file:font-semibold file:uppercase file:tracking-wide file:text-white hover:file:bg-wine" />
+            <p className="mt-1 text-[12px] font-medium text-ink/55">Pick one or more JPG/WebP files (under 8 MB each). The first one becomes the main photo; you can reorder after saving.</p>
           </div>
+          <details>
+            <summary className="cursor-pointer text-[12px] font-semibold text-ink/55 hover:text-rose">Or paste image URLs instead</summary>
+            <textarea name="images" rows={2} className={`${field} mt-2`} placeholder="One URL per line" />
+          </details>
           <label className="flex items-center gap-2 text-[14px] font-semibold">
             <input type="checkbox" name="featured" className="h-4 w-4 accent-rose" /> Show on home page
           </label>
@@ -94,7 +99,7 @@ export default async function ProductsPage() {
             <li key={p.id} className={`rounded-2xl bg-white p-5 shadow-sm ${p.active ? "" : "opacity-60"}`}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex gap-4">
-                  <div className="h-20 w-16 shrink-0 overflow-hidden rounded-md bg-petal">
+                  <div className="h-20 w-16 shrink-0 overflow-hidden rounded-md bg-linen">
                     {p.images?.[0] && <img src={p.images[0]} alt="" className="h-full w-full object-cover" />}
                   </div>
                   <div>
@@ -146,11 +151,86 @@ export default async function ProductsPage() {
                   ))}
               </div>
 
-              <form action={updateImages} className="mt-4 flex gap-2">
-                <input type="hidden" name="id" value={p.id} />
-                <textarea name="images" rows={2} defaultValue={p.images.join("\n")} className={`${field} py-2 text-[13px]`} placeholder="Image URLs, one per line" />
-                <button className={`${pill} shrink-0`}>Save images</button>
-              </form>
+              <p className="mt-5 text-[12px] font-semibold uppercase tracking-wide text-ink/50">Photos</p>
+              <div className="mt-2 flex flex-wrap items-start gap-2">
+                {p.images.map((url, i) => (
+                  <div key={url} className="group relative h-24 w-[76px] overflow-hidden rounded-md bg-linen">
+                    <img src={url} alt="" className="h-full w-full object-cover" />
+                    {i === 0 && <span className="absolute left-1 top-1 rounded bg-ink/80 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-white">Main</span>}
+                    <div className="absolute inset-x-0 bottom-0 flex divide-x divide-white/30 bg-ink/80 text-[10px] font-semibold uppercase tracking-wide text-white opacity-0 transition-opacity group-hover:opacity-100">
+                      {i > 0 && (
+                        <form action={editProductPhoto} className="flex-1">
+                          <input type="hidden" name="id" value={p.id} />
+                          <input type="hidden" name="url" value={url} />
+                          <input type="hidden" name="op" value="main" />
+                          <button className="w-full py-1 hover:bg-rose">Main</button>
+                        </form>
+                      )}
+                      <form action={editProductPhoto} className="flex-1">
+                        <input type="hidden" name="id" value={p.id} />
+                        <input type="hidden" name="url" value={url} />
+                        <input type="hidden" name="op" value="remove" />
+                        <button className="w-full py-1 hover:bg-rose">Remove</button>
+                      </form>
+                    </div>
+                  </div>
+                ))}
+                <form action={addProductPhotos} className="flex h-24 w-[76px] items-center justify-center rounded-md border border-dashed border-ink/25 bg-porcelain">
+                  <input type="hidden" name="id" value={p.id} />
+                  <UploadButton label="+ Add" accept="image/*" name="photos" multiple />
+                </form>
+              </div>
+
+              <details className="mt-5 rounded-xl bg-porcelain">
+                <summary className="cursor-pointer select-none px-4 py-2.5 text-[13px] font-semibold text-rose">Edit details</summary>
+                <form action={updateProduct} className="space-y-3 px-4 pb-4 pt-1">
+                  <input type="hidden" name="id" value={p.id} />
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div>
+                      <label className={label}>Name</label>
+                      <input name="name" required defaultValue={p.name} className={field} />
+                    </div>
+                    <div>
+                      <label className={label}>Color</label>
+                      <input name="color" defaultValue={p.color ?? ""} className={field} />
+                    </div>
+                  </div>
+                  <div className="grid gap-3 sm:grid-cols-3">
+                    <div>
+                      <label className={label}>Category</label>
+                      <select name="category" defaultValue={p.category} className={field}>
+                        {Object.entries(CATEGORY_LABELS).map(([c, l]) => (
+                          <option key={c} value={c}>
+                            {l}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className={label}>Price (USD)</label>
+                      <input name="price" type="number" step="0.01" min="0" required defaultValue={(p.price_cents / 100).toFixed(2)} className={field} />
+                    </div>
+                    <div>
+                      <label className={label}>Compare-at</label>
+                      <input name="compare_at" type="number" step="0.01" min="0" defaultValue={p.compare_at_cents ? (p.compare_at_cents / 100).toFixed(2) : ""} className={field} placeholder="Optional" />
+                    </div>
+                  </div>
+                  <div>
+                    <label className={label}>Description</label>
+                    <textarea name="description" rows={3} defaultValue={p.description ?? ""} className={field} />
+                  </div>
+                  <div>
+                    <label className={label}>Details (one per line)</label>
+                    <textarea name="details" rows={3} defaultValue={(p.details ?? []).join("\n")} className={field} />
+                  </div>
+                  <div className="flex items-center justify-between gap-3">
+                    <label className="flex items-center gap-2 text-[14px] font-semibold">
+                      <input type="checkbox" name="featured" defaultChecked={p.featured} className="h-4 w-4 accent-rose" /> Show on home page
+                    </label>
+                    <button className="rounded-md bg-ink px-5 py-2.5 text-[13px] font-semibold uppercase tracking-wide text-white hover:bg-wine">Save changes</button>
+                  </div>
+                </form>
+              </details>
             </li>
           ))}
         </ul>
