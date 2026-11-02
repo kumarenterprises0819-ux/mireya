@@ -1,34 +1,68 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
+import AdminNav from "@/components/AdminNav";
 
 export const metadata = { title: "Admin", robots: { index: false, follow: false } };
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-porcelain font-detail text-ink">
-      <div className="border-b border-ink/10 bg-white">
-        <div className="container-site flex h-16 items-center gap-8">
-          <Link href="/admin" className="flex items-center gap-3 text-rose">
-            <Logo className="h-9 w-auto" />
-            <span className="rounded-md bg-petal px-2 py-0.5 font-detail text-[11px] font-semibold uppercase tracking-wide text-rose">Admin</span>
+    <div className="min-h-screen bg-porcelain font-detail text-ink lg:grid lg:grid-cols-[232px_1fr]">
+      {/* ---------- Sidebar ---------- */}
+      <aside className="flex flex-col border-b border-ink/10 bg-white lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:border-r">
+        <div className="flex items-center justify-between px-5 pt-5 lg:block lg:px-6 lg:pt-7">
+          <Link href="/admin" className="block text-rose">
+            <Logo className="h-9 w-auto lg:h-11" />
           </Link>
-          <nav className="flex items-center gap-6 font-heading text-[20px] font-semibold tracking-heading text-[#9e1f55]">
-            <Link href="/admin/orders" className="border-b border-transparent pb-0.5 hover:border-[#9e1f55]">
-              orders
+          <p className="font-detail text-[12px] font-medium uppercase tracking-[0.12em] text-ink/50 lg:mt-2">Admin · Lingerie studio</p>
+        </div>
+
+        <AdminNav />
+
+        <div className="hidden px-6 pb-7 lg:block">
+          <Link
+            href="/admin/products#new"
+            className="btn-primary flex items-center justify-center gap-2 rounded-md px-4 py-3 font-detail text-[15px] font-normal uppercase tracking-[0.06em]"
+          >
+            <span className="text-[18px] leading-none">+</span> Add product
+          </Link>
+          <div className="mt-7 space-y-3 border-t border-ink/10 pt-5 text-[14px] font-medium text-ink/70">
+            <Link href="/" className="flex items-center gap-2.5 hover:text-rose">
+              <Icon d="M3 12 12 4l9 8M5 10v10h14V10" /> View store
             </Link>
-            <Link href="/admin/products" className="border-b border-transparent pb-0.5 hover:border-[#9e1f55]">
-              products
+            <Link href="/admin/images" className="flex items-center gap-2.5 hover:text-rose">
+              <Icon d="M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4" /> Site images
             </Link>
-            <Link href="/admin/images" className="border-b border-transparent pb-0.5 hover:border-[#9e1f55]">
-              site images
-            </Link>
-          </nav>
-          <Link href="/" className="ml-auto font-detail text-[14px] font-semibold text-ink/60 hover:text-rose">
+          </div>
+          <div className="mt-6 flex items-center gap-3 border-t border-ink/10 pt-5">
+            <div className="grid h-9 w-9 place-items-center rounded-full bg-petal font-heading text-[16px] font-bold text-rose">M</div>
+            <div>
+              <p className="text-[14px] font-semibold">Mireya team</p>
+              <p className="text-[11px] font-medium uppercase tracking-wide text-ink/50">Store owner</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      {/* ---------- Main ---------- */}
+      <div className="min-w-0">
+        <div className="hidden h-14 items-center justify-end gap-5 border-b border-ink/10 bg-white/70 px-8 backdrop-blur lg:flex">
+          <p className="text-[13px] font-medium text-ink/55">
+            {new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}
+          </p>
+          <Link href="/" className="rounded-md border border-ink/15 bg-white px-3 py-1.5 text-[13px] font-semibold hover:border-rose hover:text-rose">
             View store →
           </Link>
         </div>
+        <div className="px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</div>
       </div>
-      <div className="container-site py-10">{children}</div>
     </div>
+  );
+}
+
+function Icon({ d }: { d: string }) {
+  return (
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d={d} />
+    </svg>
   );
 }

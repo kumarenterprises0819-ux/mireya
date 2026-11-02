@@ -20,7 +20,7 @@ export default async function ProductsPage() {
   return (
     <div className="grid gap-10 lg:grid-cols-[400px_1fr] lg:gap-12">
       {/* New product */}
-      <section className="h-fit rounded-2xl bg-white p-6 shadow-sm lg:sticky lg:top-24">
+      <section id="new" className="h-fit scroll-mt-20 rounded-2xl bg-white p-6 shadow-sm lg:sticky lg:top-20">
         <h1 className="font-heading text-[30px] font-semibold tracking-heading text-rose">Add a product</h1>
         <form action={createProduct} className="mt-5 space-y-4">
           <div>

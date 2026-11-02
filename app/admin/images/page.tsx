@@ -9,7 +9,7 @@ export default async function ImagesPage() {
 
   return (
     <div>
-      <h1 className="font-heading text-[36px] font-semibold tracking-heading text-rose">Site images</h1>
+      <h1 className="font-heading text-[34px] font-semibold leading-none tracking-heading text-rose">Site images</h1>
       <p className="mt-1 max-w-2xl text-[14px] font-medium text-ink/60">
         Pick a file for any slot and it goes live within a minute. Keep photos under 2 MB (JPG or WebP) and videos under 3 MB (MP4). The size next to each slot is the shape it&apos;s shown at.
       </p>
@@ -22,7 +22,7 @@ export default async function ImagesPage() {
               const url = slots[s.key];
               return (
                 <div key={s.key} className="flex gap-4 rounded-2xl bg-white p-4 shadow-sm">
-                  <div className="h-24 w-20 shrink-0 overflow-hidden rounded-md bg-petal">
+                  <div className="h-24 w-20 shrink-0 overflow-hidden rounded-md bg-linen">
                     {url ? (
                       s.video ? (
                         <video src={url} muted playsInline className="h-full w-full object-cover" />
