@@ -14,13 +14,17 @@ const NAV = [
   ["photos", "Photos"],
   ["pricing", "Pricing"],
   ["stock", "Stock"],
+  ["colours", "Colours"],
   ["visibility", "Visibility"],
 ];
 
-export default async function EditProductPage({ params, searchParams }: { params: { id: string }; searchParams: { created?: string } }) {
-  const { data } = await supabaseAdmin().from("products").select("*, variants(*)").eq("id", params.id).single();
+export default async function EditProductPage({ params, searchParams }: { params: { id: string }; searchParams: { created?: string; variation?: string } }) {
+  const sb = supabaseAdmin();
+  const { data } = await sb.from("products").select("*, variants(*)").eq("id", params.id).single();
   if (!data) notFound();
   const p = data as Product & { variants: Variant[] };
+  const { data: sisterData } = await sb.from("products").select("id, color, active, images").eq("name", p.name).eq("category", p.category).neq("id", p.id).order("created_at");
+  const sisters = (sisterData ?? []) as { id: string; color: string | null; active: boolean; images: string[] }[];
   const variants = p.variants.slice().sort((a, b) => a.sort - b.sort);
   const total = variants.reduce((n, v) => n + v.stock, 0);
 
@@ -55,6 +59,11 @@ export default async function EditProductPage({ params, searchParams }: { params
         </div>
       </div>
 
+      {searchParams.variation && (
+        <div className="mt-5 rounded-xl bg-green-50 px-4 py-3 text-[14px] font-semibold text-green-800">
+          New colour created as a hidden draft. Add its photos below, then switch it to “Show on store” — it will appear as a swatch next to the other colours.
+        </div>
+      )}
       {searchParams.created && (
         <div className="mt-5 rounded-xl bg-green-50 px-4 py-3 text-[14px] font-semibold text-green-800">
           Listing saved. Add more photos or fine-tune stock below — changes show on the store within a minute.
@@ -184,6 +193,31 @@ export default async function EditProductPage({ params, searchParams }: { params
               </div>
             </Block>
           </form>
+
+          {/* ---------- Colours ---------- */}
+          <Block id="colours" title="Colours" sub="Each colour is its own listing with its own photos and stock. Listings with the same name are grouped as swatches on the store.">
+            <div className="flex flex-wrap gap-2">
+              <span className="flex items-center gap-2 rounded-full border border-rose bg-petal px-3 py-1.5 text-[13px] font-semibold text-rose">
+                {p.color || "No colour"} <span className="text-[11px] font-medium text-rose/70">this one</span>
+              </span>
+              {sisters.map((s) => (
+                <Link key={s.id} href={`/admin/products/${s.id}`} className="flex items-center gap-2 rounded-full border border-ink/15 bg-white px-3 py-1.5 text-[13px] font-semibold hover:border-rose hover:text-rose">
+                  {s.color || "No colour"}
+                  {!s.active && <span className="text-[11px] font-medium text-ink/45">hidden</span>}
+                  {s.images.length === 0 && <span className="text-[11px] font-medium text-rose/70">no photos</span>}
+                </Link>
+              ))}
+            </div>
+            <form action={duplicateProduct} className="mt-5 flex flex-wrap items-end gap-3 border-t border-ink/10 pt-5">
+              <input type="hidden" name="id" value={p.id} />
+              <div className="w-full sm:w-64">
+                <label className={label}>Add a colour</label>
+                <input name="color" required placeholder="Rosewood" className={field} />
+              </div>
+              <button className={btnPrimary}>Create colour variation</button>
+              <p className={`${hint} w-full`}>Copies this listing’s name, description, prices, sizes and stock into a hidden draft for the new colour. You then add its photos and show it.</p>
+            </form>
+          </Block>
 
           {/* ---------- Visibility ---------- */}
           <Block id="visibility" title="Visibility" sub="Hide a listing to keep it as a draft, or delete it for good.">

@@ -73,17 +73,33 @@ export async function createProduct(formData: FormData) {
   redirect(`/admin/products/${product.id}?created=1`);
 }
 
-/** Make a hidden copy of a listing (same photos, sizes and stock) so a new colour can be set up quickly. */
+/**
+ * Make a copy of a listing with the same sizes, stock, prices and copy.
+ * With a "color", it becomes a new colour variation of the same style (same name, so the
+ * store groups it as a swatch); photos are left empty for you to add. Without one, it's a
+ * plain "(copy)". Either way the copy starts hidden.
+ */
 export async function duplicateProduct(formData: FormData) {
   const id = String(formData.get("id"));
+  const color = String(formData.get("color") || "").trim();
   const sb = supabaseAdmin();
   const { data: p } = await sb.from("products").select("*, variants(*)").eq("id", id).single();
   if (!p) return;
   const { id: _id, created_at: _c, variants, ...rest } = p;
-  const slug = `${p.slug}-copy-${Date.now().toString(36)}`;
+  const base = color ? slugify(`${p.name}-${color}`) : `${p.slug}-copy`;
+  const { data: taken } = await sb.from("products").select("slug").like("slug", `${base}%`);
+  const slug = taken?.some((t: any) => t.slug === base) ? `${base}-${Date.now().toString(36)}` : base;
   const { data: copy, error } = await sb
     .from("products")
-    .insert({ ...rest, slug, name: `${p.name} (copy)`, active: false, featured: false })
+    .insert({
+      ...rest,
+      slug,
+      name: color ? p.name : `${p.name} (copy)`,
+      color: color || p.color,
+      images: color ? [] : p.images,
+      active: false,
+      featured: false,
+    })
     .select()
     .single();
   if (error) throw new Error(error.message);
@@ -91,7 +107,7 @@ export async function duplicateProduct(formData: FormData) {
     await sb.from("variants").insert(variants.map((v: any) => ({ product_id: copy.id, size: v.size, stock: v.stock, sort: v.sort, sku: null })));
   }
   refreshProducts();
-  redirect(`/admin/products/${copy.id}`);
+  redirect(`/admin/products/${copy.id}?variation=1`);
 }
 
 /** Update the stock of every size of a product in one go. */
