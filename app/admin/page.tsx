@@ -53,7 +53,7 @@ export default async function AdminDashboard() {
 
           <Card title="Quick actions">
             <div className="grid gap-3 sm:grid-cols-3">
-              <Action href="/admin/products#new" label="Add product" d="M12 5v14M5 12h14" />
+              <Action href="/admin/products/new" label="Add product" d="M12 5v14M5 12h14" />
               <Action href="/admin/orders?status=paid" label="Ship orders" d="M4 7h16v13H4zM8 7V5a4 4 0 0 1 8 0v2" />
               <Action href="/admin/images" label="Change images" d="M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4" />
             </div>

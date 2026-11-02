@@ -1,240 +1,247 @@
+import Link from "next/link";
 import { supabaseAdmin } from "@/lib/supabase";
 import { money, CATEGORY_LABELS } from "@/lib/format";
-import { createProduct, updateStock, toggleProduct, deleteProduct, updateProduct, addProductPhotos, editProductPhoto } from "../actions";
-import UploadButton from "@/components/UploadButton";
+import { btnPrimary, btnSecondary } from "@/lib/admin-ui";
+import ProductActions from "@/components/ProductActions";
 import type { Product, Variant } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
-const field = "w-full rounded-md border border-ink/15 bg-white px-3.5 py-2.5 text-[15px] font-medium placeholder:text-ink/35 focus:border-rose focus:outline-none";
-const label = "mb-1.5 block text-[13px] font-semibold uppercase tracking-wide text-ink/60";
-const pill = "rounded-md border border-ink/20 bg-white px-3 py-1.5 text-[13px] font-semibold transition-colors hover:border-rose hover:text-rose";
+type Row = Product & { variants: Variant[] };
+type Tab = "all" | "active" | "hidden" | "home" | "nophoto" | "low";
 
-export default async function ProductsPage() {
-  const { data, error } = await supabaseAdmin()
-    .from("products")
-    .select("*, variants(*)")
-    .order("created_at", { ascending: false });
+const TABS: { key: Tab; label: string }[] = [
+  { key: "all", label: "All listings" },
+  { key: "active", label: "Active" },
+  { key: "hidden", label: "Hidden" },
+  { key: "home", label: "On home page" },
+  { key: "low", label: "Low / no stock" },
+  { key: "nophoto", label: "Missing photos" },
+];
+
+const stockOf = (p: Row) => p.variants.reduce((n, v) => n + v.stock, 0);
+
+export default async function ProductsPage({ searchParams }: { searchParams: { q?: string; tab?: string; cat?: string; sort?: string } }) {
+  const { data, error } = await supabaseAdmin().from("products").select("*, variants(*)").order("created_at", { ascending: false });
   if (error) return <p className="font-semibold text-rose">Could not load products: {error.message}</p>;
-  const products = (data ?? []) as (Product & { variants: Variant[] })[];
+  const all = (data ?? []) as Row[];
+
+  const counts: Record<Tab, number> = {
+    all: all.length,
+    active: all.filter((p) => p.active).length,
+    hidden: all.filter((p) => !p.active).length,
+    home: all.filter((p) => p.featured).length,
+    low: all.filter((p) => p.variants.some((v) => v.stock <= 3)).length,
+    nophoto: all.filter((p) => !p.images?.length).length,
+  };
+
+  const tab = (TABS.some((t) => t.key === searchParams.tab) ? searchParams.tab : "all") as Tab;
+  const q = (searchParams.q ?? "").trim().toLowerCase();
+  const cat = searchParams.cat ?? "";
+  const sort = searchParams.sort ?? "new";
+
+  let rows = all.filter((p) => {
+    if (tab === "active" && !p.active) return false;
+    if (tab === "hidden" && p.active) return false;
+    if (tab === "home" && !p.featured) return false;
+    if (tab === "low" && !p.variants.some((v) => v.stock <= 3)) return false;
+    if (tab === "nophoto" && p.images?.length) return false;
+    if (cat && p.category !== cat) return false;
+    if (q && !`${p.name} ${p.color ?? ""} ${p.slug} ${CATEGORY_LABELS[p.category]}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  rows = rows.sort((a, b) => {
+    if (sort === "name") return a.name.localeCompare(b.name);
+    if (sort === "price") return b.price_cents - a.price_cents;
+    if (sort === "stock") return stockOf(a) - stockOf(b);
+    return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+  });
+
+  const href = (over: Partial<{ q: string; tab: string; cat: string; sort: string }>) => {
+    const u = new URLSearchParams();
+    const merged = { q: searchParams.q ?? "", tab, cat, sort, ...over };
+    Object.entries(merged).forEach(([k, v]) => v && u.set(k, v));
+    const s = u.toString();
+    return `/admin/products${s ? `?${s}` : ""}`;
+  };
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[400px_1fr] lg:gap-12">
-      {/* New product */}
-      <section id="new" className="h-fit scroll-mt-20 rounded-2xl bg-white p-6 shadow-sm lg:sticky lg:top-20">
-        <h1 className="font-heading text-[30px] font-semibold tracking-heading text-rose">Add a product</h1>
-        <form action={createProduct} className="mt-5 space-y-4">
-          <div>
-            <label className={label}>Name</label>
-            <input name="name" required className={field} placeholder="Satin Bow Bra" />
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className={label}>Color</label>
-              <input name="color" className={field} placeholder="Scarlet" />
-            </div>
-            <div>
-              <label className={label}>Category</label>
-              <select name="category" className={field}>
-                {Object.entries(CATEGORY_LABELS).map(([c, l]) => (
-                  <option key={c} value={c}>
-                    {l}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className={label}>Price (USD)</label>
-              <input name="price" type="number" step="0.01" min="0" required className={field} placeholder="30.00" />
-            </div>
-            <div>
-              <label className={label}>Compare-at (optional)</label>
-              <input name="compare_at" type="number" step="0.01" min="0" className={field} placeholder="50.00" />
-            </div>
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className={label}>Sizes</label>
-              <input name="sizes" className={field} defaultValue="XS,S,M,L,XL,2X,3X" />
-            </div>
-            <div>
-              <label className={label}>Stock per size</label>
-              <input name="stock" type="number" min="0" className={field} defaultValue={10} />
-            </div>
-          </div>
-          <p className="-mt-2 text-[12px] font-medium text-ink/55">For bras use band+cup, e.g. 32B,32C,34B,34C — shown as separate Band and Cup pickers.</p>
-          <div>
-            <label className={label}>Description</label>
-            <textarea name="description" rows={3} className={field} />
-          </div>
-          <div>
-            <label className={label}>Details (one per line)</label>
-            <textarea name="details" rows={3} className={field} placeholder={"88% nylon, 12% spandex\nAdjustable straps\nMachine wash cold"} />
-          </div>
-          <div>
-            <label className={label}>Photos</label>
-            <input name="photos" type="file" accept="image/*" multiple className="block w-full text-[13px] font-medium file:mr-3 file:rounded-md file:border-0 file:bg-ink file:px-3 file:py-2 file:text-[12px] file:font-semibold file:uppercase file:tracking-wide file:text-white hover:file:bg-wine" />
-            <p className="mt-1 text-[12px] font-medium text-ink/55">Pick one or more JPG/WebP files (under 8 MB each). The first one becomes the main photo; you can reorder after saving.</p>
-          </div>
-          <details>
-            <summary className="cursor-pointer text-[12px] font-semibold text-ink/55 hover:text-rose">Or paste image URLs instead</summary>
-            <textarea name="images" rows={2} className={`${field} mt-2`} placeholder="One URL per line" />
-          </details>
-          <label className="flex items-center gap-2 text-[14px] font-semibold">
-            <input type="checkbox" name="featured" className="h-4 w-4 accent-rose" /> Show on home page
-          </label>
-          <button className="w-full rounded-md bg-ink py-3.5 font-display text-[15px] font-medium uppercase tracking-brand text-white hover:bg-wine">Add product</button>
-        </form>
-      </section>
+    <div>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="font-heading text-[34px] font-semibold leading-none tracking-heading text-rose">Manage inventory</h1>
+          <p className="mt-2 text-[14px] font-medium text-ink/60">
+            {all.length} listings · {counts.active} live on the store
+          </p>
+        </div>
+        <div className="flex gap-2">
+          <Link href="/admin/images" className={btnSecondary}>
+            Site images
+          </Link>
+          <Link href="/admin/products/new" className={btnPrimary}>
+            + Add a product
+          </Link>
+        </div>
+      </div>
 
-      {/* Product list */}
-      <section>
-        <h2 className="font-heading text-[30px] font-semibold tracking-heading text-rose">
-          All products <span className="font-medium text-ink/50">({products.length})</span>
-        </h2>
-        <ul className="mt-5 space-y-4">
-          {products.map((p) => (
-            <li key={p.id} className={`rounded-2xl bg-white p-5 shadow-sm ${p.active ? "" : "opacity-60"}`}>
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="flex gap-4">
-                  <div className="h-20 w-16 shrink-0 overflow-hidden rounded-md bg-linen">
-                    {p.images?.[0] && <img src={p.images[0]} alt="" className="h-full w-full object-cover" />}
-                  </div>
-                  <div>
-                    <p className="font-heading text-[22px] font-semibold leading-tight tracking-heading text-rose">
-                      {p.name}
-                      {p.color ? <span className="font-medium text-ink/60"> — {p.color}</span> : ""}
-                    </p>
-                    <p className="mt-1 text-[13px] font-medium text-ink/60">
-                      {CATEGORY_LABELS[p.category]} · {money(p.price_cents)}
-                      {p.compare_at_cents ? <span className="line-through"> {money(p.compare_at_cents)}</span> : ""} · /product/{p.slug}
-                    </p>
-                    <div className="mt-1.5 flex gap-1.5">
-                      {p.featured && <span className="rounded bg-petal px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-rose">On home</span>}
-                      {!p.active && <span className="rounded bg-ink/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-ink/60">Hidden</span>}
-                    </div>
-                  </div>
-                </div>
-                <div className="flex gap-2">
-                  <form action={toggleProduct}>
-                    <input type="hidden" name="id" value={p.id} />
-                    <input type="hidden" name="field" value="featured" />
-                    <input type="hidden" name="value" value={String(!p.featured)} />
-                    <button className={pill}>{p.featured ? "Remove from home" : "Feature on home"}</button>
-                  </form>
-                  <form action={toggleProduct}>
-                    <input type="hidden" name="id" value={p.id} />
-                    <input type="hidden" name="field" value="active" />
-                    <input type="hidden" name="value" value={String(!p.active)} />
-                    <button className={pill}>{p.active ? "Hide" : "Show"}</button>
-                  </form>
-                  <form action={deleteProduct}>
-                    <input type="hidden" name="id" value={p.id} />
-                    <button className={`${pill} text-rose hover:bg-rose hover:text-white`}>Delete</button>
-                  </form>
-                </div>
-              </div>
+      {/* Tabs */}
+      <div className="scrollbar-none mt-6 flex gap-1 overflow-x-auto border-b border-ink/10">
+        {TABS.map((t) => (
+          <Link
+            key={t.key}
+            href={href({ tab: t.key === "all" ? "" : t.key })}
+            className={`-mb-px flex shrink-0 items-center gap-2 border-b-2 px-3 py-2.5 text-[14px] font-semibold transition-colors ${
+              tab === t.key ? "border-rose text-rose" : "border-transparent text-ink/60 hover:text-rose"
+            }`}
+          >
+            {t.label}
+            <span className={`rounded-full px-2 py-0.5 text-[11px] ${tab === t.key ? "bg-petal text-rose" : "bg-ink/[0.06] text-ink/60"}`}>{counts[t.key]}</span>
+          </Link>
+        ))}
+      </div>
 
-              <p className="mt-4 text-[12px] font-semibold uppercase tracking-wide text-ink/50">Stock per size</p>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {p.variants
-                  .sort((a, b) => a.sort - b.sort)
-                  .map((v) => (
-                    <form key={v.id} action={updateStock} className="flex items-center rounded-md border border-ink/15 bg-porcelain pl-3 text-[13px]">
-                      <span className="font-semibold">{v.size}</span>
-                      <input type="hidden" name="variant_id" value={v.id} />
-                      <input name="stock" type="number" min="0" defaultValue={v.stock} className={`w-14 border-0 bg-transparent px-1 py-1.5 text-center font-medium focus:outline-none ${v.stock === 0 ? "text-rose" : ""}`} />
-                      <button className="rounded-r-md bg-ink px-2.5 py-1.5 text-[11px] font-semibold uppercase text-white hover:bg-wine">Save</button>
-                    </form>
-                  ))}
-              </div>
+      {/* Search + filters */}
+      <form className="mt-4 grid gap-3 rounded-2xl bg-white p-4 shadow-sm sm:grid-cols-[1fr_180px_180px_auto]">
+        {tab !== "all" && <input type="hidden" name="tab" value={tab} />}
+        <label className="block">
+          <span className="mb-1 block text-[12px] font-semibold uppercase tracking-wide text-ink/50">Search</span>
+          <input name="q" defaultValue={searchParams.q ?? ""} placeholder="Name, colour, category or URL slug" className="w-full rounded-md border border-ink/15 bg-white px-3.5 py-2 text-[14px] font-medium placeholder:text-ink/35 focus:border-rose focus:outline-none" />
+        </label>
+        <label className="block">
+          <span className="mb-1 block text-[12px] font-semibold uppercase tracking-wide text-ink/50">Category</span>
+          <select name="cat" defaultValue={cat} className="w-full rounded-md border border-ink/15 bg-white px-3 py-2 text-[14px] font-medium focus:border-rose focus:outline-none">
+            <option value="">All</option>
+            {Object.entries(CATEGORY_LABELS).map(([c, l]) => (
+              <option key={c} value={c}>
+                {l}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="block">
+          <span className="mb-1 block text-[12px] font-semibold uppercase tracking-wide text-ink/50">Sort by</span>
+          <select name="sort" defaultValue={sort} className="w-full rounded-md border border-ink/15 bg-white px-3 py-2 text-[14px] font-medium focus:border-rose focus:outline-none">
+            <option value="new">Date created: new to old</option>
+            <option value="name">Name A–Z</option>
+            <option value="price">Price: high to low</option>
+            <option value="stock">Stock: low to high</option>
+          </select>
+        </label>
+        <div className="flex items-end gap-2">
+          <button className={btnSecondary}>Apply</button>
+          {(q || cat || sort !== "new") && (
+            <Link href={href({ q: "", cat: "", sort: "" })} className="py-2.5 text-[13px] font-semibold text-ink/55 hover:text-rose">
+              Clear
+            </Link>
+          )}
+        </div>
+      </form>
 
-              <p className="mt-5 text-[12px] font-semibold uppercase tracking-wide text-ink/50">Photos</p>
-              <div className="mt-2 flex flex-wrap items-start gap-2">
-                {p.images.map((url, i) => (
-                  <div key={url} className="group relative h-24 w-[76px] overflow-hidden rounded-md bg-linen">
-                    <img src={url} alt="" className="h-full w-full object-cover" />
-                    {i === 0 && <span className="absolute left-1 top-1 rounded bg-ink/80 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-white">Main</span>}
-                    <div className="absolute inset-x-0 bottom-0 flex divide-x divide-white/30 bg-ink/80 text-[10px] font-semibold uppercase tracking-wide text-white opacity-0 transition-opacity group-hover:opacity-100">
-                      {i > 0 && (
-                        <form action={editProductPhoto} className="flex-1">
-                          <input type="hidden" name="id" value={p.id} />
-                          <input type="hidden" name="url" value={url} />
-                          <input type="hidden" name="op" value="main" />
-                          <button className="w-full py-1 hover:bg-rose">Main</button>
-                        </form>
-                      )}
-                      <form action={editProductPhoto} className="flex-1">
-                        <input type="hidden" name="id" value={p.id} />
-                        <input type="hidden" name="url" value={url} />
-                        <input type="hidden" name="op" value="remove" />
-                        <button className="w-full py-1 hover:bg-rose">Remove</button>
-                      </form>
-                    </div>
-                  </div>
-                ))}
-                <form action={addProductPhotos} className="flex h-24 w-[76px] items-center justify-center rounded-md border border-dashed border-ink/25 bg-porcelain">
-                  <input type="hidden" name="id" value={p.id} />
-                  <UploadButton label="+ Add" accept="image/*" name="photos" multiple />
-                </form>
-              </div>
-
-              <details className="mt-5 rounded-xl bg-porcelain">
-                <summary className="cursor-pointer select-none px-4 py-2.5 text-[13px] font-semibold text-rose">Edit details</summary>
-                <form action={updateProduct} className="space-y-3 px-4 pb-4 pt-1">
-                  <input type="hidden" name="id" value={p.id} />
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <div>
-                      <label className={label}>Name</label>
-                      <input name="name" required defaultValue={p.name} className={field} />
-                    </div>
-                    <div>
-                      <label className={label}>Color</label>
-                      <input name="color" defaultValue={p.color ?? ""} className={field} />
-                    </div>
-                  </div>
-                  <div className="grid gap-3 sm:grid-cols-3">
-                    <div>
-                      <label className={label}>Category</label>
-                      <select name="category" defaultValue={p.category} className={field}>
-                        {Object.entries(CATEGORY_LABELS).map(([c, l]) => (
-                          <option key={c} value={c}>
-                            {l}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                    <div>
-                      <label className={label}>Price (USD)</label>
-                      <input name="price" type="number" step="0.01" min="0" required defaultValue={(p.price_cents / 100).toFixed(2)} className={field} />
-                    </div>
-                    <div>
-                      <label className={label}>Compare-at</label>
-                      <input name="compare_at" type="number" step="0.01" min="0" defaultValue={p.compare_at_cents ? (p.compare_at_cents / 100).toFixed(2) : ""} className={field} placeholder="Optional" />
-                    </div>
-                  </div>
-                  <div>
-                    <label className={label}>Description</label>
-                    <textarea name="description" rows={3} defaultValue={p.description ?? ""} className={field} />
-                  </div>
-                  <div>
-                    <label className={label}>Details (one per line)</label>
-                    <textarea name="details" rows={3} defaultValue={(p.details ?? []).join("\n")} className={field} />
-                  </div>
-                  <div className="flex items-center justify-between gap-3">
-                    <label className="flex items-center gap-2 text-[14px] font-semibold">
-                      <input type="checkbox" name="featured" defaultChecked={p.featured} className="h-4 w-4 accent-rose" /> Show on home page
-                    </label>
-                    <button className="rounded-md bg-ink px-5 py-2.5 text-[13px] font-semibold uppercase tracking-wide text-white hover:bg-wine">Save changes</button>
-                  </div>
-                </form>
-              </details>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {/* Table */}
+      <div className="mt-4 overflow-hidden rounded-2xl bg-white shadow-sm">
+        <p className="border-b border-ink/10 px-5 py-2.5 text-[12px] font-semibold text-ink/55">
+          {rows.length === all.length ? `${rows.length} listings` : `${rows.length} of ${all.length} listings`}
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[920px] text-left text-[13px]">
+            <thead>
+              <tr className="bg-porcelain text-[11px] font-semibold uppercase tracking-wide text-ink/55">
+                <th className="px-5 py-3">Status</th>
+                <th className="px-3 py-3">Product details</th>
+                <th className="px-3 py-3">Inventory</th>
+                <th className="px-3 py-3">Price</th>
+                <th className="px-3 py-3">Created</th>
+                <th className="px-5 py-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-ink/10">
+              {rows.length === 0 && (
+                <tr>
+                  <td colSpan={6} className="px-5 py-12 text-center">
+                    <p className="font-heading text-[22px] font-semibold tracking-heading text-rose">Nothing here.</p>
+                    <p className="mt-1 text-[13px] font-medium text-ink/60">Try another tab or clear the search.</p>
+                  </td>
+                </tr>
+              )}
+              {rows.map((p) => {
+                const total = stockOf(p);
+                const low = p.variants.filter((v) => v.stock <= 3).length;
+                return (
+                  <tr key={p.id} className={`align-top font-medium ${p.active ? "" : "bg-porcelain/60"}`}>
+                    <td className="px-5 py-4">
+                      <span className={`inline-block whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide ${p.active ? "bg-green-100 text-green-800" : "bg-ink/10 text-ink/60"}`}>
+                        {p.active ? "Active" : "Hidden"}
+                      </span>
+                      {p.featured && <span className="mt-1.5 block w-fit whitespace-nowrap rounded-full bg-petal px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-rose">On home</span>}
+                      {!p.images?.length && <span className="mt-1.5 block text-[12px] font-semibold text-rose">Add photos</span>}
+                    </td>
+                    <td className="px-3 py-4">
+                      <div className="flex gap-3">
+                        <Link href={`/admin/products/${p.id}#photos`} className="block h-16 w-[52px] shrink-0 overflow-hidden rounded-md bg-linen">
+                          {p.images?.[0] ? <img src={p.images[0]} alt="" className="h-full w-full object-cover" /> : <span className="grid h-full place-items-center text-center text-[9px] font-semibold uppercase leading-tight text-ink/40">No photo</span>}
+                        </Link>
+                        <div className="min-w-0">
+                          <Link href={`/admin/products/${p.id}`} className="font-heading text-[19px] font-semibold leading-tight tracking-heading text-rose hover:underline">
+                            {p.name}
+                            {p.color ? <span className="font-medium text-ink/55"> — {p.color}</span> : ""}
+                          </Link>
+                          <p className="mt-1 text-[12px] text-ink/60">{CATEGORY_LABELS[p.category]}</p>
+                          <p className="mt-1.5 text-[12px] text-ink/50">
+                            <span className="inline-block w-10 uppercase tracking-wide">URL</span>
+                            <Link href={`/product/${p.slug}`} target="_blank" className="hover:text-rose">
+                              /product/{p.slug}
+                            </Link>
+                          </p>
+                          <p className="text-[12px] text-ink/50">
+                            <span className="inline-block w-10 uppercase tracking-wide">Sizes</span>
+                            {p.variants
+                              .slice()
+                              .sort((a, b) => a.sort - b.sort)
+                              .map((v) => v.size)
+                              .join(", ") || "—"}
+                          </p>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-3 py-4">
+                      <p>
+                        <span className="text-[12px] text-ink/55">In stock</span>
+                        <span className={`ml-3 text-[15px] font-semibold ${total === 0 ? "text-rose" : ""}`}>{total}</span>
+                      </p>
+                      <p className="mt-1 text-[12px] text-ink/55">
+                        {low > 0 ? <span className="text-rose">{low} size{low === 1 ? "" : "s"} low or out</span> : "All sizes stocked"}
+                      </p>
+                      <Link href={`/admin/products/${p.id}#stock`} className="mt-2 inline-block text-[12px] font-semibold underline underline-offset-2 hover:text-rose">
+                        Edit stock
+                      </Link>
+                    </td>
+                    <td className="px-3 py-4">
+                      <p className="text-[15px] font-semibold">{money(p.price_cents)}</p>
+                      {p.compare_at_cents ? <p className="text-[12px] text-ink/50 line-through">{money(p.compare_at_cents)}</p> : <p className="text-[12px] text-ink/50">No compare-at</p>}
+                      <Link href={`/admin/products/${p.id}#pricing`} className="mt-2 inline-block text-[12px] font-semibold underline underline-offset-2 hover:text-rose">
+                        Edit price
+                      </Link>
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-4 text-[12px] text-ink/60">
+                      {new Date(p.created_at).toLocaleDateString("en-US", { day: "2-digit", month: "short", year: "numeric" })}
+                      <br />
+                      {new Date(p.created_at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}
+                    </td>
+                    <td className="px-5 py-4 text-right">
+                      <div className="flex items-center justify-end gap-2">
+                        <Link href={`/admin/products/${p.id}`} className={`${btnSecondary} whitespace-nowrap !py-1.5 !text-[12px]`}>
+                          Edit listing
+                        </Link>
+                        <ProductActions id={p.id} slug={p.slug} active={p.active} featured={p.featured} />
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   );
 }

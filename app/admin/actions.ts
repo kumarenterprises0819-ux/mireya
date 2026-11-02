@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { supabaseAdmin } from "@/lib/supabase";
 import { sendShippedEmail } from "@/lib/email";
 
@@ -62,13 +63,46 @@ export async function createProduct(formData: FormData) {
 
   const { data: product, error } = await sb
     .from("products")
-    .insert({ slug, ...fields, images, active: formData.get("active") !== "off" })
+    .insert({ slug, ...fields, images, active: formData.get("active") === "on" })
     .select()
     .single();
   if (error) throw new Error(error.message);
 
   await sb.from("variants").insert(sizes.map((size, i) => ({ product_id: product.id, size, stock, sort: i })));
   refreshProducts(slug);
+  redirect(`/admin/products/${product.id}?created=1`);
+}
+
+/** Make a hidden copy of a listing (same photos, sizes and stock) so a new colour can be set up quickly. */
+export async function duplicateProduct(formData: FormData) {
+  const id = String(formData.get("id"));
+  const sb = supabaseAdmin();
+  const { data: p } = await sb.from("products").select("*, variants(*)").eq("id", id).single();
+  if (!p) return;
+  const { id: _id, created_at: _c, variants, ...rest } = p;
+  const slug = `${p.slug}-copy-${Date.now().toString(36)}`;
+  const { data: copy, error } = await sb
+    .from("products")
+    .insert({ ...rest, slug, name: `${p.name} (copy)`, active: false, featured: false })
+    .select()
+    .single();
+  if (error) throw new Error(error.message);
+  if (variants?.length) {
+    await sb.from("variants").insert(variants.map((v: any) => ({ product_id: copy.id, size: v.size, stock: v.stock, sort: v.sort, sku: null })));
+  }
+  refreshProducts();
+  redirect(`/admin/products/${copy.id}`);
+}
+
+/** Update the stock of every size of a product in one go. */
+export async function updateAllStock(formData: FormData) {
+  const sb = supabaseAdmin();
+  const updates: { id: string; stock: number }[] = [];
+  formData.forEach((v, k) => {
+    if (k.startsWith("stock:")) updates.push({ id: k.slice(6), stock: Math.max(0, Number(v || 0)) });
+  });
+  await Promise.all(updates.map((u) => sb.from("variants").update({ stock: u.stock }).eq("id", u.id)));
+  refreshProducts();
 }
 
 const PRODUCT_PAGES = ["/admin/products", "/admin", "/", "/shop"];
@@ -166,9 +200,7 @@ export async function toggleProduct(formData: FormData) {
   const field = String(formData.get("field")) as "active" | "featured";
   const value = formData.get("value") === "true";
   await supabaseAdmin().from("products").update({ [field]: value }).eq("id", id);
-  revalidatePath("/admin/products");
-  revalidatePath("/");
-  revalidatePath("/shop");
+  refreshProducts();
 }
 
 export async function updateImages(formData: FormData) {
@@ -186,7 +218,6 @@ export async function updateImages(formData: FormData) {
 export async function deleteProduct(formData: FormData) {
   const id = String(formData.get("id"));
   await supabaseAdmin().from("products").delete().eq("id", id);
-  revalidatePath("/admin/products");
-  revalidatePath("/");
-  revalidatePath("/shop");
+  refreshProducts();
+  if (formData.get("then") === "list") redirect("/admin/products");
 }
