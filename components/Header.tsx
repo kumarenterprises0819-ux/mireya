@@ -70,18 +70,16 @@ export default function Header() {
               <span className={`my-[5px] block h-[1.5px] w-5 bg-ink transition-opacity duration-300 ${open ? "opacity-0" : ""}`} />
               <span className={`block h-[1.5px] w-5 bg-ink transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${open ? "-translate-y-[6.5px] -rotate-45" : ""}`} />
             </button>
-            <Link href="/" className="ml-1.5 md:hidden" aria-label="Mireya home">
-              <Mark className="h-7 w-7" />
+            <Link href="/" className="ml-1 text-rose md:hidden" aria-label="Mireya home">
+              <Mark tile={false} className="h-9 w-9" />
             </Link>
             <Link href="/" className="hidden text-rose md:block" aria-label="Mireya home">
               <Logo className="h-14 w-auto" />
             </Link>
           </div>
 
-          {/* Phone: logo centered */}
-          <Link href="/" className="justify-self-center text-rose md:hidden" aria-label="Mireya home">
-            <Logo className="h-8 w-auto" />
-          </Link>
+          {/* Phone: nothing in the centre (the "m" mark sits next to the menu button) */}
+          <span className="md:hidden" aria-hidden />
 
           <nav className="hidden items-center gap-7 font-heading text-[22px] font-semibold leading-none tracking-heading text-[#9e1f55] md:flex">
             <Link href="/" className={pathname === "/" || pathname?.startsWith("/shop") || pathname?.startsWith("/product") ? "border-b border-[#9e1f55] pb-0.5" : "border-b border-transparent pb-0.5 hover:border-[#9e1f55]"}>
