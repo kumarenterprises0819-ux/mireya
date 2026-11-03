@@ -76,7 +76,10 @@ export const metadata: Metadata = {
     siteName,
     type: "website",
   },
+  appleWebApp: { title: "Mireya", statusBarStyle: "default" },
 };
+
+export const viewport = { themeColor: "#FFF8F3" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const S = await getSiteImages();
