@@ -8,6 +8,7 @@ import { promoBar } from "@/lib/home";
 import { NAV } from "@/lib/menu";
 import { aboutNav } from "@/lib/about";
 import Logo from "./Logo";
+import Mark from "./Mark";
 import SearchOverlay from "./SearchOverlay";
 import MobileMenu from "./MobileMenu";
 import AccountButton from "./AccountButton";
@@ -69,6 +70,9 @@ export default function Header() {
               <span className={`my-[5px] block h-[1.5px] w-5 bg-ink transition-opacity duration-300 ${open ? "opacity-0" : ""}`} />
               <span className={`block h-[1.5px] w-5 bg-ink transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${open ? "-translate-y-[6.5px] -rotate-45" : ""}`} />
             </button>
+            <Link href="/" className="ml-1.5 md:hidden" aria-label="Mireya home">
+              <Mark className="h-7 w-7" />
+            </Link>
             <Link href="/" className="hidden text-rose md:block" aria-label="Mireya home">
               <Logo className="h-14 w-auto" />
             </Link>
