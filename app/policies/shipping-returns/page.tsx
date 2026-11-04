@@ -17,8 +17,9 @@ function rich(text: string) {
 
 export default function ShippingPage() {
   return (
-    <div className="container-site pb-16 pt-12 lg:pb-24 lg:pt-16">
-      <h1 className="text-center font-heading text-[36px] font-semibold leading-[1.05] tracking-heading text-rose sm:text-[56px]">{shipping.title}</h1>
+    <div className="container-site pb-16 pt-4 sm:pt-12 lg:pb-24 lg:pt-16">
+      {/* Phone: no big title (the first section heading does the job); desktop: centred title */}
+      <h1 className="sr-only text-center font-heading text-[56px] font-semibold leading-[1.05] tracking-heading text-rose sm:not-sr-only">{shipping.title}</h1>
 
       {/* Three pillars */}
       <div className="mt-10 hidden gap-6 rounded-2xl bg-petal px-6 py-12 sm:grid sm:grid-cols-3 lg:mt-12 lg:px-16 lg:py-16">
