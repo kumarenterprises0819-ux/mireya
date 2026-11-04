@@ -21,7 +21,7 @@ export default function ShippingPage() {
       <h1 className="text-center font-heading text-[36px] font-semibold leading-[1.05] tracking-heading text-rose sm:text-[56px]">{shipping.title}</h1>
 
       {/* Three pillars */}
-      <div className="mt-10 grid gap-10 rounded-lg bg-petal px-6 py-12 sm:grid-cols-3 sm:gap-6 sm:rounded-2xl lg:mt-12 lg:px-16 lg:py-16">
+      <div className="mt-10 hidden gap-6 rounded-2xl bg-petal px-6 py-12 sm:grid sm:grid-cols-3 lg:mt-12 lg:px-16 lg:py-16">
         {shipping.pillars.map((p) => (
           <div key={p.title} className="text-center">
             <span className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-white text-rose">
